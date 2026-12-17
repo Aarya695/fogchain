@@ -1,0 +1,6 @@
+{
+  "FogChainApi": {
+    "FOGCHAIN_STORE": "sqlite",
+    "FOGCHAIN_WEATHER_CACHE_DIR": "/tmp/fogchain-weather-cache"
+  }
+}

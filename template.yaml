@@ -1,17 +1,72 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
-Description: FogChain CP-SAT Lambda runtime proof of concept
+Description: FogChain synchronous decision-support API; deploy only with explicit approval.
 
 Resources:
-  CpSatProofOfConcept:
+  FogChainHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: $default
+
+  FogChainApi:
     Type: AWS::Serverless::Function
     Metadata:
       Dockerfile: Dockerfile
       DockerContext: .
-      DockerTag: fogchain-cpsat-poc
+      DockerTag: fogchain-api
     Properties:
       PackageType: Image
       Architectures:
         - x86_64
-      MemorySize: 1024
+      MemorySize: 2048
       Timeout: 30
+      Environment:
+        Variables:
+          FOGCHAIN_STORE: dynamodb
+          FOGCHAIN_TABLE_NAME: !Ref FogChainSessionTable
+          FOGCHAIN_SESSION_TTL_HOURS: '8'
+          FOGCHAIN_WEATHER_CACHE_DIR: /tmp/fogchain-weather-cache
+      Policies:
+        - Statement:
+            - Sid: SessionTableAccess
+              Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+                - dynamodb:UpdateItem
+                - dynamodb:TransactWriteItems
+              Resource: !GetAtt FogChainSessionTable.Arn
+      Events:
+        ProxyApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref FogChainHttpApi
+            Path: /{proxy+}
+            Method: ANY
+            PayloadFormatVersion: '2.0'
+
+  FogChainSessionTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: expires_unix
+        Enabled: true
+
+Outputs:
+  ApiUrl:
+    Description: Base URL for the FogChain HTTP API
+    Value: !Sub 'https://${FogChainHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+  SessionTableName:
+    Description: Versioned FogChain session persistence table
+    Value: !Ref FogChainSessionTable

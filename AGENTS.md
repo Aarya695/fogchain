@@ -1,10 +1,12 @@
 # FogChain development instructions
 
-- Treat `PROJECT_SPEC.md` and the supplied FogChain Master Project Specification v1.0 as the source of truth.
-- This repository is a decision-support prototype, not an autonomous dispatch system. Do not invent fleet, shipment, weather, or performance data.
-- Keep pure domain and optimization code independently testable; isolate AWS integrations behind thin adapters.
-- Preserve weather provenance and the separation between estimated inputs used for planning and realized outcomes used only for evaluation.
-- Every proposed plan must be independently checked before it is surfaced or approved. Never assume spare capacity or availability.
-- Keep AWS deployment, billable resource provisioning, and destructive operations out of scope unless explicitly approved.
-- Pin dependencies, write focused tests, and report only validation actually performed.
-- Complete the runtime proof of concept before implementing the logistics optimizer or frontend.
+- Treat the supplied FogChain Master Project Specification v1.0 and [PROJECT_SPEC.md](PROJECT_SPEC.md) as the product source of truth.
+- This is a human-operated decision-support prototype, not an autonomous dispatch system. Never invent fleet, shipment, weather, or performance facts.
+- Keep domain models, scenario generation, baselines, CP-SAT, independent verification, replay, and evaluation independently testable without AWS.
+- Preserve provenance for every data source. Keep estimated planning inputs separate from realized evaluation outcomes; never leak future information into a decision.
+- Every surfaced or approved plan must pass the independent feasibility checker. Never infer spare availability, capacity, or repositioning.
+- Keep operational assumptions explicit, version dependencies, and report only tests, integrations, and benchmarks actually performed.
+- Preserve local SQLite use for development and isolate AWS SDK calls in adapters. Require conditional version checks for state mutation and human approval.
+- Do not deploy, provision billable AWS resources, perform destructive actions, or conduct GitHub operations unless the user explicitly authorizes them.
+- Do not build the production frontend until the backend proof and end-to-end gates documented in [PROGRESS.md](PROGRESS.md) are complete.
+- Keep changes surgical, add focused regression tests, and update the related project documentation.

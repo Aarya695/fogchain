@@ -1,56 +1,82 @@
 # FogChain
 
-FogChain is a weather-aware logistics decision-support prototype. Logistics scenarios in the eventual project will be reproducible synthetic data unless explicitly sourced otherwise; this repository does not yet contain operational logistics data.
+FogChain is a human-operated, weather-aware logistics decision-support prototype. It compares leave, hold, and confirmed-spare recovery plans using reproducible fictional scenarios, Google OR-Tools CP-SAT, and an independently implemented feasibility checker. It does not dispatch vehicles and does not contain real company records.
 
-## Current milestone
+## Current implementation
 
-This repository currently targets the first runtime proof only: a Python 3.12 Lambda container that solves a three-item CP-SAT knapsack. It is not the logistics optimizer and does not make dispatch recommendations.
+- Validated, provenance-carrying logistics models and deterministic seeded scenarios, including the specification's illustrative 30-shipment case.
+- Physical departure candidates, leave/hold/spare baselines, a smart heuristic, bounded CP-SAT optimization, explicit unassigned shipments, and independent verification.
+- Versioned plan comparison, estimated-versus-realized replay, bounded sampled sensitivity, and deterministic timeout fallback.
+- Open-Meteo current-forecast context with units, attribution, timestamps, cache labeling, and explicit failure behavior. Weather is not used as a road-speed estimate.
+- Synchronous Lambda HTTP API, Pydantic request/response contracts, transactional local SQLite sessions, and a conditional-write DynamoDB repository for AWS.
+- AWS SAM container packaging and an HTTP API/DynamoDB template. The local runtime defaults to SQLite; the SAM deployment template selects DynamoDB.
 
-The proof model has capacity 7 and items A=(weight 4, value 9), B=(3, 6), C=(2, 5). The expected unique optimum is A+B, weight 7, value 15. These are mathematical test inputs, not logistics or benchmark data.
+See [PROJECT_SPEC.md](PROJECT_SPEC.md), [docs/api-contract.md](docs/api-contract.md), [docs/data-assumptions.md](docs/data-assumptions.md), and [docs/weather-sources.md](docs/weather-sources.md). The full master specification v1.0 remains authoritative.
 
-## Prerequisites
+## Requirements
 
-- WSL2 with Ubuntu and Python 3.12
-- AWS SAM CLI
-- A Docker-compatible container runtime available to SAM local (Finch preferred by the project specification)
+- Python 3.12
+- AWS SAM CLI and a Docker-compatible local container runtime (Docker Engine in WSL was used for validation; Finch has not been validated)
+- No AWS credentials or cloud resources are needed for local tests and SAM API execution.
 
-No AWS account is needed for local tests/build/invocation. No cloud resources should be provisioned for this milestone.
-
-## Run focused tests in WSL
-
-From the repository directory mounted under `/mnt/c`:
+From WSL Ubuntu, in the repository directory:
 
 ```bash
-mkdir -p "$HOME/.venvs"
 python3.12 -m venv "$HOME/.venvs/fogchain"
 source "$HOME/.venvs/fogchain/bin/activate"
 python -m pip install -r requirements-dev.txt
-python -m pytest -q
+PYTHONPATH=src python -m pytest -q
 ```
 
-## Build and invoke through SAM locally
+The Windows Python versions are not the target runtime. Keep development/testing on Python 3.12 where possible.
 
-Ensure the container engine is running and accessible from WSL, then run:
+## Run the API locally
+
+Start the local container engine if necessary, then build and serve the real Lambda handler through SAM:
+
+```bash
+sam validate --lint --template-file template.yaml
+sam build
+sam local start-api --env-vars events/local-env.json --warm-containers EAGER
+```
+
+`--warm-containers EAGER` keeps SAM's local SQLite `/tmp` database alive between HTTP requests for this development session. The database is ephemeral and disappears when the SAM process stops. Deployed Lambda uses DynamoDB instead.
+
+In another terminal:
+
+```bash
+curl http://127.0.0.1:3000/health
+curl http://127.0.0.1:3000/scenarios
+curl -X POST http://127.0.0.1:3000/sessions \
+  -H 'content-type: application/json' \
+  -d '{"scenario_id":"CANONICAL-30","seed":20261217}'
+```
+
+Use the returned `session_id` in the versioned solve, compare, plan-detail, and approval routes described in [docs/api-contract.md](docs/api-contract.md). A local HTTP server is development-only.
+
+Local persistence defaults to `./.local/fogchain.sqlite3` when running the handler directly. SAM local uses `/tmp/fogchain.sqlite3` inside its warm Lambda container. To precompute bounded delay/budget sensitivity outside the HTTP request, use the same `FOGCHAIN_DB_PATH` and store settings as the session-creating local process:
+
+```bash
+PYTHONPATH=src python -m fogchain.api.precompute_sensitivity --session-id SESSION-…
+```
+
+## Run under SAM
+
+The Lambda handler accepts API Gateway HTTP API payload format 2.0. For a one-shot Lambda health request:
 
 ```bash
 sam build
-sam local invoke CpSatProofOfConcept --event events/knapsack.json
+sam local invoke FogChainApi --event events/http-health.json --env-vars events/local-env.json
 ```
 
-For the currently verified WSL Docker setup, start the daemon from Windows PowerShell if needed:
+This only builds and runs locally. **Do not run `sam deploy` or provision AWS resources without explicit approval.** The current API has no authentication; do not expose it to untrusted clients or use real operational data.
 
-```powershell
-wsl -d Ubuntu -u root -- service docker start
-```
+## Project documents
 
-Run SAM as root in WSL for this setup, or explicitly grant your WSL user Docker access. Membership in the Docker group grants root-equivalent privileges inside that distro.
-
-The invocation should return solver status `OPTIMAL`, selected items `A` and `B`, total weight `7`, and total value `15`. A local SAM invocation is not an AWS deployment.
-
-## Verified runtime proof
-
-Verified on 2026-12-17 with Python 3.12.3 in WSL Ubuntu 24.04, OR-Tools 9.14.6206, pytest 8.4.2, AWS SAM CLI 1.175.0, and Docker Engine 29.1.3 (overlayfs). `sam build` succeeded for `public.ecr.aws/lambda/python:3.12`; the local invocation returned `OPTIMAL` with A+B, weight 7, value 15, capacity 7. The focused test suite reported 2 passed. Finch was not used. No AWS resources were deployed or provisioned.
-
-## Project guidance
-
-See [AGENTS.md](AGENTS.md), [PROJECT_SPEC.md](PROJECT_SPEC.md), [PROGRESS.md](PROGRESS.md), and [DECISIONS.md](DECISIONS.md). The master v1.0 specification remains authoritative.
+- [AGENTS.md](AGENTS.md): persistent development constraints.
+- [PROJECT_SPEC.md](PROJECT_SPEC.md): concise product and engineering scope.
+- [PROGRESS.md](PROGRESS.md): implemented work, current validation, and remaining tasks.
+- [DECISIONS.md](DECISIONS.md): architecture decisions and tradeoffs.
+- [docs/api-contract.md](docs/api-contract.md): API methods, request/version rules, and error shapes.
+- [docs/data-assumptions.md](docs/data-assumptions.md): synthetic data definitions and assumptions.
+- [docs/weather-sources.md](docs/weather-sources.md): source provenance and actual integration evidence.

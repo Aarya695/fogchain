@@ -2,6 +2,7 @@
 
 from typing import Any
 
+from fogchain.api.lambda_handler import handler as _api_handler
 from ortools.sat.python import cp_model
 
 ITEMS = (
@@ -51,6 +52,5 @@ def solve_knapsack() -> dict[str, Any]:
 
 
 def handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
-    """AWS Lambda entry point. The proof-of-concept event is intentionally unused."""
-    del event, context
-    return solve_knapsack()
+    """AWS Lambda entry point for the synchronous HTTP API."""
+    return _api_handler(event, context)
