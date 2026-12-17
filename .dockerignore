@@ -1,0 +1,11 @@
+.git
+.venv
+__pycache__
+.pytest_cache
+tests
+events
+AGENTS.md
+DECISIONS.md
+PROJECT_SPEC.md
+PROGRESS.md
+README.md
