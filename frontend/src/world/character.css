@@ -1,0 +1,233 @@
+.breath {
+  transform-origin: 150px 287px;
+  animation: breathe 4.2s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to {
+    transform: translateY(4px) rotate(1deg);
+  }
+}
+.head {
+  transform-origin: 150px 187px;
+}
+.tassel {
+  transform-origin: 98px 42px;
+  animation: bob 3s infinite alternate ease-in-out;
+}
+@keyframes bob {
+  to {
+    transform: rotate(6deg);
+  }
+}
+.blink {
+  animation: blink 6.3s linear infinite;
+}
+@keyframes blink {
+  0%,
+  31%,
+  34%,
+  88%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  32.5%,
+  89.5% {
+    transform: scaleY(0.06);
+  }
+}
+.elbow {
+  transform-origin: 77px 198px;
+}
+.wrist {
+  transform-origin: 266px 204px;
+}
+.sleeve {
+  transform-origin: 206px 198px;
+  transform: rotate(35deg);
+}
+.pose-greeting .sleeve,
+.pose-celebrating .sleeve {
+  transform: rotate(-25deg);
+}
+.pose-greeting .wrist,
+.pose-celebrating .wrist {
+  animation: wave 0.43s 0s ease-in-out 6 alternate;
+}
+@keyframes wave {
+  0% {
+    transform: rotate(-26deg);
+  }
+  to {
+    transform: rotate(25deg);
+  }
+}
+.pose-greeting .head,
+.pose-celebrating .head {
+  animation: nod 0.76s 0s 2 ease-in-out;
+}
+@keyframes nod {
+  50% {
+    transform: translateY(5px) rotate(-6deg);
+  }
+}
+.pose-celebrating .elbow {
+  transform: rotate(45deg);
+}
+.pose-concerned .head {
+  transform: rotate(-7deg) translateY(4px);
+}
+.pose-concerned.speaking .head {
+  animation: worry 0.55s ease-in-out 2;
+}
+@keyframes worry {
+  50% {
+    transform: translateY(10px) rotate(5deg);
+  }
+}
+.pose-concerned .elbow {
+  transform: rotate(-33deg);
+}
+.pose-thinking .head {
+  animation: ponder 1.7s ease infinite alternate;
+}
+.pose-thinking .wrist {
+  transform: rotate(-42deg);
+}
+@keyframes ponder {
+  from {
+    transform: translateY(8px) rotate(8deg);
+  }
+  to {
+    transform: translateY(13px) rotate(-5deg);
+  }
+}
+.pose-explaining .sleeve {
+  transform: rotate(-23deg);
+  animation: point 0.93s ease-in-out 2;
+}
+.pose-explaining .head {
+  transform: rotate(-5deg);
+}
+@keyframes point {
+  50% {
+    transform: rotate(-36deg);
+  }
+}
+.pose-failed .head {
+  animation: shake 0.44s ease 2;
+  transform: translateY(10px);
+}
+@keyframes shake {
+  40% {
+    transform: rotate(-9deg);
+  }
+  80% {
+    transform: rotate(6deg);
+  }
+}
+.speaking .whiskers {
+  animation: talk 0.32s ease-in-out alternate infinite;
+}
+@keyframes talk {
+  to {
+    transform: translateY(-2px);
+  }
+}
+.paused *,
+.paused *:before,
+.paused *:after {
+  animation-play-state: paused !important;
+}
+.leg {
+  transform-origin: 0 0;
+}
+.boot {
+  transform-origin: 0 68px;
+}
+[data-motion="walking"] .leg {
+  animation: step-leg 0.68s ease-in-out infinite;
+}
+[data-motion="walking"] .boot {
+  animation: step-boot 0.68s ease-in-out infinite;
+}
+[data-motion="walking"] .leg-1,
+[data-motion="walking"] .leg-1 .boot {
+  animation-delay: -0.34s;
+}
+[data-motion="walking"] .breath {
+  animation: step-body 0.34s ease-in-out infinite;
+}
+[data-motion="walking"] .elbow {
+  animation: arm-swing 0.68s ease-in-out infinite;
+}
+[data-motion="walking"] .sleeve {
+  animation: arm-swing 0.68s -0.34s ease-in-out infinite;
+}
+[data-motion="walking"] .wrist {
+  animation: none;
+  transform: rotate(74deg);
+}
+[data-motion="walking"] .head {
+  animation: none;
+}
+[data-gesture="jump"] .rig {
+  animation: leap 0.66s ease-in-out 2;
+}
+.speaking .lips {
+  animation: syllable 0.19s alternate infinite;
+}
+@keyframes step-leg {
+  0%,
+  100% {
+    transform: rotate(24deg);
+  }
+  25% {
+    transform: translateY(-17px) rotate(-2deg);
+  }
+  50% {
+    transform: rotate(-24deg);
+  }
+  75% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes step-boot {
+  0%,
+  100% {
+    transform: rotate(15deg);
+  }
+  35% {
+    transform: rotate(-19deg);
+  }
+  70% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes step-body {
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+@keyframes arm-swing {
+  0%,
+  100% {
+    transform: rotate(-26deg);
+  }
+  50% {
+    transform: rotate(35deg);
+  }
+}
+@keyframes leap {
+  15% {
+    transform: translateY(1%);
+  }
+  55% {
+    transform: translateY(-22%) rotate(5deg);
+  }
+}
+@keyframes syllable {
+  to {
+    ry: 7px;
+  }
+}

@@ -1,0 +1,854 @@
+.snow {
+  inset: -240px -100px 0;
+  background-image:
+    radial-gradient(circle at 14% 36%, white 1px, transparent 1.6px),
+    radial-gradient(circle at 42% 18%, #fff9df 1.3px, transparent 2px),
+    radial-gradient(circle at 80% 58%, #dff3ff 1px, transparent 1.4px),
+    radial-gradient(circle at 61% 91%, white 1px, transparent 1.8px),
+    radial-gradient(circle at 7% 70%, white 0.7px, transparent 1.4px);
+  background-size: var(--flake) var(--flake);
+  animation: fall 10s linear infinite;
+  --flake: 100px;
+  opacity: 0.55;
+}
+.snow.near {
+  --flake: 230px;
+  animation-duration: 6.5s;
+  opacity: 0.85;
+  filter: blur(0.45px);
+}
+@keyframes fall {
+  to {
+    transform: translateY(var(--flake));
+  }
+}
+.scene-spark i {
+  position: absolute;
+  height: 19px;
+  width: 16px;
+  background: #fff2aa;
+  clip-path: polygon(
+    50% 0,
+    61% 41%,
+    100% 50%,
+    61% 59%,
+    50% 100%,
+    39% 59%,
+    0 50%,
+    39% 41%
+  );
+  animation: glint 2s ease-out 2 both;
+}
+@keyframes glint {
+  0%,
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1) rotate(36deg);
+    opacity: 1;
+  }
+}
+.winter {
+  --ink: #fff5e2;
+  --surface: #102942;
+  --muted: #c2d3e4;
+  --soft: #0b2138;
+  --border: #405a73;
+  --accent: #ffd58a;
+  --cta: #ffd084;
+  --button: #2e1909;
+  --tint: #3c332a;
+  --warning: #ffddb4;
+  --warn: #422a27;
+  background:
+    radial-gradient(ellipse at 68% 0%, #184260, transparent 70vh), #071727;
+  color-scheme: dark;
+}
+.winter .mast {
+  background: #081728;
+  border-bottom: 1px solid #ffffff26;
+}
+.winter .brand svg {
+  color: var(--accent);
+}
+.winter .switch [aria-pressed="true"],
+.winter .primary-button {
+  background: linear-gradient(172deg, #ffe7ad, #ffc35e);
+  color: #281b09;
+}
+.winter .primary-button {
+  box-shadow: 0 3px 18px #ffc25915;
+}
+.winter {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  min-height: 470px;
+  overflow: hidden;
+}
+.winter .mast {
+  min-height: 58px;
+  padding: 6px 2%;
+}
+.winter .christmas-world {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(296px, 23vw, 380px);
+  gap: 0;
+  overflow: hidden;
+}
+.playfield {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  isolation: isolate;
+}
+.village-art {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  container-type: size;
+  background: #acc8ea;
+}
+.terrain,
+.tracks,
+.lanterns,
+.scene-spark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.terrain {
+  object-fit: fill;
+}
+.lanterns {
+  background:
+    radial-gradient(ellipse at 51% 39%, #ffe7ae60, transparent 17%),
+    radial-gradient(ellipse at 92% 47%, #fff1b965, transparent 7%),
+    linear-gradient(#112a5259, transparent 13%, transparent 84%, #0b15475c);
+  animation: lantern 4s ease alternate infinite;
+}
+@keyframes lantern {
+  from {
+    opacity: 0.45;
+  }
+}
+.snow,
+.scene-spark {
+  position: absolute;
+  pointer-events: none;
+  z-index: 8;
+}
+.objective {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  z-index: 9;
+  display: grid;
+  gap: 2px;
+  background: #081e39ee;
+  color: white;
+  border: 1px solid #ffe5ad88;
+  border-radius: 13px;
+  padding: 10px 17px;
+  box-shadow: 0 4px 18px #14244945;
+  pointer-events: none;
+  font-size: 15px;
+}
+.objective span {
+  color: var(--accent);
+  font-size: 12px;
+}
+.world-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #081728;
+  flex-wrap: wrap;
+}
+.world-bar a {
+  padding: 8px;
+}
+.world-bar small {
+  margin-left: auto;
+  font-size: 12px;
+}
+.world-bar button {
+  min-height: 40px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.world-bar [aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.village-art .spot {
+  position: absolute;
+  border: none;
+  min-height: 0;
+  background: none;
+  padding: 0;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  touch-action: manipulation;
+}
+.village-art .spot:hover:not(:disabled) {
+  box-shadow: none;
+  filter: brightness(1.14);
+}
+.spot:focus-visible {
+  outline: 4px solid #fff1a5;
+  box-shadow: 0 0 0 6px #184066;
+}
+.marker,
+.exit-pin {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 98%;
+  min-height: 25px;
+  font-size: clamp(11px, 1.2cqw, 15px);
+  line-height: 1.3;
+  color: white;
+  background: #09203af0;
+  border-radius: 16px;
+  border: 1px solid #dde7ffb8;
+  box-shadow: 0 3px 7px #0a133c50;
+  padding: 4px 10px;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.marker:after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 5px);
+  border: 5px solid transparent;
+  border-top-color: #0b2543;
+}
+.spot:hover .marker,
+.spot[aria-pressed="true"] .marker,
+.scene-truck .marker,
+.inbound-truck .marker {
+  background: #ffe29a;
+  color: #291e12;
+  border-color: #fff3d0;
+}
+.scene-truck .marker:after,
+.inbound-truck .marker:after {
+  border-top-color: #ffe29a;
+}
+.building {
+  width: 34%;
+  height: 25%;
+  left: 46%;
+  top: 23%;
+}
+.building .marker {
+  bottom: 63%;
+}
+.crates {
+  width: 7%;
+  left: 35%;
+  top: 48%;
+}
+.crates svg {
+  width: 100%;
+  filter: drop-shadow(2px 5px 2px #12214877);
+}
+.exit-pin {
+  top: 33%;
+  bottom: auto;
+  left: 91%;
+  color: #fff4ca;
+}
+.truck {
+  width: 11%;
+}
+.tyres {
+  position: absolute;
+  inset: 50% 0 5%;
+  background: #09132470;
+  border-radius: 60%;
+  transform: rotate(18deg);
+  filter: blur(4px);
+}
+.lorry {
+  position: absolute;
+  inset: 0;
+  background: url(/winter/lorry.webp) 0 0/200% 200% no-repeat;
+  filter: drop-shadow(0 4px 2px #160c1344);
+}
+.headlights {
+  position: absolute;
+  width: 67%;
+  height: 27%;
+  top: 80%;
+  left: 77%;
+  background: linear-gradient(90deg, #fff6a0bb, transparent);
+  clip-path: polygon(0 37%, 100% 0, 100% 100%, 0 57%);
+  transform: rotate(25deg);
+  pointer-events: none;
+}
+.spare-truck .lorry {
+  filter: hue-rotate(185deg) saturate(1.3);
+}
+.scene-truck .tyres,
+.spot[aria-pressed="true"] .tyres {
+  box-shadow:
+    0 0 0 5px #ffe075,
+    0 0 24px 14px #ffb927;
+  filter: none;
+}
+.inbound-truck {
+  left: 21%;
+  top: 58%;
+  animation: approach 3.4s cubic-bezier(0.25, 0.5, 0.3, 1) both;
+}
+.inbound-truck .lorry {
+  filter: hue-rotate(34deg) saturate(1.5);
+}
+@keyframes approach {
+  from {
+    left: 2%;
+    top: 46%;
+  }
+}
+.fog {
+  position: absolute;
+  pointer-events: none;
+  inset: 26% 59% 20% -14%;
+  z-index: 2;
+  transition: opacity 1.6s;
+  animation: gather 2.2s ease;
+}
+.fog i {
+  mask-image: radial-gradient(ellipse closest-side, #000 52%, transparent);
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 54%, #e1e9ffdd, transparent 62%),
+    radial-gradient(ellipse at 70% 60%, #ffffffd6, transparent 45%);
+  animation: fog-roll 8s ease-in-out infinite alternate;
+}
+.fog i + i {
+  inset: 15% 3% -15% 5%;
+  animation-direction: alternate-reverse;
+  animation-duration: 5s;
+}
+.illuminated .fog {
+  opacity: 0.2;
+}
+@keyframes gather {
+  from {
+    opacity: 0.05;
+  }
+}
+@keyframes fog-roll {
+  to {
+    transform: translate(12%, 6%);
+  }
+}
+.tracks {
+  fill: none;
+  stroke: #ffe68b;
+  stroke-width: 0.62;
+  stroke-dasharray: 2 1;
+  filter: drop-shadow(0 1px 4px #e16e06);
+  animation: trail 2s linear infinite;
+}
+@keyframes trail {
+  to {
+    stroke-dashoffset: -6;
+  }
+}
+.scene-truck {
+  animation-delay: var(--wait);
+}
+.travelling {
+  animation-name: trip;
+  animation-duration: 5.6s;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+.travelling .lorry {
+  animation: turn 5.6s var(--wait) steps(1) forwards;
+}
+.travelling .headlights {
+  animation: turn-lights 5.6s var(--wait) steps(1) forwards;
+}
+@keyframes trip {
+  28% {
+    left: calc(64% - var(--lane));
+    top: 66%;
+  }
+  45% {
+    left: calc(68% - var(--lane));
+    top: 74%;
+  }
+  54% {
+    left: calc(72% - var(--lane));
+    top: calc(72% + var(--lane));
+  }
+  100% {
+    left: var(--tx);
+    top: var(--ty);
+  }
+}
+@keyframes turn {
+  0% {
+    background-position: 0 0;
+  }
+  40% {
+    background-position: 0 100%;
+  }
+  52%,
+  100% {
+    background-position: 100% 0;
+  }
+}
+@keyframes turn-lights {
+  50%,
+  100% {
+    top: 18%;
+    left: 81%;
+    transform: rotate(-37deg);
+  }
+}
+.walker {
+  position: absolute;
+  z-index: 6;
+  width: 6.2%;
+  left: 73%;
+  top: 60%;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+.walker.grand {
+  width: 16%;
+}
+.walker .portrait {
+  filter: drop-shadow(1px 3px 2px #12203b55);
+}
+.walker[data-facing="-1"] .portrait {
+  transform: scaleX(-1);
+}
+.rig {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.contact {
+  position: absolute;
+  width: 92%;
+  bottom: -2%;
+  height: 11%;
+  background: #12103355;
+  filter: blur(3px);
+  border-radius: 50%;
+}
+.spoken {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(235px, 32cqw);
+  border-radius: 16px;
+  padding: 10px 16px;
+  text-align: center;
+  line-height: 1.35;
+  background: #fff9ed;
+  color: #12203b;
+  box-shadow: 0 3px 14px #18153951;
+  font-size: clamp(13px, 1.43cqw, 18px);
+  font-weight: 650;
+}
+.spoken:after {
+  content: "";
+  position: absolute;
+  top: 99%;
+  left: 45%;
+  border: 9px solid transparent;
+  border-top-color: #fff9ed;
+}
+.walker:not(.grand) .spoken {
+  bottom: auto;
+  top: calc(100% + 9px);
+}
+.walker:not(.grand) .spoken:after {
+  top: auto;
+  bottom: 99%;
+  border-top-color: transparent;
+  border-bottom-color: #fff9ed;
+}
+.mission-sheet {
+  padding: clamp(14px, 1.4vw, 26px);
+  background: linear-gradient(152deg, #153451, #081a30 78%);
+  box-shadow: -5px 0 20px #09173333;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #647c90 #09182b;
+  font-size: 15px;
+}
+.mission-sheet > * {
+  flex-shrink: 0;
+}
+.mission-sheet h2 {
+  font-size: 23px;
+}
+.mission-sheet p {
+  line-height: 1.5;
+  color: #e7eef9;
+}
+.mission-sheet h1 {
+  font:
+    700 clamp(34px, 3.5vw, 53px) / 1.1 Georgia,
+    serif;
+  color: #ffe09b;
+}
+.mission-sheet h1:lang(hi) {
+  font-family: "Nirmala UI", sans-serif;
+  line-height: 1.3;
+}
+.intro-sheet {
+  justify-content: safe center;
+  gap: 23px;
+}
+.start-mission {
+  min-height: 56px;
+}
+.mission-sheet .mission-card {
+  background: none;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+}
+.mission-sheet .estimates,
+.mission-sheet .recovery,
+.mission-sheet .choice-title,
+.trip-short,
+.end-actions,
+.inspection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.estimates {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+.estimates .pair {
+  align-items: end;
+}
+.estimates label {
+  font-size: 13px;
+}
+.mission-sheet .recovery {
+  border: none;
+  font-size: 14px;
+}
+.mission-sheet .recovery p,
+.mission-sheet .recovery small {
+  font-size: 14px;
+}
+.mission-sheet .approve-button {
+  position: sticky;
+  bottom: 0;
+}
+.mission-sheet .outlook,
+.trip-short,
+.inspection {
+  padding: 12px;
+  background: #071a2e;
+  border: 1px solid #41607e;
+  border-radius: 12px;
+}
+.inspection .row {
+  flex-wrap: nowrap;
+}
+.inspection h2 {
+  font-size: 18px;
+}
+.cross {
+  min-width: 40px;
+  padding: 4px;
+  font-size: 21px;
+}
+.outlook strong,
+.trip-short b,
+.estimates strong {
+  color: var(--accent);
+}
+.outlook .result-line {
+  margin: 8px 0;
+  font-size: 13px;
+  gap: 4px;
+}
+.outlook .band {
+  height: 6px;
+}
+.outlook .counts {
+  font-size: 13px;
+  gap: 3px 8px;
+}
+.quick-pick {
+  display: grid;
+  gap: 6px;
+}
+.pick {
+  background: #0b1d32;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 2px 10px;
+}
+.pick.picked {
+  background: #3d3026;
+  border-color: var(--accent);
+}
+.pick button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 6px 2px;
+  text-align: left;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.pick button b {
+  white-space: nowrap;
+}
+.pick summary {
+  min-height: 32px;
+  padding: 4px;
+  font-size: 13px;
+}
+.pick .alternative-card {
+  flex-wrap: nowrap;
+}
+.pick small {
+  margin-bottom: 8px;
+}
+.mission-sheet .decision-actions {
+  grid-template-columns: 1fr;
+  border: none;
+  padding: 0;
+  display: grid;
+  bottom: 0;
+  box-shadow: 0 7px 12px #091931;
+}
+.mission-sheet .decision-actions button {
+  width: 100%;
+}
+.winter .evidence-drawer {
+  width: min(95vw, 930px);
+}
+.evidence-drawer .sheet {
+  margin-top: 12px;
+}
+.winter :focus-visible {
+  outline-color: #ffd57a;
+}
+@media (max-width: 950px) {
+  .winter .mast {
+    min-height: 0;
+    gap: 5px;
+  }
+  .winter .christmas-world {
+    grid-template-columns: 100%;
+    grid-template-rows: clamp(270px, 46dvh, 58vw) 1fr;
+  }
+  .winter .playfield {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .winter .mission-sheet {
+    padding: 14px 5%;
+    gap: 10px;
+  }
+  .winter .mission-sheet h1 {
+    font-size: 32px;
+  }
+  .world-bar {
+    gap: 4px;
+    padding: 4px;
+    justify-content: space-evenly;
+  }
+  .world-bar button,
+  .world-bar a {
+    padding: 5px;
+    font-size: 12px;
+    min-height: 38px;
+  }
+  .world-bar small {
+    flex-basis: 100%;
+    margin: 0;
+    text-align: center;
+    font-size: 11px;
+  }
+  .objective {
+    font-size: 12px;
+    top: 6px;
+    left: 6px;
+    padding: 5px 10px;
+  }
+  .objective span {
+    font-size: 10px;
+  }
+  .marker,
+  .exit-pin {
+    font-size: 10px;
+    min-height: 0;
+    padding: 2px 6px;
+  }
+  .spoken {
+    font-size: 12px;
+    padding: 5px 7px;
+    max-width: 42cqw;
+  }
+}
+@media (max-width: 620px) {
+  .winter .christmas-world {
+    grid-template-rows: min(44dvh, calc(65vw + 65px)) minmax(0, 1fr);
+  }
+  .walker {
+    width: 8.2%;
+  }
+  .walker.grand {
+    width: 19%;
+  }
+  .spot:before {
+    content: "";
+    position: absolute;
+    min-width: 44px;
+    min-height: 44px;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+  }
+  .marker {
+    font-size: 9px;
+  }
+  .scene-truck .marker,
+  .truck .marker {
+    bottom: -40%;
+  }
+  .crates .marker {
+    left: 18%;
+    bottom: 115%;
+  }
+  .spoken {
+    font-size: 11px;
+  }
+  .objective {
+    font-size: 11px;
+  }
+}
+@media (max-height: 605px) and (orientation: landscape) {
+  .winter {
+    min-height: 330px;
+  }
+  .winter .christmas-world {
+    grid-template-columns: minmax(0, 1fr) 265px;
+    grid-template-rows: 100%;
+  }
+  .winter .mast {
+    flex-wrap: nowrap;
+  }
+  .winter .switch {
+    order: 0;
+    flex: initial;
+  }
+  .winter .connection-chip {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-spark {
+    display: none;
+  }
+}
+
+.spot-select {
+  position: absolute;
+  z-index: 10;
+  right: 12px;
+  top: 15px;
+  max-width: 30%;
+  width: fit-content;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #0a1c36eb;
+}
+@media (min-width: 621px) {
+  .crowded .walker {
+    width: 5.2%;
+  }
+}
+.crowded .truck:not(.inbound-truck) {
+  width: 8%;
+}
+.crowded
+  .truck:not(.inbound-truck):not(:hover):not(:focus-visible):not(.scene-truck)
+  .marker {
+  display: none;
+}
+.crowded .spare-truck .lorry {
+  filter: hue-rotate(185deg);
+}
+.crowded .truck .marker {
+  font-size: 10px;
+  padding: 2px 6px;
+}
+.crowded .truck:not(.inbound-truck) {
+  z-index: 4;
+}
+.illuminated .walker[data-facing="1"]:not(.grand) .spoken {
+  left: 0;
+  transform: translateX(-73%);
+}
+.illuminated .walker[data-facing="1"]:not(.grand) .spoken:after {
+  left: 80%;
+}
+@media (max-width: 950px) {
+  .spot-select {
+    top: 6px;
+    right: 6px;
+    font-size: 12px;
+    min-height: 38px;
+    padding: 6px;
+  }
+  .crowded .truck:not(:focus-visible) .marker {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .spot-select {
+    max-width: 37%;
+  }
+  .crowded .truck:not(.inbound-truck):before {
+    min-width: 34px;
+    min-height: 34px;
+  }
+  .illuminated .walker[data-facing="1"]:not(.grand) .spoken {
+    transform: translateX(-84%);
+  }
+  .village-art:not(.illuminated) .walker:not(.grand) .spoken {
+    max-width: 39cqw;
+    top: calc(100% + 4px);
+  }
+  .village-art .truck:not(.inbound-truck) .marker {
+    bottom: 98%;
+  }
+}

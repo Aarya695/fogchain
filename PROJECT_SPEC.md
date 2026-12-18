@@ -1,28 +1,38 @@
 # FogChain project specification
 
-## Purpose
+## Purpose and safety boundary
 
-FogChain is a human-operated logistics decision-support prototype. Given delayed inbound cargo and a versioned operating state, it compares whether to leave, hold, or use a confirmed spare, while respecting physical and service constraints. It is not an autonomous dispatch or road-safety system.
+FogChain is a weather-aware logistics decision-support system for a human dispatcher deciding whether a scheduled truck should leave, hold for inbound cargo, or use a confirmed spare. It must not issue dispatch instructions or imply that weather point visibility determines road speed. It is not a source of actual company/fleet records.
 
-## Product and engineering principles
+## Source data and uncertainty
 
-- Prefer feasible, explainable alternatives and explicit unassigned shipments over impossible schedules.
-- Use realistic, reproducible seeded synthetic logistics inputs; never represent them as company records.
-- Label real weather observations/forecasts separately from simulated stress scenarios. Airport visibility is context, not a highway-speed measurement.
-- Keep actual arrival outcomes unavailable to the planner; use them only for evaluation/replay.
-- Compare algorithms on identical inputs and policies, independently check every solution, and publish measured results honestly.
-- Require human approval for versioned plans and reject stale approvals.
+- Use reproducible seeded synthetic logistics scenarios with explicit assumptions and provenance.
+- Integrate weather only as contextual observed/forecast evidence, with source, units, timestamps, attribution, quality and cache status.
+- Keep estimated delay used in planning separate from realized delay used only for post-decision evaluation/replay.
+- Never infer vehicle/spare availability, spare capacity, cargo, or repositioning.
 
-## Target stack
+## Optimization
 
-Python 3.12, OR-Tools CP-SAT, Pydantic, Boto3, AWS Lambda, API Gateway, DynamoDB, CloudWatch, AWS SAM, and a React/TypeScript/Vite/Tailwind frontend. Keep the optimization core independently runnable without AWS. No LLM dependency or unnecessary AWS services.
+- Use Python 3.12, OR-Tools CP-SAT and Pydantic.
+- Compare leave, permitted hold, and confirmed-spare strategies over fixed departures.
+- Enforce cargo readiness, vehicle weight/volume capacity, vehicle/dock conflicts, loading/receiving windows, deadlines, locked assignments, availability and budgets.
+- Explicitly account for every shipment, including unassigned shipments with reasons.
+- Support configurable service/cost policies, explainable recommendations, bounded solver execution and deterministic timeout fallback.
+- Independently verify every proposed plan. Compare against fair baselines on identical inputs and report measured wins/losses/ties and outcomes without extrapolating beyond the test set.
+- Compute sampled delay/budget sensitivity outside the synchronous API request and reject stale approvals.
 
-## First milestone: runtime proof of concept
+## Architecture and API
 
-Build a minimal Python 3.12 Lambda container with OR-Tools and a mathematically verifiable CP-SAT example. Test it locally, build with SAM, invoke with SAM locally, and verify the returned result. Do not deploy, provision cloud resources, build the full UI, or start the complete logistics optimizer in this milestone.
+Keep the domain/optimization core independent of AWS. Use a synchronous API Gateway HTTP API backed by Lambda, DynamoDB in the deployment template, and a working local SQLite repository. Version sessions/plans, deduplicate requests, and use conditional writes for concurrent state changes and approvals. Human approval is recorded only; it never dispatches a vehicle.
 
-The proof-of-concept model is a 0/1 knapsack with capacity 7 and items A=(weight 4, value 9), B=(3, 6), and C=(2, 5). Its unique optimum is A+B, total weight 7 and total value 15.
+Target deployment tools: AWS SAM, Boto3, CloudWatch, and Finch if it is validated; Docker Engine in WSL has been used for current local validation. Do not deploy or provision AWS resources without explicit approval.
 
-## Later product scope (not part of this milestone)
+The deployed API must require a JWT authorizer, restrict CORS to the exact frontend origin, and apply request throttling. A missing identity provider or allowed-origin configuration is a deployment blocker; local-only behavior is not a production security boundary.
 
-Separate domain/scenario/weather/candidate generation, fair baselines, CP-SAT, independent feasibility checking, explanations, metrics/replay, API/state persistence, infrastructure, and frontend. Model fixed departures, readiness/capacity/docks/receiving/deadlines/vehicle conflicts/budget, explicit unassigned cargo, uncertainty and decision flip points. Use observed weather only with provenance and no look-ahead. Complete P0 work before optional cloud hosting or enterprise features.
+## Frontend boundary
+
+The local backend and verification gates are recorded in [PROGRESS.md](PROGRESS.md). One React/TypeScript/Vite application provides Operations and Christmas views over a single decision session. Switching views preserves planning inputs, comparisons, drafts and approvals without sending mutations. The API provides operational metrics and recommendations. Christmas illustrations reflect checked plans and human approval. The [winter redesign](docs/premium/README.md) uses original artwork, operator-controlled narration and compressed schedule animation. A checked Leave alternative provides the reference for service and cash comparisons.
+
+## Current evidence
+
+Implemented scope and remaining blockers are tracked in [PROGRESS.md](PROGRESS.md). Current sample evaluation evidence is recorded in [docs/evaluation-results.md](docs/evaluation-results.md); it is a small synthetic demonstration and not a production performance claim.
