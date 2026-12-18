@@ -8,7 +8,7 @@ it("uses the spare cue only when relevant and schedules the approval before laug
 });
 it("silently falls back when a clip is missing", () => {
   const missing = vi.fn();
-  playReactions(["welcome"], vi.fn(), missing, {})();
+  playReactions("en", ["welcome"], vi.fn(), missing, {})();
   expect(missing).toHaveBeenCalledTimes(1);
 });
 it("stops a pending queue and ignores late playback events", () => {
@@ -23,7 +23,7 @@ it("stops a pending queue and ignores late playback events", () => {
   vi.stubGlobal("Audio", Clip);
   const playing = vi.fn(),
     missing = vi.fn();
-  const cancel = playReactions(["solution", "spare"], playing, missing, {
+  const cancel = playReactions("en", ["solution", "spare"], playing, missing, {
     "./world/reactions/aha.mp3": "a",
     "./world/reactions/lets-go.mp3": "b",
   });
@@ -48,10 +48,63 @@ it("plays the recorded spare cue even when the solution recording is absent", ()
   }
   vi.stubGlobal("Audio", Clip);
   const missing = vi.fn();
-  const stop = playReactions(reactions("explaining", true), vi.fn(), missing, {
-    "./world/reactions/lets-go.mp3": "spare.mp3",
-  });
+  const stop = playReactions(
+    "en",
+    reactions("explaining", true),
+    vi.fn(),
+    missing,
+    {
+      "./world/reactions/lets-go.mp3": "spare.mp3",
+    },
+  );
   expect(missing).toHaveBeenCalledOnce();
   expect(play).toHaveBeenCalledOnce();
   stop();
+});
+
+it("keeps Hindi silent when only the English equivalent exists", () => {
+  const missing = vi.fn();
+  const create = vi.fn();
+  vi.stubGlobal("Audio", create);
+  playReactions("hi", ["welcome"], vi.fn(), missing, {
+    "./world/reactions/ho-ho-ho.mp3": "english.mp3",
+  })();
+  expect(missing).toHaveBeenCalledWith("welcome");
+  expect(create).not.toHaveBeenCalled();
+});
+
+it("cancels the queued Hindi laugh and ignores a late play event", () => {
+  const created: HTMLAudioElement[] = [];
+  class Clip {
+    pause = vi.fn();
+    play = async () => {};
+    src: string;
+    constructor(src: string) {
+      this.src = src;
+      created.push(this as unknown as HTMLAudioElement);
+    }
+  }
+  vi.stubGlobal("Audio", Clip);
+  const notify = vi.fn();
+  const stop = playReactions(
+    "hi",
+    ["approval", "celebration"],
+    notify,
+    vi.fn(),
+    {
+      "./world/reactions/hi-success.mp3": "success",
+      "./world/reactions/hi-welcome.mp3": "laugh",
+    },
+  );
+  const first = created[0]!;
+  expect(first.src).toBe("success");
+  const ended = first.onended!;
+  first.onplaying!(new Event("playing"));
+  first.onplaying!(new Event("playing"));
+  expect(notify.mock.calls.filter(([active]) => active)).toHaveLength(1);
+  stop();
+  ended.call(first, new Event("ended"));
+  first.onplaying!(new Event("playing"));
+  expect(created).toHaveLength(1);
+  expect(notify).toHaveBeenLastCalledWith(false);
 });

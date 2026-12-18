@@ -1,8 +1,24 @@
 # Santa reaction recordings
 
-Select **Christmas → Sound on**. The audio is opt-in. **Replay** requests the current reaction again and enables sound. **Mute** cancels the active clip and its queue. **CC** controls contextual captions in English and Hindi. The same short recordings play in both languages. No audio is sent to a speech service.
+Select **Christmas → Sound on**. The audio is opt-in. **Replay** requests the current reaction again and enables sound. **Mute** cancels the active clip and its queue. **CC** controls contextual captions in English and Hindi. Select **हिन्दी** and **आवाज़ चालू करें** for Hindi. Changing the language stops the active clip and cancels its queue. Use **फिर सुनें** to hear the current reaction in Hindi. No reaction replays automatically just because the language changed. No audio is sent to a speech service.
 
-## Source and edits
+## Hindi recordings · 19 December 2026
+
+The owner supplied five files named as below with an extra `.mpeg` suffix. All Hindi cues use this set exclusively. The English MP3s retained their original SHA-256 hashes. No public distribution rights were inferred from the local demo request.
+
+| Clip | Event | Caption | Seconds |
+|---|---|---|---:|
+| [hi-welcome.mp3](hi-welcome.mp3) | Welcome and celebration | हो हो हो! बल्ले बल्ले! | 2.22 |
+| [hi-disruption.mp3](hi-disruption.mp3) | Delayed inbound truck | ओ तेरी! | 1.05 |
+| [hi-thinking.mp3](hi-thinking.mp3) | Pending comparison or solve | हम्म… | 1.17 |
+| [hi-recommendation.mp3](hi-recommendation.mp3) | Recommended spare | चलो जी, चलो! | 0.99 |
+| [hi-success.mp3](hi-success.mp3) | Confirmed approval | वधिया जी, वधिया! | 1.13 |
+
+FFmpeg trimmed edge silence, applied a 60 Hz high-pass and brief edge fades, then adjusted gain without changing voice pitch or tempo. All five mono 48 kHz, 112 kb/s exports measured −18.1 LUFS integrated, matching the median of the original English clips. Hindi true peaks stayed at or below −3.3 dBTP. The files total 96,316 bytes.
+
+The Hindi mouth animation follows the measured syllable groups and pauses of each clip. On-screen speech starts with actual media playback. The regular mission text returns after the cue. If playback fails the app shows the localized caption with no cross-language voice substitution. [Watch the Hindi mission](../../../../docs/world/hindi-reactions.webm).
+
+## English source and edits
 
 The owner supplied two MPEG files on 18 December 2026 for integration into the local FogChain demo. The original files remain outside the project. No separate file named `santaaa.mp3` was found with them. No external stock audio or synthesized voices were added. The recordings do not include a separate licensing or performer-consent record. Confirm redistribution rights before public release.
 

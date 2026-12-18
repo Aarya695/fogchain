@@ -1,6 +1,6 @@
 import type { Mood } from "./mission";
-// Only approved local files from this build can be played. Absence is a supported state.
-export const reactionFiles = {
+import type { Language } from "./locale";
+const english = {
   welcome: "ho-ho-ho",
   disruption: "oh-no",
   thinking: "hmm",
@@ -10,7 +10,26 @@ export const reactionFiles = {
   celebration: "ho-ho-ho",
   failure: "oh-dear",
 } as const;
-export type Reaction = keyof typeof reactionFiles;
+export type Reaction = keyof typeof english;
+const reactionFiles: Record<Language, Partial<Record<Reaction, string>>> = {
+  en: english,
+  hi: {
+    welcome: "hi-welcome",
+    disruption: "hi-disruption",
+    thinking: "hi-thinking",
+    spare: "hi-recommendation",
+    approval: "hi-success",
+    celebration: "hi-welcome",
+  },
+};
+export const hindiCaptions: Partial<Record<Reaction, string>> = {
+  welcome: "हो हो हो! बल्ले बल्ले!",
+  disruption: "ओ तेरी!",
+  thinking: "हम्म…",
+  spare: "चलो जी, चलो!",
+  approval: "वधिया जी, वधिया!",
+  celebration: "हो हो हो! बल्ले बल्ले!",
+};
 export function reactions(mood: Mood, spare: boolean): Reaction[] {
   switch (mood) {
     case "greeting":
@@ -35,9 +54,10 @@ const files = import.meta.glob<string>("./world/reactions/*.mp3", {
   import: "default",
 });
 export function playReactions(
+  language: Language,
   queue: Reaction[],
   playing: (state: boolean, cue?: Reaction) => void,
-  missing: () => void,
+  missing: (cue: Reaction) => void,
   clips: Readonly<Record<string, string>> = files,
 ) {
   let cancelled = false,
@@ -48,22 +68,28 @@ export function playReactions(
     playing(false);
     const key = queue.shift();
     if (!key) return;
-    const src = clips["./world/reactions/" + reactionFiles[key] + ".mp3"];
+    const file = reactionFiles[language][key];
+    const src = file && clips["./world/reactions/" + file + ".mp3"];
     if (!src) {
-      missing();
-      next();
+      missing(key);
+      if (queue.length) next();
       return;
     }
     const audio = (active = new Audio(src));
     const failed = () => {
       if (!cancelled && active === audio) {
         active = undefined;
-        missing();
-        next();
+        audio.pause();
+        playing(false);
+        missing(key);
       }
     };
+    let started = false;
     audio.onplaying = () => {
-      if (!cancelled && active === audio) playing(true, key);
+      if (!cancelled && active === audio && !started) {
+        started = true;
+        playing(true, key);
+      }
     };
     audio.onerror = failed;
     audio.onended = () => {

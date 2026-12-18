@@ -1,7 +1,7 @@
 export const messages = {
   greetShort: [
     "Ho, ho, ho! Welcome to the depot!",
-    "हो हो हो! गोदाम में आपका स्वागत है!",
+    "हो हो हो! बल्ले बल्ले!",
   ],
   delayShort: [
     "{n} shipments inbound · Delay {time}",

@@ -231,3 +231,113 @@
     ry: 7px;
   }
 }
+
+/* One pass per recording. The rests follow the measured gaps in the Hindi takes. */
+.speaking:lang(hi) .lips {
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-timing-function: ease-in-out;
+}
+.speaking:lang(hi):is([data-reaction="welcome"], [data-reaction="celebration"])
+  .lips {
+  animation-name: hi-laugh;
+  animation-duration: 2.22s;
+}
+.speaking:lang(hi)[data-reaction="disruption"] .lips {
+  animation-name: hi-concern;
+  animation-duration: 1.053s;
+}
+.speaking:lang(hi)[data-reaction="thinking"] .lips {
+  animation-name: hi-hum;
+  animation-duration: 1.166s;
+}
+.speaking:lang(hi)[data-reaction="spare"] .lips {
+  animation-name: hi-go;
+  animation-duration: 0.992s;
+}
+.speaking:lang(hi)[data-reaction="approval"] .lips {
+  animation-name: hi-success;
+  animation-duration: 1.132s;
+}
+@keyframes hi-laugh {
+  0%,
+  12%,
+  16%,
+  25%,
+  31%,
+  54%,
+  63%,
+  72%,
+  80%,
+  89%,
+  100% {
+    ry: 1px;
+  }
+  6%,
+  21%,
+  41%,
+  68%,
+  76%,
+  85%,
+  94% {
+    ry: 8px;
+  }
+}
+@keyframes hi-concern {
+  0%,
+  14%,
+  27%,
+  53%,
+  100% {
+    ry: 1px;
+  }
+  8%,
+  38%,
+  73% {
+    ry: 7px;
+  }
+}
+@keyframes hi-hum {
+  12%,
+  78% {
+    ry: 3px;
+  }
+}
+@keyframes hi-go {
+  0%,
+  21%,
+  35%,
+  49%,
+  67%,
+  100% {
+    ry: 1px;
+  }
+  10%,
+  27%,
+  43%,
+  58%,
+  81% {
+    ry: 7px;
+  }
+}
+@keyframes hi-success {
+  0%,
+  16%,
+  32%,
+  45%,
+  61%,
+  74%,
+  86%,
+  100% {
+    ry: 1px;
+  }
+  10%,
+  25%,
+  38%,
+  53%,
+  67%,
+  80%,
+  92% {
+    ry: 7px;
+  }
+}

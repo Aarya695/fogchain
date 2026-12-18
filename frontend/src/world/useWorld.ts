@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { FogChainController } from "../useFogChain";
 import type { LogisticsScenario, RecoveryPlan } from "../api/types";
 import { journeys, snapshot } from "../logistics";
+import { hindiCaptions } from "../voice";
 import { useSantaVoice } from "../useSanta";
 import type { Mood } from "../mission";
 
@@ -185,8 +186,13 @@ export function useWorld(c: FogChainController) {
     stage === "COMPARISON" &&
     c.recovery.isRecommended &&
     trucks.some(({ trip }) => trip?.d.action === "spare");
+  // Inspection poses can differ from mission events. Inspection alone never
+  // earns a recommendation, a second disruption cue or an approval replay.
   const reactionMood =
-    (focus && !planning && stage !== "ERROR" && focus !== "inbound") ||
+    (planning && c.busy !== "comparing" && c.busy !== "solving") ||
+    (mood === "concerned" &&
+      (stage !== "DISRUPTION" || !disruption?.inbound)) ||
+    (focus && !planning && stage !== "ERROR" && mood !== "concerned") ||
     (mood === "explaining" &&
       (stage !== "COMPARISON" || !c.recovery.isRecommended))
       ? "idle"
@@ -247,7 +253,10 @@ export function useWorld(c: FogChainController) {
     sheet,
     actor,
     voice,
-    words,
+    words:
+      u.hi && voice.captionCue
+        ? (hindiCaptions[voice.captionCue] ?? words)
+        : words,
     paused,
     pause,
     pass,

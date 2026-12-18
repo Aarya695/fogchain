@@ -2,6 +2,10 @@
 
 ## Current status
 
+### Hindi Santa audio on 19 December 2026
+
+The [Hindi demonstration](docs/world/hindi-reactions.webm) uses all five newly supplied recordings. The five English source hashes are unchanged. [Audio notes](frontend/src/world/reactions/README.md) document the captions, processing and mapping. Language changes cancel the active reaction and the rest of its queue. Failed media uses localized captions. All 20 frontend unit tests, 22 browser tests against local SAM, TypeScript and the production build passed. See the [verification report](docs/world/README.md) for timing and device limitations.
+
 ### Local Santa reactions on 18 December 2026
 
 The visual foundation was accepted. Five [edited recordings](frontend/src/world/reactions/README.md) now play with Santa’s gestures in the [mission capture with sound](docs/world/reactions.webm). The default remains muted until the user enables sound or replay. “Aha” and “Oh dear” remain caption-only. Santa is smaller during missions. The opening, scenes, backend and Operations workflow remain intact. TypeScript, production build, 18 frontend tests and all 20 Chrome tests against warm SAM passed. The browser checked actual audio samples, changing joints, mute, replay, fallback and approval gating. Final listening on the owner’s speakers remains open.

@@ -4,9 +4,9 @@ FogChain is a human-operated, weather-aware logistics decision-support prototype
 
 ## Current implementation
 
-Open the [interactive world gallery](docs/world/index.html), watch the [mission recording with sound](docs/world/reactions.webm) or read the [implementation and QA report](docs/world/README.md). See [local setup and tests](frontend/README.md) for startup commands, exact-origin CORS and sensitivity preparation.
+Open the [interactive world gallery](docs/world/index.html), watch the [Hindi](docs/world/hindi-reactions.webm) or [English](docs/world/reactions.webm) mission with sound or read the [implementation and QA report](docs/world/README.md). See [local setup and tests](frontend/README.md) for startup commands, exact-origin CORS and sensitivity preparation.
 
-Operations opens by default. Switch to Christmas or Hindi without losing a draft or changing the session. After explicit approval, Driver View shows one vehicle’s planned movements and cargo in a read-only local demonstration. In Christmas, choose **Start Mission**, open the canonical scenario and inspect the inbound truck or sorting hub. The world uses a full-body SVG Santa, independent trucks and localized captions. Select **Sound on** to hear [five locally recorded reactions](frontend/src/world/reactions/README.md). Missing cues use captions.
+Operations opens by default. Switch to Christmas or Hindi without losing a draft or changing the session. After explicit approval, Driver View shows one vehicle’s planned movements and cargo in a read-only local demonstration. In Christmas, choose **Start Mission**, open the canonical scenario and inspect the inbound truck or sorting hub. The world uses a full-body SVG Santa, independent trucks and localized captions. Select **Sound on** to hear [five recorded reactions in the selected language](frontend/src/world/reactions/README.md). Missing cues use captions.
 
 The [previous product report](docs/product/README.md), [corrective review](docs/corrective-review.md) and [earlier visual gallery](docs/premium/index.html) document prior iterations.
 

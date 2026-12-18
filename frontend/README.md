@@ -36,7 +36,7 @@ Rebuild and restart SAM after backend changes. A previously running warm contain
 
 ## Demo workflow
 
-Select Christmas and **Start Mission** for the illustrated opening. The scenario form is available directly in Operations. The mode switch never submits the form. Inspect the inbound truck, cargo, sorting hub or a parked vehicle directly or use the object selector. The planning sheet compares the selected option with leaving on schedule when that baseline is available. **Pause** freezes movement. **Sound on**, **Mute**, **Replay** and **CC** control short local reactions and captions. Enable **Sound on** to hear [five bundled recordings](src/world/reactions/README.md). Unavailable cues use captions. Reduced motion skips travel. The approved route compresses waits and depicts planned departure order.
+Select Christmas and **Start Mission** for the illustrated opening. The scenario form is available directly in Operations. The mode switch never submits the form. Inspect the inbound truck, cargo, sorting hub or a parked vehicle directly or use the object selector. The planning sheet compares the selected option with leaving on schedule when that baseline is available. **Pause** freezes movement. **Sound on**, **Mute**, **Replay** and **CC** control short local reactions and captions. Enable **Sound on** to hear [five recordings per language](src/world/reactions/README.md). Unavailable cues use captions. Reduced motion skips travel. The approved route compresses waits and depicts planned departure order.
 
 Use **Details** to find the full ID and connection form inside **Engineering evidence**. After confirming approval, open **Driver View** to inspect one truck at a time. The app checks the latest approved revision on entry. This is a local snapshot with no driver authentication. The **Review** link leads to the saved plan. A preview is never approved directly.
 
@@ -100,7 +100,7 @@ $env:FOGCHAIN_GALLERY = "1"
 npm run test:browser
 ```
 
-Gallery capture updates the JPEGs in `docs/premium`. To include grid checks, set `FOGCHAIN_TEST_SESSIONS` to comma-separated full session IDs with current precomputed samples before running the suite. Use two prepared scenarios for the 20-test run. The first must have a saved, unapproved draft for the restore check. Leave it unset for 18 tests without prepared grids. The older `FOGCHAIN_SCREENSHOTS` flag targets the historical review images. Run `npm run build` afterward to restore the usual API base in the production output.
+Gallery capture updates the JPEGs in `docs/premium`. To include grid checks, set `FOGCHAIN_TEST_SESSIONS` to comma-separated full session IDs with current precomputed samples before running the suite. Use two prepared scenarios for the 22-test run. The first must have a saved, unapproved draft for the restore check. Leave it unset for 20 tests without prepared grids. The older `FOGCHAIN_SCREENSHOTS` flag targets the historical review images. Run `npm run build` afterward to restore the usual API base in the production output.
 
 ## Checks and boundaries
 

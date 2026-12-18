@@ -8,7 +8,7 @@ The four supplied images informed the perspective, atmosphere and silhouette. No
 | [lorry.webp](../../frontend/public/winter/lorry.webp) | Generated transparent 1254 × 1254 2×2 atlas, 344,038 bytes. Shared across independent DOM vehicles with viewpoint and colour changes. |
 | [SantaRig.tsx](../../frontend/src/components/SantaRig.tsx) | Extended the project's own SVG artwork to full body. A separate generated body-part sheet was unavailable due to the image generation limit. The implemented rig uses vector joints, expressions and gestures. |
 | [WinterVillage.tsx](../../frontend/src/components/WinterVillage.tsx) and [winter.css](../../frontend/src/winter.css) | Project-authored parcel drawings, paths, vehicle lighting, contact shadows, fog, snow, markers and approval sparks. The parcels symbolize ready cargo. Read the count on the marker. |
-| [Reactions](../../frontend/src/world/reactions/README.md) | Five short cues edited from two owner-supplied recordings for the local demo. See the linked source log for intervals, processing and redistribution notes. |
+| [Reactions](../../frontend/src/world/reactions/README.md) | Five English clips from two owner-supplied takes and five Hindi clips from five separate owner-supplied recordings for the local demo. See the linked source log for intervals, processing and redistribution notes. |
 
 ## Map generation prompt
 

@@ -1,6 +1,6 @@
 # Winter sorting yard · implementation review
 
-[Launch the local application](http://127.0.0.1:5173/) · [Screenshot gallery](index.html) · [Recording with sound](reactions.webm) · [Earlier silent recording](walkthrough.webm) · [Art and provenance](art.md)
+[Launch the local application](http://127.0.0.1:5173/) · [Screenshot gallery](index.html) · [Hindi recording](hindi-reactions.webm) · [English recording](reactions.webm) · [Earlier silent recording](walkthrough.webm) · [Art and provenance](art.md)
 
 ## Play the canonical mission
 
@@ -27,7 +27,15 @@ The recommendation adds 15 on-time shipments over the scheduled departure alone.
 - Replay uses planned times relative to the earliest original departure. A 120-minute wait is four seconds in the canonical example. Longer schedules scale together to a maximum four-second wait. Each drive takes 5.6 seconds. Paths, common exit and stopping points are symbolic. The schedule and exceptions in the sheet are authoritative. The scene does not infer actual dispatch, road safety, GPS, weather changes or delivered cargo.
 - No game engine, new runtime dependency or external request for art or narration was added. The SVG character extends the project's original artwork. The requested new character sheet could not be generated due to the generation limit. See [asset details and generation prompts](art.md).
 
-## Audio verification on 18 December 2026
+## Localized reactions on 19 December 2026
+
+Choose **हिन्दी → क्रिसमस → आवाज़ चालू करें**. Switching language stops the current clip and clears the rest of its sequence. Select **फिर सुनें** to replay the current event in Hindi. Missing audio uses captions. See the [recording notes](../../frontend/src/world/reactions/README.md) for the exact phrases and loudness measurements.
+
+The [29-second Hindi demonstration](hindi-reactions.webm) captures real local SAM responses and browser audio. The thinking sound cuts short when the comparison returns. Chrome decoded the entire 1280 × 840 WebM with 260 video frames and a 48 kHz Opus track. The [mobile opening](hi-mobile-welcome.jpg) shows the production build.
+
+TypeScript, the production build, 20 frontend unit tests and all 22 Playwright tests passed. The browser suite used the warm local API and two newly prepared sensitivity grids. Chrome checked all five clips in both languages, including mouth and joint motion, Hindi captions, mute, replay, switching during playback, cancellation of the queued laugh, and a Hindi load failure with no English fallback. In this run the expected Hindi pose and non-silent samples coincided within 48–74 ms of the browser playing event. A separate check of the production assets confirmed English → Hindi → English playback. Mobile checks used a 390 × 844 viewport in Chrome. Physical phone speakers and device-specific audio policies remain untested.
+
+## English audio verification on 18 December 2026
 
 The production build, TypeScript, 18 frontend tests and 20 live Chrome tests passed after integrating the recordings. Both prepared grids were regenerated in local SAM for this run. The audio test observed the first non-silent samples together with the expected pose 35–86 ms after browser playback began. It also measured joint motion while the clips were audible. This measures browser timing, without speaker latency or phoneme matching. The older fallback tests now deliberately block media requests to cover missing files.
 
@@ -84,4 +92,4 @@ npm.cmd run test:browser
 node.exe browser/record-demo.cjs
 ```
 
-Without prepared grids the suite runs 18 cases. Set `FOGCHAIN_TEST_SESSIONS` to two comma-separated current prepared IDs for 20. The first needs a saved unapproved draft. Run `PYTHONPATH=src python -m pytest -q` at the root with the backend environment active.
+Without prepared grids the suite runs 20 cases. Set `FOGCHAIN_TEST_SESSIONS` to two comma-separated current prepared IDs for 22. The first needs a saved unapproved draft. Run `PYTHONPATH=src python -m pytest -q` at the root with the backend environment active.
