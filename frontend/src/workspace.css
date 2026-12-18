@@ -1,0 +1,528 @@
+.reader {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.app-shell .topbar {
+  min-height: 66px;
+}
+.topbar button:focus-visible {
+  outline: 3px solid #f5d790;
+}
+:where(#choices, #context, #plan-heading, #technical, #impact) {
+  scroll-margin-top: 72px;
+}
+#plan-heading {
+  scroll-margin-top: 120px;
+}
+.working,
+.setup,
+.welcome {
+  display: flex;
+  flex-direction: column;
+}
+.progress-links {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  gap: 4px;
+  background: var(--panel-deep);
+  padding: 5px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.progress-links > * {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex: 1;
+  padding: 9px 4px;
+  color: var(--text-muted);
+  border-radius: 6px;
+}
+.progress-links a {
+  color: var(--gold-bright);
+  text-decoration: none;
+}
+.progress-links a:hover,
+.progress-links a:focus-visible {
+  background: var(--panel);
+  text-decoration: underline;
+}
+.progress-links a[aria-current="step"],
+.working:not(:has(.recovery)) .progress-links a:first-child {
+  background: var(--panel);
+  box-shadow: 0 1px 3px #0002;
+}
+.technical {
+  order: 10;
+  margin: 18px 0 0;
+  border-block: 1px solid var(--line);
+  font-size: 13px;
+  min-width: 0;
+}
+.technical summary,
+.fleet > summary,
+.plan-footer summary {
+  color: var(--gold-bright);
+  padding: 13px 0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.technical .connection-form {
+  position: static;
+  margin-top: 8px;
+  box-shadow: none;
+}
+.technical .mission-strip {
+  grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+  gap: 20px;
+}
+.technical .mission-strip strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.app-shell .site-footer {
+  margin-top: 14px;
+  padding: 18px 0;
+  font-size: 11px;
+}
+.app-shell .working .hero-layout {
+  gap: 16px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  grid-template-columns: minmax(0, 1.82fr) minmax(357px, 1fr);
+}
+.app-shell .working :is(.mission-controls, .ops-network) {
+  padding: 16px 20px;
+}
+.app-shell .working .mission-controls .panel-heading {
+  align-items: center;
+  margin-bottom: 5px;
+}
+.mission-controls h2 {
+  margin: 2px 0;
+}
+.app-shell .working .mission-controls .field-label {
+  margin: 5px 0;
+  font-size: 13px;
+}
+.working .mission-controls .field-pair {
+  gap: 12px;
+}
+.working .mission-controls :is(input:not([type="range"]), select) {
+  min-height: 38px;
+  padding: 6px 9px;
+  margin-top: 4px;
+}
+.app-shell .working .mission-controls .estimated-arrival {
+  margin: 4px 0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.app-shell .scenario-provenance {
+  margin: 8px 0;
+  line-height: 1.4;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.app-shell .mission-controls .compare-button {
+  margin: 4px 0 0;
+  min-height: 44px;
+}
+.app-shell .ops-network .ops-inbound,
+.app-shell .ops-network .ops-stats {
+  margin-block: 14px;
+}
+.ops-network .ops-summary {
+  margin-top: 8px;
+}
+.working .ops-network {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.app-shell .ops-network summary:hover,
+.plan-footer summary:hover,
+.technical summary:hover {
+  text-decoration: underline;
+}
+.working .notice-line {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.app-shell .recovery {
+  display: grid;
+  grid-template-columns: minmax(215px, 1fr) minmax(0, 2.7fr);
+  align-items: center;
+  gap: 24px;
+  padding: 18px 22px;
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  background: var(--panel);
+  border-radius: 12px;
+}
+.choice-title h2 {
+  font:
+    600 clamp(18px, 1.6vw, 24px) / 1.15 Georgia,
+    serif;
+  color: var(--cream);
+  margin: 6px 0;
+}
+.operations .choice-title h2 {
+  font-family: inherit;
+}
+.choice-title a,
+.choice-title p:not(.eyebrow),
+.change-graph p {
+  font-weight: 500;
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.result-line {
+  display: grid;
+  grid-template-columns: 120px minmax(80px, 1fr) 280px 74px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  min-height: 29px;
+}
+.result-line > strong:last-child {
+  text-align: right;
+}
+.service-band {
+  display: flex;
+  height: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+  gap: 0;
+}
+.service-band i:first-child,
+.numbers span:first-child:before {
+  background: #2cb9a0;
+}
+.service-band i:nth-child(2),
+.numbers span:nth-child(2):before {
+  background: #efae40;
+}
+.service-band i:nth-child(3),
+.numbers span:nth-child(3):before {
+  background: #dc636b;
+}
+.service-band i:nth-child(4),
+.numbers span:nth-child(4):before {
+  background: #609fea;
+}
+.numbers {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.numbers span:before {
+  display: inline-block;
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-radius: 50%;
+}
+.change-graph p {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+.change-graph small {
+  display: inline-block;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.app-shell .decision-section,
+.app-shell .plan-section {
+  margin-top: 14px;
+}
+.app-shell .decision-panel {
+  padding: 16px;
+}
+.decision-panel .panel-heading {
+  align-items: center;
+  margin-bottom: 12px;
+}
+.decision-panel .panel-heading h2 {
+  margin: 3px 0;
+  font-size: 21px;
+}
+.app-shell .eyebrow {
+  font-size: 11px;
+}
+.app-shell .alternative-action,
+.app-shell .alternative-metrics,
+.app-shell .alternative-cost > span:last-child,
+.app-shell .recommendation-note {
+  font-size: 12px;
+}
+.app-shell .alternative-card {
+  height: 100%;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+}
+.app-shell .alternative-card--disabled {
+  opacity: 1;
+  color: var(--text-muted);
+}
+.app-shell .alternative-card:focus-within {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+.app-shell .alternative-card .solver-status {
+  font-size: 11px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.app-shell .alternative-card .recommendation-badge,
+.app-shell .alternative-card .timeout-badge {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.app-shell .decision-actions {
+  margin-top: 8px;
+  padding: 12px;
+}
+.app-shell .decision-actions > div > span,
+.app-shell .freshness-row,
+.app-shell .plan-footer span {
+  font-size: 12px;
+}
+.app-shell .plan-footer details {
+  min-width: 0;
+}
+.app-shell .plan-footer span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1051px) {
+  .alternative-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .app-shell .alternative-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 13px;
+  }
+  .alternative-card input[type="radio"] {
+    position: absolute;
+    top: 16px;
+    left: 12px;
+  }
+  .alternative-card-topline {
+    padding-left: 22px;
+    min-height: 43px;
+    align-content: start;
+  }
+  .app-shell .alternative-card-topline strong {
+    font-size: 14px;
+  }
+  .alternative-card .alternative-card-main {
+    flex: 1;
+  }
+  .app-shell .alternative-metrics {
+    display: grid;
+    gap: 3px;
+  }
+  .app-shell .alternative-metrics span + span:before {
+    content: none;
+  }
+  .app-shell .alternative-cost {
+    align-items: start;
+    text-align: left;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+    min-width: 0;
+  }
+}
+@media (max-width: 1110px) {
+  .result-line {
+    grid-template-columns: 110px minmax(60px, 1fr) 255px 62px;
+    gap: 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 900px) {
+  .app-shell .working .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .app-shell .control-deck {
+    display: flex;
+  }
+  .app-shell .recovery {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .app-shell .progress-links {
+    margin-bottom: 8px;
+  }
+}
+@media (max-width: 690px) {
+  .progress-links {
+    gap: 0;
+    padding: 3px 0;
+  }
+  .progress-links > * {
+    font-size: 11px;
+    padding: 10px 2px;
+  }
+  .app-shell .working :is(.mission-controls, .ops-network),
+  .app-shell .recovery,
+  .app-shell .decision-panel {
+    padding: 12px;
+  }
+  .result-line {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .service-band,
+  .numbers {
+    grid-column: span 2;
+  }
+  .result-line > strong:last-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .app-shell .alternative-card {
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px;
+  }
+  .app-shell .alternative-card .alternative-cost {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+  }
+  .app-shell .alternative-metrics {
+    gap: 5px;
+  }
+  .app-shell .alternative-cost strong {
+    font-size: 16px;
+  }
+  .app-shell .alternative-card-topline {
+    flex-wrap: wrap;
+  }
+  .app-shell .panel-heading {
+    flex-wrap: wrap;
+  }
+  .app-shell .technical .connection-form {
+    width: 100%;
+    padding: 10px;
+  }
+  .app-shell .decision-actions,
+  .app-shell .plan-footer {
+    flex-wrap: wrap;
+  }
+  .app-shell .decision-actions button,
+  .app-shell .plan-footer button {
+    width: 100%;
+    min-width: 0;
+  }
+  .app-shell .mission-controls .estimated-arrival span {
+    display: none;
+  }
+}
+
+.technical:not([open]) > :not(summary),
+.plan-footer details:not([open]) > :not(summary) {
+  display: none;
+}
+
+/* Ensure native disclosures fully remove closed reference content from layout. */
+.technical:not([open])::details-content,
+.plan-footer details:not([open])::details-content {
+  content-visibility: visible;
+  display: none;
+}
+
+.app-shell .approval-dialog {
+  width: min(calc(100vw - 28px), 500px);
+  padding: clamp(16px, 3vw, 28px);
+  color: var(--text);
+  border-radius: 14px;
+}
+.approval-dialog::backdrop {
+  background: rgb(3 12 27 / 0.73);
+  backdrop-filter: blur(4px);
+}
+.approval-dialog summary {
+  cursor: pointer;
+  color: var(--gold-bright);
+  font-size: 13px;
+}
+.app-shell .approval-dialog p:not(.eyebrow) {
+  font-size: 14px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.app-shell .dialog-plan-summary span {
+  font-size: 13px;
+  border-radius: 5px;
+}
+.app-shell .approval-dialog .dialog-actions button {
+  font-size: 14px;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.app-shell :is(.estimated-arrival, .scenario-provenance) {
+  color: var(--text-muted);
+}
+.app-shell .scenario-provenance .provenance-seal {
+  font-size: 10px;
+}
+.app-shell .mission-controls .scenario-provenance {
+  margin-bottom: 0;
+}
+.app-shell .decision-panel .inline-notice {
+  font-size: 13px;
+}
+.app-shell .decision-actions .primary-button span:last-child {
+  color: inherit;
+}
+@media (min-width: 1051px) {
+  .app-shell .working .hero-layout {
+    max-width: 100%;
+  }
+  .app-shell .working .mission-controls {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .app-shell .working .notice-line {
+    margin-bottom: 0;
+    min-height: 24px;
+  }
+  .app-shell .decision-panel .alternative-card-topline {
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
