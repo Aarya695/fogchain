@@ -2,11 +2,50 @@ AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 Description: FogChain synchronous decision-support API; deploy only with explicit approval.
 
+Parameters:
+  CognitoJwtIssuer:
+    Type: String
+    Description: Required Cognito user-pool issuer URL for the HTTP API JWT authorizer.
+    AllowedPattern: '^https://cognito-idp\.[a-z0-9-]+\.amazonaws\.com/[A-Za-z0-9_-]+$'
+  CognitoJwtAudience:
+    Type: String
+    Description: Required Cognito app-client ID accepted by the HTTP API JWT authorizer.
+    MinLength: 1
+    MaxLength: 128
+  FrontendOrigin:
+    Type: String
+    Default: http://localhost:5173
+    Description: Exact browser origin allowed by CORS; set this to the deployed frontend origin.
+    AllowedPattern: '^https?://[^/]+$'
+
 Resources:
   FogChainHttpApi:
     Type: AWS::Serverless::HttpApi
     Properties:
       StageName: $default
+      Auth:
+        DefaultAuthorizer: FogChainJwtAuthorizer
+        Authorizers:
+          FogChainJwtAuthorizer:
+            JwtConfiguration:
+              issuer: !Ref CognitoJwtIssuer
+              audience:
+                - !Ref CognitoJwtAudience
+            IdentitySource: $request.header.Authorization
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref FrontendOrigin
+        AllowHeaders:
+          - Authorization
+          - Content-Type
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        MaxAge: 300
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
 
   FogChainApi:
     Type: AWS::Serverless::Function
@@ -23,6 +62,7 @@ Resources:
       Environment:
         Variables:
           FOGCHAIN_STORE: dynamodb
+          FOGCHAIN_AUTH_MODE: jwt
           FOGCHAIN_TABLE_NAME: !Ref FogChainSessionTable
           FOGCHAIN_SESSION_TTL_HOURS: '8'
           FOGCHAIN_WEATHER_CACHE_DIR: /tmp/fogchain-weather-cache

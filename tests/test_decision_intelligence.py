@@ -1,3 +1,5 @@
+import time
+
 from fogchain.domain.models import VehicleStatus
 from fogchain.engine.decision import (
     compare_alternatives,
@@ -60,6 +62,7 @@ def test_budget_sensitivity_recomputes_actual_plans() -> None:
     )
 
     assert [point.budget_rupees for point in sensitivity.points] == [0, 1_800]
+    assert all(point.solver_status == "OPTIMAL" for point in sensitivity.points)
     assert sensitivity.points[0].plan.metrics.cash_cost_rupees <= 0
     assert sensitivity.points[1].plan.metrics.cash_cost_rupees == 1_800
     assert any(not point.dominated for point in sensitivity.points)
@@ -68,6 +71,66 @@ def test_budget_sensitivity_recomputes_actual_plans() -> None:
         sensitivity.flip_points[0].lower_budget_rupees,
         sensitivity.flip_points[0].upper_budget_rupees,
     ) == (0, 1_800)
+
+
+def test_full_sensitivity_grids_report_every_adjacent_action_transition() -> None:
+    scenario = canonical_scenario(estimated_delay_minutes=120)
+    delays = tuple(range(0, 241, 15))
+    budgets = (0, 300, 600, 900, 1_200, 1_500, 1_800, 2_100, 2_400, 3_000)
+
+    delay_result = compute_delay_sensitivity(
+        scenario,
+        estimated_delays_minutes=delays,
+        max_time_per_solve_seconds=1,
+    )
+    budget_result = compute_budget_sensitivity(
+        scenario,
+        budgets_rupees=budgets,
+        max_time_per_solve_seconds=1,
+    )
+
+    assert tuple(point.estimated_delay_minutes for point in delay_result.points) == delays
+    assert tuple(point.budget_rupees for point in budget_result.points) == budgets
+    assert all(point.solver_status == "OPTIMAL" for point in delay_result.points)
+    assert all(point.solver_status == "OPTIMAL" for point in budget_result.points)
+    assert tuple(
+        (
+            flip.lower_delay_minutes,
+            flip.upper_delay_minutes,
+            flip.from_action,
+            flip.to_action,
+        )
+        for flip in delay_result.flip_points
+    ) == tuple(
+        (
+            lower.estimated_delay_minutes,
+            upper.estimated_delay_minutes,
+            lower.recommended_action,
+            upper.recommended_action,
+        )
+        for lower, upper in zip(delay_result.points, delay_result.points[1:])
+        if lower.recommended_action != upper.recommended_action
+    )
+    assert tuple(
+        (
+            flip.lower_budget_rupees,
+            flip.upper_budget_rupees,
+            flip.from_action,
+            flip.to_action,
+        )
+        for flip in budget_result.flip_points
+    ) == tuple(
+        (
+            lower.budget_rupees,
+            upper.budget_rupees,
+            lower.recommended_action,
+            upper.recommended_action,
+        )
+        for lower, upper in zip(budget_result.points, budget_result.points[1:])
+        if lower.recommended_action != upper.recommended_action
+    )
+    assert delay_result.flip_points
+    assert budget_result.flip_points
 
 
 def test_comparison_explains_unavailable_spare() -> None:
@@ -96,6 +159,20 @@ def test_comparison_explains_unavailable_spare() -> None:
     assert comparison.recommended_plan_id
 
 
+def test_comparison_marks_strategies_that_exceed_shared_deadline_as_partial() -> None:
+    comparison = compare_alternatives(
+        canonical_scenario(),
+        max_time_seconds=0.000001,
+    )
+
+    assert comparison.is_complete is False
+    assert any(option.timed_out for option in comparison.alternatives)
+    assert all(
+        option.plan is None or option.plan.checked
+        for option in comparison.alternatives
+    )
+
+
 def test_realized_delay_is_applied_only_during_replay() -> None:
     fixture = canonical_fixture(
         estimated_delay_minutes=120,
@@ -118,8 +195,40 @@ def test_timeout_uses_deterministic_checked_fallback(monkeypatch) -> None:
     monkeypatch.setattr("fogchain.engine.decision.solve_scenario", timeout)
     first = solve_with_fallback(canonical_scenario(), max_time_seconds=0.1)
     second = solve_with_fallback(canonical_scenario(), max_time_seconds=0.1)
+    bounded = solve_with_fallback(
+        canonical_scenario(),
+        max_time_seconds=1,
+        deadline_monotonic=time.monotonic() + 1,
+    )
 
     assert first.checked
     assert first.solver_status == "FALLBACK_HEURISTIC"
     assert "solver_timeout_fallback" in first.explanation_codes
     assert first.plan_id == second.plan_id
+    assert bounded.checked
+    assert bounded.solver_status == "FALLBACK_HEURISTIC"
+
+
+def test_expensive_heuristic_cannot_starve_optimizer(monkeypatch):
+    from fogchain.engine import decision
+    from fogchain.engine.baselines import StrategyTimeoutError
+
+    observed = []
+    solve = decision.solve_with_fallback
+
+    def observe(*args, **kwargs):
+        observed.append("optimizer")
+        return solve(*args, **kwargs)
+
+    def timeout(*args, **kwargs):
+        observed.append("heuristic")
+        raise StrategyTimeoutError()
+
+    monkeypatch.setattr(decision, "solve_with_fallback", observe)
+    monkeypatch.setattr(decision, "smart_heuristic", timeout)
+    comparison = compare_alternatives(canonical_scenario())
+    assert observed == ["optimizer", "heuristic"]
+    assert not comparison.is_complete
+    assert comparison.recommended_alternative_kind == "cp_sat"
+    assert comparison.alternatives[-1].plan.checked
+    assert comparison.alternatives[-2].available is None

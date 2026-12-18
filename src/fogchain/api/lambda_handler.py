@@ -34,14 +34,16 @@ from fogchain.api.schemas import (
     WeatherQuery,
 )
 from fogchain.api.sqlite_repository import SQLiteSessionRepository
-from fogchain.domain.models import RecoveryPlan
+from fogchain.api.repository import SessionRecord
+from fogchain.domain.models import AlternativeKind, RecoveryPlan
+from fogchain.engine.baselines import StrategyTimeoutError
 from fogchain.engine.checker import FeasibilityError, assert_plan_feasible
 from fogchain.engine.decision import (
     compare_alternatives,
     scenario_with_inputs,
-    solve_with_fallback,
+    solve_selected_alternative,
 )
-from fogchain.engine.optimizer import NoFeasiblePlanError
+from fogchain.engine.optimizer import NoFeasiblePlanError, SolverTimeoutError
 from fogchain.scenarios.canonical import canonical_scenario
 from fogchain.scenarios.generator import generate_seeded_scenario
 from fogchain.weather.open_meteo import (
@@ -83,39 +85,39 @@ def handle_api_event(
             )
             return _json_response(200, response.model_dump(mode="json"))
         if method == "POST" and path == "/sessions":
-            return _create_session(payload, store)
+            return _create_session(payload, store, _principal_sub(event))
         if method == "GET" and path == "/weather/current":
             return _get_weather(query, weather_adapter)
 
         match = re.fullmatch(r"/sessions/([A-Za-z0-9][A-Za-z0-9_.:-]*)", path)
         if match and method == "GET":
-            return _get_session(match.group(1), store)
+            return _get_session(match.group(1), store, _principal_sub(event))
         match = re.fullmatch(
             r"/sessions/([A-Za-z0-9][A-Za-z0-9_.:-]*)/solve", path
         )
         if match and method == "POST":
-            return _solve(match.group(1), payload, store)
+            return _solve(match.group(1), payload, store, _principal_sub(event))
         match = re.fullmatch(
             r"/sessions/([A-Za-z0-9][A-Za-z0-9_.:-]*)/compare", path
         )
         if match and method == "POST":
-            return _compare(match.group(1), payload, store)
+            return _compare(match.group(1), payload, store, _principal_sub(event))
         match = re.fullmatch(
             r"/sessions/([A-Za-z0-9][A-Za-z0-9_.:-]*)/approve", path
         )
         if match and method == "POST":
-            return _approve(match.group(1), payload, store)
+            return _approve(match.group(1), payload, store, _principal_sub(event))
         match = re.fullmatch(
             r"/sessions/([A-Za-z0-9][A-Za-z0-9_.:-]*)/plans/([A-Za-z0-9][A-Za-z0-9_.:-]*)",
             path,
         )
         if match and method == "GET":
-            return _get_plan(match.group(1), match.group(2), store)
+            return _get_plan(match.group(1), match.group(2), store, _principal_sub(event))
         match = re.fullmatch(
             r"/sessions/([A-Za-z0-9][A-Za-z0-9_.:-]*)/sensitivity", path
         )
         if match and method == "GET":
-            return _get_sensitivity(match.group(1), store)
+            return _get_sensitivity(match.group(1), store, _principal_sub(event))
         raise ApiError(404, "route_not_found", "API route was not found")
     except ApiError as error:
         return _json_response(
@@ -161,7 +163,11 @@ def handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
     return handle_api_event(event, context)
 
 
-def _create_session(payload: dict[str, Any], repository: SessionRepository) -> dict[str, Any]:
+def _create_session(
+    payload: dict[str, Any],
+    repository: SessionRepository,
+    owner_sub: str,
+) -> dict[str, Any]:
     request = CreateSessionRequest.model_validate(payload)
     if request.scenario_id == "CANONICAL-30":
         scenario = canonical_scenario(seed=request.seed)
@@ -170,6 +176,7 @@ def _create_session(payload: dict[str, Any], repository: SessionRepository) -> d
     session_id = f"SESSION-{uuid.uuid4().hex}"
     record = repository.create_session(
         session_id,
+        owner_sub,
         scenario,
         expires_at=datetime.now(timezone.utc)
         + timedelta(hours=int(os.environ.get("FOGCHAIN_SESSION_TTL_HOURS", "8"))),
@@ -189,14 +196,19 @@ def _create_session(payload: dict[str, Any], repository: SessionRepository) -> d
     return _json_response(201, response.model_dump(mode="json"))
 
 
-def _get_session(session_id: str, repository: SessionRepository) -> dict[str, Any]:
-    record = repository.get_session(session_id)
+def _get_session(
+    session_id: str,
+    repository: SessionRepository,
+    owner_sub: str,
+) -> dict[str, Any]:
+    record = _get_owned_session(session_id, repository, owner_sub)
     response = _validated_output(
         SessionDetailResponse,
         {
             "session_id": record.session_id,
             "state_version": record.state_version,
             "approved_plan_id": record.approved_plan_id,
+            "draft_plan_id": record.draft_plan_id,
             "approved_revision": record.approved_revision,
             "expires_at": record.expires_at.isoformat(),
             "scenario": record.scenario,
@@ -205,17 +217,27 @@ def _get_session(session_id: str, repository: SessionRepository) -> dict[str, An
     return _json_response(200, response.model_dump(mode="json"))
 
 
-def _solve(session_id: str, payload: dict[str, Any], repository: SessionRepository) -> dict[str, Any]:
+def _solve(
+    session_id: str,
+    payload: dict[str, Any],
+    repository: SessionRepository,
+    owner_sub: str,
+) -> dict[str, Any]:
     request = SolveRequest.model_validate(payload)
     payload_hash = _payload_hash(request.model_dump(mode="json"))
+    record = _get_owned_session(session_id, repository, owner_sub)
     prior = repository.get_solve_request(session_id, request.request_id, payload_hash)
-    record = repository.get_session(session_id)
     if prior is not None:
         return _json_response(
             200,
             _validated_output(
                 SolveResponse,
-                _solve_response(prior, record.state_version, record.approved_revision, True),
+                _solve_response(
+                    prior,
+                    record,
+                    True,
+                    request.selected_alternative_kind,
+                ),
             ).model_dump(mode="json"),
         )
     _check_expected_versions(
@@ -231,16 +253,24 @@ def _solve(session_id: str, payload: dict[str, Any], repository: SessionReposito
         policy=request.policy,
     )
     try:
-        calculated = solve_with_fallback(
+        calculated = solve_selected_alternative(
             scenario,
+            request.selected_alternative_kind,
             max_time_seconds=request.max_solve_time_seconds,
         )
-        assert_plan_feasible(scenario, calculated)
+    except (StrategyTimeoutError, SolverTimeoutError) as error:
+        raise ApiError(
+            504,
+            "solver_timeout",
+            "selected strategy exceeded its bounded solve time",
+        ) from error
     except NoFeasiblePlanError as error:
         raise RepositoryConflict(
-            "no feasible recovery plan exists for the requested scenario",
+            "no feasible recovery plan exists for the selected alternative",
             code="no_feasible_plan",
         ) from error
+    try:
+        assert_plan_feasible(scenario, calculated)
     except FeasibilityError as error:
         raise RepositoryConflict(
             "generated plan failed independent feasibility verification"
@@ -278,9 +308,9 @@ def _solve(session_id: str, payload: dict[str, Any], repository: SessionReposito
         SolveResponse,
         _solve_response(
             committed.plan,
-            committed.session.state_version,
-            committed.session.approved_revision,
+            committed.session,
             committed.deduplicated,
+            request.selected_alternative_kind,
         ),
     )
     return _json_response(200, response.model_dump(mode="json"))
@@ -290,9 +320,10 @@ def _compare(
     session_id: str,
     payload: dict[str, Any],
     repository: SessionRepository,
+    owner_sub: str,
 ) -> dict[str, Any]:
     request = CompareRequest.model_validate(payload)
-    record = repository.get_session(session_id)
+    record = _get_owned_session(session_id, repository, owner_sub)
     if request.expected_state_version != record.state_version:
         raise RepositoryConflict("session state version is stale")
     scenario = scenario_with_inputs(
@@ -311,6 +342,12 @@ def _compare(
             "no feasible recovery comparison exists for this scenario",
             code="no_feasible_plan",
         ) from error
+    latest = _get_owned_session(session_id, repository, owner_sub)
+    if (
+        latest.state_version != record.state_version
+        or latest.approved_revision != record.approved_revision
+    ):
+        raise RepositoryConflict("session changed while alternatives were being compared")
     alternatives = tuple(
         alternative.model_copy(
             update={
@@ -326,17 +363,29 @@ def _compare(
         for alternative in comparison.alternatives
     )
     comparison = comparison.model_copy(update={"alternatives": alternatives})
-    response = _validated_output(ComparisonResponse, {"comparison": comparison})
-    return _json_response(200, response.model_dump(mode="json"))
+    response = _validated_output(
+        ComparisonResponse,
+        {
+            "comparison": comparison,
+            "base_state_version": record.state_version,
+            "base_approval_revision": record.approved_revision,
+        },
+    )
+    return _json_response(
+        200 if comparison.is_complete else 206,
+        response.model_dump(mode="json"),
+    )
 
 
 def _approve(
     session_id: str,
     payload: dict[str, Any],
     repository: SessionRepository,
+    owner_sub: str,
 ) -> dict[str, Any]:
     request = ApproveRequest.model_validate(payload)
     payload_hash = _payload_hash(request.model_dump(mode="json"))
+    _get_owned_session(session_id, repository, owner_sub)
     result = repository.approve_plan(
         session_id=session_id,
         plan_id=request.plan_id,
@@ -349,7 +398,7 @@ def _approve(
         "plan_approved session_id=%s plan_id=%s approval_revision=%s deduplicated=%s",
         session_id,
         result.plan_id,
-        result.session.approved_revision,
+        result.approval_revision,
         result.deduplicated,
     )
     response = _validated_output(
@@ -359,8 +408,12 @@ def _approve(
             "plan_id": result.plan_id,
             "approved": True,
             "human_approval_only": True,
-            "state_version": result.session.state_version,
-            "approval_revision": result.session.approved_revision,
+            # The payload hash binds the original approved state, even on replay.
+            "state_version": request.expected_state_version,
+            "approval_revision": result.approval_revision,
+            "current_state_version": result.session.state_version,
+            "current_approval_revision": result.session.approved_revision,
+            "current_approved_plan_id": result.session.approved_plan_id,
             "deduplicated": result.deduplicated,
         },
     )
@@ -371,16 +424,13 @@ def _get_plan(
     session_id: str,
     plan_id: str,
     repository: SessionRepository,
+    owner_sub: str,
 ) -> dict[str, Any]:
-    record = repository.get_session(session_id)
+    record = _get_owned_session(session_id, repository, owner_sub)
     plan = repository.get_plan(session_id, plan_id)
     response = _validated_output(
         PlanDetailResponse,
-        {
-            "plan": plan,
-            "is_current": plan.scenario_version == record.state_version,
-            "is_approved": record.approved_plan_id == plan.plan_id,
-        },
+        {"plan": plan, **_plan_status(plan, record)},
     )
     return _json_response(
         200,
@@ -388,12 +438,54 @@ def _get_plan(
     )
 
 
-def _get_sensitivity(session_id: str, repository: SessionRepository) -> dict[str, Any]:
+def _get_sensitivity(
+    session_id: str,
+    repository: SessionRepository,
+    owner_sub: str,
+) -> dict[str, Any]:
+    record = _get_owned_session(session_id, repository, owner_sub)
     sensitivity = repository.get_sensitivity(session_id)
-    if sensitivity is None:
-        raise RepositoryNotFound("sensitivity result")
-    response = _validated_output(SensitivityResponse, {"sensitivity": sensitivity})
+    response = _validated_output(
+        SensitivityResponse,
+        {
+            "available": sensitivity is not None,
+            "is_current": (
+                sensitivity is not None
+                and sensitivity.scenario_version == record.state_version
+            ),
+            "sensitivity": sensitivity,
+        },
+    )
     return _json_response(200, response.model_dump(mode="json"))
+
+
+def _get_owned_session(
+    session_id: str,
+    repository: SessionRepository,
+    owner_sub: str,
+) -> SessionRecord:
+    record = repository.get_session(session_id)
+    if record.owner_sub != owner_sub:
+        raise RepositoryNotFound("session")
+    return record
+
+
+def _principal_sub(event: dict[str, Any]) -> str:
+    auth_mode = os.environ.get("FOGCHAIN_AUTH_MODE", "jwt").strip().lower()
+    if auth_mode == "local":
+        return "local"
+    if auth_mode != "jwt":
+        raise ApiError(500, "auth_configuration_error", "unsupported API auth mode")
+    claims = (
+        event.get("requestContext", {})
+        .get("authorizer", {})
+        .get("jwt", {})
+        .get("claims", {})
+    )
+    subject = claims.get("sub") if isinstance(claims, dict) else None
+    if not isinstance(subject, str) or not subject.strip():
+        raise ApiError(401, "unauthorized", "authenticated JWT subject is required")
+    return subject
 
 
 def _get_weather(
@@ -440,16 +532,36 @@ def _with_request_identity(
 
 def _solve_response(
     plan: RecoveryPlan,
-    state_version: int,
-    approval_revision: int,
+    record,
     deduplicated: bool,
+    selected_alternative_kind: AlternativeKind,
 ) -> dict[str, Any]:
+    status = _plan_status(plan, record)
     return {
         "plan": plan.model_dump(mode="json"),
-        "state_version": state_version,
-        "approved_revision": approval_revision,
+        "selected_alternative_kind": selected_alternative_kind.value,
+        "state_version": record.state_version,
+        "approved_revision": record.approved_revision,
         "deduplicated": deduplicated,
-        "stale": plan.scenario_version != state_version,
+        **status,
+    }
+
+
+def _plan_status(plan: RecoveryPlan, record) -> dict[str, bool]:
+    is_current = plan.scenario_version == record.state_version
+    is_approved = record.approved_plan_id == plan.plan_id
+    approval_eligible = (
+        plan.checked
+        and is_current
+        and not is_approved
+        and plan.base_approval_revision == record.approved_revision
+    )
+    return {
+        "is_current": is_current,
+        "is_approved": is_approved,
+        "stale": not is_current
+        or (not is_approved and plan.base_approval_revision != record.approved_revision),
+        "approval_eligible": approval_eligible,
     }
 
 

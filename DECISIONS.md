@@ -75,3 +75,33 @@
 **Reason:** Identical inputs make relative outcomes interpretable without claiming representativeness beyond the deliberately small sample.
 
 **Effect:** Actual measured results and their narrow scope are recorded in [docs/evaluation-results.md](docs/evaluation-results.md).
+
+## 2026-12-17 — Require JWT authorization before deployment
+
+**Decision:** The SAM HTTP API requires an externally managed Cognito-compatible JWT issuer/audience, exact frontend CORS origin, and route throttling. No identity resources are provisioned by this project.
+
+**Reason:** The API contains mutable sessions and human-approval routes; warning-only documentation is insufficient protection against accidental anonymous exposure.
+
+**Effect:** Local SAM remains a synthetic-data development workflow. Cloud deployment is blocked until the team configures a restricted user pool, sets the production frontend origin, and explicitly approves provisioning.
+
+## 2026-12-17 — Expand evaluation to a varied paired cohort
+
+**Decision:** Run CP-SAT and the smart heuristic on identical reproducible 30-shipment scenarios while varying seeded delays, budgets, spare availability, deadlines, vehicle capacity/availability, and dock/receiving constraints.
+
+**Reason:** Three delay points from one canonical case did not measure performance across meaningfully different operational inputs.
+
+**Effect:** The benchmark records scenario hashes, independent feasibility violations, per-strategy latency distributions, and paired wins/ties/losses. Results remain limited to the generated cohort.
+
+## 2026-12-18 — Shared session and human approval
+
+Operations and Christmas use one React controller with shared planning and review components. A visual switch cannot start an HTTP mutation. A read-only comparison carries its original state and approval revisions alongside its projected scenario version. A save recomputes the chosen strategy using the original versions. The server records the draft pointer in the same write as the plan. Approving retires the draft. Historical receipts preserve the original revision, with current session metadata returned separately.
+
+## 2026-12-18 — Bound comparison work and explain each outcome
+
+Run unrestricted CP-SAT first within half the shared comparison budget, share unused time with the remaining strategies and run the heuristic last. Preserve display order and flag partial results. Distinguish strategies by kind even when their plans coincide. Explain a shipment against the selected schedule, remaining capacity and budget. An insertion failure alone cannot establish that every possible schedule fails.
+
+## 2026-12-18 — Shared recovery visualization
+
+Operations remains the default. Both views derive their chart from the chosen checked strategy or current saved plan. Compare against a matching Leave result only. Session restoration alone cannot recreate that comparison. Recalculate it on operator request.
+
+Christmas uses layered WebP artwork and CSS animations with a reduced-motion alternative. Timing comes from selected departures and original schedule times, compressed into a short illustrative pass. Speech synthesis is opt-in. The app animates the mouth while speech events indicate playback. It never infers a real vehicle position or measured visibility from the illustration.

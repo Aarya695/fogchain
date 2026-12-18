@@ -19,3 +19,12 @@ class RepositoryConflict(ApiError):
 class SessionExpired(ApiError):
     def __init__(self):
         super().__init__(410, "session_expired", "session has expired")
+
+
+class RepositoryItemTooLarge(ApiError):
+    def __init__(self, size_bytes: int):
+        super().__init__(
+            413,
+            "dynamodb_item_too_large",
+            f"serialized DynamoDB item exceeds the 400 KiB safety limit ({size_bytes} bytes)",
+        )

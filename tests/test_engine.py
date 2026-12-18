@@ -2,11 +2,18 @@ from itertools import product
 
 import pytest
 
-from fogchain.domain.models import ShipmentAssignment, UnassignedReason, VehicleStatus
+from fogchain.domain.models import (
+    PlanMetrics,
+    ServicePolicy,
+    ShipmentAssignment,
+    UnassignedReason,
+    VehicleStatus,
+)
 from fogchain.engine.candidates import generate_candidates
 from fogchain.engine.checker import check_plan
 from fogchain.engine.baselines import hold_departure, leave_on_time, smart_heuristic, spare_recovery
 from fogchain.engine.metrics import build_recovery_plan
+from fogchain.engine.metrics import modeled_objective
 from fogchain.engine.optimizer import solve_scenario
 from fogchain.scenarios.canonical import canonical_scenario
 from fogchain.scenarios.generator import generate_seeded_scenario
@@ -67,6 +74,17 @@ def test_independent_checker_rejects_vehicle_over_capacity() -> None:
     assert any("capacity" in violation.lower() for violation in report.violations)
 
 
+def test_independent_checker_rejects_mismatched_service_policy() -> None:
+    scenario = canonical_scenario()
+    plan = solve_scenario(scenario)
+    mismatched = plan.model_copy(update={"policy": ServicePolicy.ECONOMY})
+
+    report = check_plan(scenario, mismatched)
+
+    assert not report.is_feasible
+    assert "plan service policy differs from the scenario policy" in report.violations
+
+
 def test_solver_handles_scenario_with_no_confirmed_spare() -> None:
     scenario = canonical_scenario()
     scenario_without_spare = scenario.model_copy(
@@ -123,6 +141,72 @@ def test_late_minutes_cost_is_included_once_in_verified_objective() -> None:
     )
 
 
+def test_service_first_prioritizes_missed_commitments_before_tardiness() -> None:
+    scenario = canonical_scenario()
+    policy = scenario.cost_policy.model_copy(
+        update={
+            "policy": ServicePolicy.SERVICE_FIRST,
+            "tardiness_rupees_per_minute": 100_000,
+        }
+    )
+    scenario = scenario.model_copy(update={"cost_policy": policy})
+    plan = solve_scenario(scenario, max_time_seconds=5)
+
+    assert plan.solver_status == "OPTIMAL"
+    assert plan.checked
+    assert check_plan(scenario, plan).is_feasible
+    assert plan.metrics.unassigned_count == 0
+
+
+def test_service_first_scalar_preserves_missed_commitment_priority() -> None:
+    scenario = canonical_scenario()
+    scenario = scenario.model_copy(
+        update={
+            "cost_policy": scenario.cost_policy.model_copy(
+                update={
+                    "policy": ServicePolicy.SERVICE_FIRST,
+                    "tardiness_rupees_per_minute": 100_000,
+                }
+            )
+        }
+    )
+    long_late = PlanMetrics(
+        shipment_count=30,
+        on_time_count=29,
+        late_count=1,
+        unassigned_count=0,
+        total_tardiness_minutes=1_440,
+        cash_cost_rupees=0,
+        service_penalty_rupees=300 + 144_000_000,
+        budget_rupees=scenario.operating_budget_rupees,
+    )
+    more_missed = PlanMetrics(
+        shipment_count=30,
+        on_time_count=29,
+        late_count=0,
+        unassigned_count=1,
+        total_tardiness_minutes=0,
+        cash_cost_rupees=0,
+        service_penalty_rupees=600,
+        budget_rupees=scenario.operating_budget_rupees,
+    )
+
+    assert modeled_objective(scenario, long_late) < modeled_objective(
+        scenario,
+        more_missed,
+    )
+
+
+def test_tiny_solver_budget_returns_checked_fallback() -> None:
+    from fogchain.engine.decision import solve_with_fallback
+
+    plan = solve_with_fallback(canonical_scenario(), max_time_seconds=0.000001)
+
+    assert plan.solver_status == "FALLBACK_HEURISTIC"
+    assert plan.checked
+    assert check_plan(canonical_scenario(), plan).is_feasible
+
+
 def test_small_cp_sat_result_matches_exhaustive_enumeration() -> None:
     original = canonical_scenario()
     scenario = original.model_copy(
@@ -166,3 +250,46 @@ def test_small_cp_sat_result_matches_exhaustive_enumeration() -> None:
     assert feasible_objectives
     assert plan.solver_status == "OPTIMAL"
     assert plan.objective_value == min(feasible_objectives)
+
+
+@pytest.mark.parametrize("strategy", [solve_scenario, smart_heuristic])
+def test_unassigned_explanations_for_budget_capacity_and_choice(strategy):
+    case = canonical_scenario()
+    budget = strategy(case.model_copy(update={"operating_budget_rupees": 0}))
+    assert [a.unassigned_reason for a in budget.assignments if not a.departure_id] == [
+        UnassignedReason.BUDGET_LIMIT
+    ] * 20
+    for limit in ("capacity_kg", "volume_capacity_l"):
+        tiny = case.model_copy(update={
+            "vehicles": (case.vehicles[0].model_copy(update={limit: 100}),),
+            "shipments": tuple(s.model_copy(update={"volume_l": 80}) for s in case.shipments[:2]),
+            "departures": case.departures[:1],
+        })
+        plan = strategy(tiny)
+        assert [a.unassigned_reason for a in plan.assignments if not a.departure_id] == [
+            UnassignedReason.FULL_VEHICLE
+        ]
+    expensive = case.model_copy(update={
+        "shipments": case.shipments[-1:], "departures": case.departures[-1:],
+    })
+    assert strategy(expensive).assignments[0].unassigned_reason == UnassignedReason.SERVICE_COST_TRADEOFF
+
+
+def test_unassigned_dock_conflict_is_not_a_cost_choice():
+    case = canonical_scenario()
+    departure = case.departures[0]
+    spare = case.departures[-1].model_copy(update={
+        "load_start": departure.load_start, "load_end": departure.load_end,
+        "depart_at": departure.depart_at, "arrive_at": departure.arrive_at,
+    })
+    vehicles = tuple(v.model_copy(update={
+        "capacity_kg": 100, "available_from": case.vehicles[0].available_from,
+    }) for v in case.vehicles)
+    scenario = case.model_copy(update={
+        "vehicles": vehicles, "departures": (departure, spare), "shipments": case.shipments[:2],
+    })
+    plan = solve_scenario(scenario)
+    assert plan.metrics.unassigned_count == 1
+    assert next(a.unassigned_reason for a in plan.assignments if not a.departure_id) == (
+        UnassignedReason.DOCK_CONFLICT
+    )

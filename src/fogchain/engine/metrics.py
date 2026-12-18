@@ -50,28 +50,38 @@ def modeled_objective(
             + metrics.change_penalty_rupees
         )
 
-    max_tardiness = max(
+    max_tardiness_per_shipment = max(
         (
             max(0, int((departure.arrive_at - shipment.deadline_at).total_seconds() // 60))
             for departure in scenario.departures
             for shipment in scenario.shipments
         ),
         default=0,
-    ) * max(1, len(scenario.shipments))
-    weight_tardiness = scenario.operating_budget_rupees + 1
-    weight_unassigned = max_tardiness * weight_tardiness + scenario.operating_budget_rupees + 1
-    max_unassigned = len(scenario.shipments)
-    weight_service = (
-        max_unassigned * weight_unassigned
+    )
+    max_tardiness = max_tardiness_per_shipment * len(scenario.shipments)
+    max_spend_and_change = (
+        scenario.operating_budget_rupees
+        + len(scenario.shipments) * scenario.cost_policy.change_penalty_rupees
+    )
+    weight_tardiness = max_spend_and_change + 1
+    weight_unassigned = max_tardiness * weight_tardiness + max_spend_and_change + 1
+    weight_missed_commitment = (
+        len(scenario.shipments) * weight_unassigned
         + max_tardiness * weight_tardiness
-        + scenario.operating_budget_rupees
+        + max_spend_and_change
         + 1
     )
+    tardiness_penalty = (
+        metrics.total_tardiness_minutes
+        * scenario.cost_policy.tardiness_rupees_per_minute
+    )
+    missed_commitment_penalty = metrics.service_penalty_rupees - tardiness_penalty
     return (
-        metrics.service_penalty_rupees * weight_service
+        missed_commitment_penalty * weight_missed_commitment
         + metrics.unassigned_count * weight_unassigned
         + metrics.total_tardiness_minutes * weight_tardiness
         + metrics.cash_cost_rupees
+        + metrics.change_penalty_rupees
     )
 
 

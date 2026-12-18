@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 import time
 from datetime import datetime, timezone
@@ -9,7 +10,12 @@ import boto3
 from boto3.dynamodb.types import TypeSerializer
 from botocore.exceptions import ClientError
 
-from fogchain.api.errors import RepositoryConflict, RepositoryNotFound, SessionExpired
+from fogchain.api.errors import (
+    RepositoryConflict,
+    RepositoryItemTooLarge,
+    RepositoryNotFound,
+    SessionExpired,
+)
 from fogchain.api.repository import ApprovalResult, CommitResult, SessionRecord
 from fogchain.domain.models import DecisionSensitivity, LogisticsScenario, RecoveryPlan
 from fogchain.engine.checker import FeasibilityError, assert_plan_feasible
@@ -17,6 +23,8 @@ from fogchain.engine.checker import FeasibilityError, assert_plan_feasible
 
 class DynamoDBSessionRepository:
     """Single-table, conditional-write persistence for the deployed Lambda API."""
+
+    MAX_ITEM_BYTES = 400 * 1024
 
     def __init__(self, table_name: str, region_name: str | None = None):
         if not table_name:
@@ -35,9 +43,12 @@ class DynamoDBSessionRepository:
     def create_session(
         self,
         session_id: str,
+        owner_sub: str,
         scenario: LogisticsScenario,
         expires_at: datetime,
     ) -> SessionRecord:
+        if not owner_sub:
+            raise ValueError("session owner subject is required")
         now = datetime.now(timezone.utc)
         item = self._item(
             {
@@ -45,6 +56,7 @@ class DynamoDBSessionRepository:
                 "SK": "STATE",
                 "entity": "session",
                 "session_id": session_id,
+                "owner_sub": owner_sub,
                 "scenario_json": scenario.model_dump_json(),
                 "state_version": scenario.state_version,
                 "approved_plan_id": "",
@@ -66,6 +78,7 @@ class DynamoDBSessionRepository:
             raise
         return SessionRecord(
             session_id=session_id,
+            owner_sub=owner_sub,
             scenario=scenario,
             state_version=scenario.state_version,
             approved_plan_id=None,
@@ -163,7 +176,8 @@ class DynamoDBSessionRepository:
                                 {"PK": _session_pk(session_id), "SK": "STATE"}
                             ),
                             "UpdateExpression": (
-                                "SET scenario_json = :scenario, state_version = :new_version"
+                                "SET scenario_json = :scenario, state_version = :new_version, "
+                                "draft_plan_id = :draft"
                             ),
                             "ConditionExpression": (
                                 "state_version = :old_version AND "
@@ -173,6 +187,7 @@ class DynamoDBSessionRepository:
                             "ExpressionAttributeValues": self._item(
                                 {
                                     ":scenario": scenario.model_dump_json(),
+                                    ":draft": plan.plan_id,
                                     ":new_version": scenario.state_version,
                                     ":old_version": expected_state_version,
                                     ":approval_revision": expected_approval_revision,
@@ -217,9 +232,11 @@ class DynamoDBSessionRepository:
         return CommitResult(
             session=SessionRecord(
                 session_id=current.session_id,
+                owner_sub=current.owner_sub,
                 scenario=scenario,
                 state_version=scenario.state_version,
                 approved_plan_id=current.approved_plan_id,
+                draft_plan_id=plan.plan_id,
                 approved_revision=current.approved_revision,
                 created_at=current.created_at,
                 expires_at=current.expires_at,
@@ -253,7 +270,7 @@ class DynamoDBSessionRepository:
                     "approval request_id was reused with a different payload",
                     code="idempotency_conflict",
                 )
-            return ApprovalResult(current, plan_id, True)
+            return ApprovalResult(prior["approved_revision"], current, plan_id, True)
         if (
             current.state_version != expected_state_version
             or current.approved_revision != expected_approval_revision
@@ -285,7 +302,7 @@ class DynamoDBSessionRepository:
                             ),
                             "UpdateExpression": (
                                 "SET approved_plan_id = :plan_id, "
-                                "approved_revision = :new_revision"
+                                "approved_revision = :new_revision REMOVE draft_plan_id"
                             ),
                             "ConditionExpression": (
                                 "state_version = :version AND "
@@ -328,15 +345,19 @@ class DynamoDBSessionRepository:
             prior = self._get(_session_pk(session_id), approval_key)
             if prior is not None:
                 if prior["payload_hash"] == payload_hash and prior["plan_id"] == plan_id:
-                    return ApprovalResult(self.get_session(session_id), plan_id, True)
+                    return ApprovalResult(
+                        prior["approved_revision"], self.get_session(session_id), plan_id, True
+                    )
                 raise RepositoryConflict(
                     "approval request_id was reused with a different payload",
                     code="idempotency_conflict",
                 ) from error
             raise RepositoryConflict("session state or approval revision changed") from error
         return ApprovalResult(
+            approval_revision=new_revision,
             session=SessionRecord(
                 session_id=current.session_id,
+                owner_sub=current.owner_sub,
                 scenario=current.scenario,
                 state_version=current.state_version,
                 approved_plan_id=plan_id,
@@ -418,7 +439,17 @@ class DynamoDBSessionRepository:
         return {key: _deserialize(value) for key, value in item.items()}
 
     def _item(self, value: dict[str, Any]) -> dict[str, Any]:
-        return {key: self._serializer.serialize(item) for key, item in value.items()}
+        serialized = {
+            key: self._serializer.serialize(item) for key, item in value.items()
+        }
+        size_bytes = len(
+            json.dumps(serialized, ensure_ascii=False, separators=(",", ":")).encode(
+                "utf-8"
+            )
+        )
+        if size_bytes > self.MAX_ITEM_BYTES:
+            raise RepositoryItemTooLarge(size_bytes)
+        return serialized
 
 
 def _session_pk(session_id: str) -> str:
@@ -439,9 +470,11 @@ def _deserialize(value: dict[str, Any]) -> Any:
 def _record_from_item(item: dict[str, Any]) -> SessionRecord:
     return SessionRecord(
         session_id=item["session_id"],
+        owner_sub=item.get("owner_sub", ""),
         scenario=LogisticsScenario.model_validate_json(item["scenario_json"]),
         state_version=int(item["state_version"]),
         approved_plan_id=item.get("approved_plan_id") or None,
+        draft_plan_id=item.get("draft_plan_id") or None,
         approved_revision=int(item["approved_revision"]),
         created_at=datetime.fromisoformat(item["created_at"]),
         expires_at=datetime.fromisoformat(item["expires_at"]),

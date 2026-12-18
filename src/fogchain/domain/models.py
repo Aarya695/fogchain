@@ -240,6 +240,16 @@ class CostPolicy(StrictModel):
     change_penalty_rupees: int = Field(default=0, ge=0, le=10_000_000)
     economy_service_weight_percent: int = Field(default=50, ge=0, le=100)
 
+    @field_validator(
+        "late_penalty_rupees_by_priority",
+        "unassigned_penalty_rupees_by_priority",
+    )
+    @classmethod
+    def validate_penalties(cls, values: tuple[int, int, int, int, int]) -> tuple[int, int, int, int, int]:
+        if any(value < 0 for value in values):
+            raise ValueError("service penalties must be non-negative")
+        return values
+
     def late_penalty(self, priority: int) -> int:
         return self.late_penalty_rupees_by_priority[priority - 1]
 
@@ -392,18 +402,53 @@ class AlternativeKind(StrEnum):
     CP_SAT = "cp_sat"
 
 
+class AlternativeStatus(StrEnum):
+    AVAILABLE = "available"
+    UNAVAILABLE = "unavailable"
+    TIMEOUT = "timeout"
+
+
 class RecoveryAlternative(StrictModel):
     kind: AlternativeKind
-    available: bool
+    status: AlternativeStatus
+    available: bool | None
+    permitted_actions: tuple[DepartureAction, ...]
+    executed_actions: tuple[DepartureAction, ...] = ()
+    solver_status: str | None = None
+    timed_out: bool = False
+    is_fresh: bool = False
+    approval_eligible: bool = False
     unavailable_reason: str | None = None
     plan: RecoveryPlan | None = None
 
     @model_validator(mode="after")
     def validate_alternative(self) -> RecoveryAlternative:
-        if self.available and self.plan is None:
-            raise ValueError("available alternative must include its calculated plan")
-        if not self.available and (self.plan is not None or not self.unavailable_reason):
-            raise ValueError("unavailable alternative must explain why no plan exists")
+        if self.status == AlternativeStatus.AVAILABLE:
+            if self.available is not True or self.plan is None:
+                raise ValueError("available alternative must include its feasible plan")
+            if self.solver_status != self.plan.solver_status:
+                raise ValueError("alternative solver status must match its plan")
+            if self.approval_eligible:
+                raise ValueError("comparison alternatives are not persisted for approval")
+            required_action = {
+                AlternativeKind.LEAVE: DepartureAction.LEAVE,
+                AlternativeKind.HOLD: DepartureAction.HOLD,
+                AlternativeKind.SPARE: DepartureAction.SPARE,
+            }.get(self.kind)
+            if required_action and required_action not in self.executed_actions:
+                raise ValueError("available action alternative must execute its named action")
+            if not set(self.executed_actions).issubset(self.permitted_actions):
+                raise ValueError("executed alternative actions must be permitted")
+        elif self.status == AlternativeStatus.UNAVAILABLE:
+            if self.available is not False or self.plan is not None or not self.unavailable_reason:
+                raise ValueError("unavailable alternative must explain its infeasibility")
+        elif self.status == AlternativeStatus.TIMEOUT:
+            if self.available is not None or self.plan is not None or not self.unavailable_reason:
+                raise ValueError("timed-out alternative must report unknown availability")
+            if self.solver_status != "TIMEOUT":
+                raise ValueError("timed-out alternative must report TIMEOUT status")
+            if not self.timed_out:
+                raise ValueError("timed-out alternative must be marked timed_out")
         return self
 
 
@@ -412,9 +457,12 @@ class DecisionComparison(StrictModel):
     scenario_version: int = Field(ge=1)
     estimated_delay_minutes: int = Field(ge=0)
     budget_rupees: int = Field(ge=0)
-    recommended_plan_id: Identifier
+    recommended_plan_id: Identifier | None
+    recommended_alternative_kind: AlternativeKind | None
     alternatives: tuple[RecoveryAlternative, ...] = Field(min_length=1)
     provenance: DataProvenance
+    is_fresh: bool = True
+    is_complete: bool = True
 
 
 class DelaySensitivityPoint(StrictModel):
@@ -450,6 +498,7 @@ class DelaySensitivity(StrictModel):
 class BudgetSensitivityPoint(StrictModel):
     budget_rupees: int = Field(ge=0)
     recommended_action: RecommendationAction
+    solver_status: str = Field(min_length=1, max_length=40)
     dominated: bool = False
     plan: RecoveryPlan
 

@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from fogchain.domain.models import (
+    AlternativeKind,
     DataProvenance,
     DecisionSensitivity,
     DecisionComparison,
@@ -28,6 +29,7 @@ class SolveRequest(RequestModel):
     request_id: str = Field(min_length=1, max_length=100, pattern=r"^[A-Za-z0-9._:-]+$")
     expected_state_version: int = Field(ge=1)
     expected_approval_revision: int = Field(ge=0)
+    selected_alternative_kind: AlternativeKind = AlternativeKind.CP_SAT
     estimated_delay_minutes: int | None = Field(default=None, ge=0, le=1_440)
     budget_rupees: int | None = Field(default=None, ge=0, le=100_000_000)
     policy: ServicePolicy | None = None
@@ -39,7 +41,7 @@ class CompareRequest(RequestModel):
     estimated_delay_minutes: int | None = Field(default=None, ge=0, le=1_440)
     budget_rupees: int | None = Field(default=None, ge=0, le=100_000_000)
     policy: ServicePolicy | None = None
-    max_solve_time_seconds: float = Field(default=0.5, gt=0, le=2)
+    max_solve_time_seconds: float = Field(default=2, gt=0, le=2)
 
 
 class ApproveRequest(RequestModel):
@@ -83,6 +85,7 @@ class WeatherResponse(BaseModel):
 class SessionDetailResponse(BaseModel):
     session_id: str
     state_version: int
+    draft_plan_id: str | None
     approved_plan_id: str | None
     approved_revision: int
     expires_at: str
@@ -91,10 +94,14 @@ class SessionDetailResponse(BaseModel):
 
 class SolveResponse(BaseModel):
     plan: RecoveryPlan
+    selected_alternative_kind: AlternativeKind
     state_version: int
     approved_revision: int
     deduplicated: bool = False
     stale: bool = False
+    is_current: bool
+    is_approved: bool
+    approval_eligible: bool
 
 
 class ApprovalResponse(BaseModel):
@@ -104,6 +111,9 @@ class ApprovalResponse(BaseModel):
     human_approval_only: Literal[True] = True
     state_version: int
     approval_revision: int
+    current_state_version: int
+    current_approval_revision: int
+    current_approved_plan_id: str | None
     deduplicated: bool = False
 
 
@@ -111,11 +121,17 @@ class PlanDetailResponse(BaseModel):
     plan: RecoveryPlan
     is_current: bool
     is_approved: bool
+    stale: bool
+    approval_eligible: bool
 
 
 class ComparisonResponse(BaseModel):
+    base_state_version: int
+    base_approval_revision: int
     comparison: DecisionComparison
 
 
 class SensitivityResponse(BaseModel):
-    sensitivity: DecisionSensitivity
+    available: bool
+    is_current: bool
+    sensitivity: DecisionSensitivity | None

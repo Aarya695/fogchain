@@ -1,0 +1,1007 @@
+.winter {
+  --gold: #f5c976;
+  --gold-bright: #ffe1a2;
+  --cream: #fff4dc;
+  --line: #334a63;
+  --text-muted: #bfd0dc;
+  --ice-muted: #bbcedb;
+  --panel: #102439;
+  --panel-deep: #091c2f;
+  --text: #ecf3fb;
+  --ice: #d8edff;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(ellipse at 65% 20%, #173655 0, #061425 62%);
+  width: 100%;
+  max-width: none;
+  padding: 0 clamp(20px, 3.7vw, 70px);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.winter .topbar {
+  border-color: #ffffff20;
+}
+.winter .topbar-actions {
+  min-width: 230px;
+}
+.winter .connection-chip {
+  font-size: 12px;
+  color: #cceee8;
+}
+.winter .brand-mark {
+  color: var(--gold);
+}
+.winter .brand-lockup small {
+  font-size: 10px;
+  color: #bcd3e3;
+}
+.winter .mode-switch {
+  background: #061323;
+}
+.winter .mode-switch [aria-pressed="true"],
+.winter .primary-button {
+  background: linear-gradient(#ffe4a5, #f1b958);
+  border: 1px solid #fbce7c;
+  color: #301e0c;
+  font-weight: 700;
+}
+.winter .primary-button {
+  border-radius: 8px;
+  font-size: 14px;
+}
+.winter .primary-button:hover:not(:disabled) {
+  background: #ffe6ab;
+}
+.winter .setup .hero-layout {
+  grid-template-columns: minmax(0, 1.8fr) minmax(380px, 1fr);
+  min-height: 0;
+  padding: 24px 0 0;
+  gap: 22px;
+}
+.winter
+  :is(
+    .mission-controls,
+    .mission-card,
+    .panel,
+    .connection-bar,
+    .celebration-panel
+  ) {
+  border-radius: 14px;
+  background: linear-gradient(125deg, #122b43, #0c2035);
+  border: 1px solid var(--line);
+}
+.winter .mission-card {
+  flex: 1;
+}
+.winter
+  :is(
+    .field-label,
+    .provenance-card,
+    .empty-note,
+    .quiet-tag,
+    .quiet-button,
+    .scenario-provenance,
+    .dialog-plan-summary,
+    .fine-print,
+    .departure-detail p,
+    .micro-copy,
+    .explanation-list p,
+    .departure-meta span,
+    .completion-chip,
+    .sample-row,
+    .freshness-row span,
+    .version-pill,
+    .check-stamp
+  ) {
+  font-size: 12px;
+}
+.winter .alternative-card--selected {
+  background: #443929;
+  border: 1px solid var(--gold);
+}
+.winter .alternative-card--recommended {
+  box-shadow: inset 0 3px var(--gold);
+}
+.winter .recommendation-badge {
+  color: var(--gold-bright);
+}
+.winter .alternative-action,
+.winter .alternative-metrics,
+.winter .solver-status {
+  color: #c9dbe7;
+}
+.winter :is(input:not([type="radio"], [type="range"]), select) {
+  color: #f5f7fa;
+  background: #071a2c;
+  border: 1px solid #526e83;
+  font-size: 14px;
+  border-radius: 6px;
+}
+.winter .connection-bar,
+.winter .connection-form {
+  background: #0a1c30;
+}
+.winter .hero-layout {
+  position: relative;
+}
+.theatre {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: #081728;
+  border: 1px solid #425976;
+  box-shadow: 0 12px 32px #020b1744;
+}
+.village-art {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 2.53;
+}
+.panorama {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 75%;
+}
+.working .panorama {
+  object-fit: fill;
+}
+.winter .working .village-art {
+  max-height: 33vw;
+  min-height: 240px;
+}
+.winter .setup .village-art {
+  min-height: 320px;
+}
+.halo,
+.haze,
+.low-fog,
+.snow,
+.scene-spark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.halo {
+  background:
+    radial-gradient(ellipse at 69% 61%, #ffab392d, transparent 26%),
+    radial-gradient(ellipse at 48% 5%, #40f8e61a, transparent 44%);
+  animation: light-pools 8s ease-in-out infinite alternate;
+}
+@keyframes light-pools {
+  from {
+    opacity: 0.22;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.haze,
+.low-fog {
+  inset: 25% -30% 4%;
+  background:
+    radial-gradient(ellipse at 40% 50%, #a3cbdf8c, transparent 43%),
+    radial-gradient(ellipse at 13% 72%, #b8d9edc2, transparent 37%),
+    radial-gradient(ellipse at 88% 47%, #c2d5ecaf, transparent 30%);
+  animation: drift 24s ease-in-out infinite alternate;
+  opacity: 0.29;
+}
+.haze.heavy {
+  opacity: 0.84;
+}
+.low-fog {
+  inset: 65% -20% -5%;
+  opacity: 0.48;
+  animation: drift 14s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift {
+  from {
+    transform: translateX(-14%);
+  }
+  to {
+    transform: translateX(16%);
+  }
+}
+.snow {
+  inset: -240px -100px 0;
+  background-image:
+    radial-gradient(circle at 14% 36%, white 1px, transparent 1.6px),
+    radial-gradient(circle at 42% 18%, #fff9df 1.3px, transparent 2px),
+    radial-gradient(circle at 80% 58%, #dff3ff 1px, transparent 1.4px),
+    radial-gradient(circle at 61% 91%, white 1px, transparent 1.8px),
+    radial-gradient(circle at 7% 70%, white 0.7px, transparent 1.4px);
+  background-size: var(--flake) var(--flake);
+  animation: fall 10s linear infinite;
+  --flake: 100px;
+  opacity: 0.55;
+}
+.snow.near {
+  --flake: 230px;
+  animation-duration: 6.5s;
+  opacity: 0.85;
+  filter: blur(0.45px);
+}
+@keyframes fall {
+  to {
+    transform: translateY(var(--flake));
+  }
+}
+.scene-spark i {
+  position: absolute;
+  height: 19px;
+  width: 16px;
+  background: #fff2aa;
+  clip-path: polygon(
+    50% 0,
+    61% 41%,
+    100% 50%,
+    61% 59%,
+    50% 100%,
+    39% 59%,
+    0 50%,
+    39% 41%
+  );
+  animation: glint 2s ease-out 2 both;
+}
+@keyframes glint {
+  0%,
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1) rotate(36deg);
+    opacity: 1;
+  }
+}
+.scene-truck {
+  position: absolute;
+  width: 14%;
+  aspect-ratio: 2;
+  bottom: 15%;
+  left: var(--finish);
+  animation: drive 6.8s cubic-bezier(0.43, 0.02, 0.46, 1) var(--wait) both;
+  filter: drop-shadow(0 3px 3px #07101fb5);
+}
+.scene-truck img {
+  width: 100%;
+  display: block;
+}
+.scene-truck[data-action="spare"] img {
+  filter: hue-rotate(-165deg) saturate(0.8);
+}
+.scene-truck > span,
+.film-label,
+.film-buttons button,
+.road-key {
+  border: 1px solid #c2ddf348;
+  background: #041526de;
+  color: #fff;
+  font:
+    600 12px/1.35 "Segoe UI",
+    sans-serif;
+  border-radius: 7px;
+}
+.scene-truck > span {
+  position: absolute;
+  left: 50%;
+  bottom: 103%;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  padding: 2px 7px;
+  color: #ffdd92;
+}
+.headlamp {
+  position: absolute;
+  top: 45%;
+  left: 91%;
+  width: 89%;
+  height: 52%;
+  clip-path: polygon(0 21%, 100% 0, 100% 100%, 0 37%);
+  background: linear-gradient(86deg, #fff5c3e6, #ffd97a5e 41%, transparent);
+}
+.scene-truck:after {
+  content: "";
+  position: absolute;
+  left: 89%;
+  width: 8%;
+  top: 49%;
+  height: 20%;
+  border-radius: 50%;
+  background: #fff9cf;
+  box-shadow: 0 0 10px 4px #ffdb75aa;
+}
+@keyframes drive {
+  from {
+    left: var(--start);
+  }
+  to {
+    left: var(--finish);
+  }
+}
+.road-key {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+.film-label,
+.film-buttons {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+.film-label {
+  padding: 6px 10px;
+}
+.film-buttons {
+  display: flex;
+  right: 12px;
+  left: auto;
+  gap: 6px;
+  z-index: 3;
+}
+.film-buttons button {
+  cursor: pointer;
+  padding: 6px 10px;
+}
+.film-buttons button:hover {
+  background: #143852;
+}
+.guide {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 18px 12px 138px;
+  min-height: 108px;
+  background: linear-gradient(100deg, #183550, #0b2135);
+  border-top: 1px solid #789ab859;
+}
+.portrait {
+  position: absolute;
+  left: 8px;
+  bottom: -7px;
+  width: 126px;
+  aspect-ratio: 1;
+  transform-origin: 50% 96%;
+  animation: breathe 4s ease-in-out infinite;
+}
+.fur,
+.mitten {
+  position: absolute;
+  inset: 0;
+  background: url("/winter/santa.webp") var(--atlas) / 300% 200% no-repeat;
+  clip-path: inset(0 0 3% 0);
+}
+.pose-greeting .fur {
+  clip-path: polygon(
+    0% 0%,
+    68% 0%,
+    66% 38%,
+    70% 48%,
+    76% 56%,
+    88% 59%,
+    91% 47%,
+    100% 49%,
+    100% 97%,
+    0 97%
+  );
+}
+.mitten {
+  clip-path: polygon(
+    75% 24%,
+    98% 22%,
+    94% 47%,
+    89% 58%,
+    81% 60%,
+    71% 55%,
+    65% 42%,
+    66% 36%,
+    73% 37%
+  );
+  transform-origin: 82% 55%;
+  animation: wave 2.9s ease-in-out infinite;
+}
+@keyframes wave {
+  0%,
+  45%,
+  100% {
+    transform: rotate(0deg);
+  }
+  12%,
+  32% {
+    transform: rotate(-9deg);
+  }
+  22% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: translateY(1%) rotate(0.5deg);
+  }
+}
+.lid,
+.voice {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  translate: -50% -50%;
+  rotate: -10deg;
+  border-radius: 50%;
+}
+.lid {
+  width: 5.8%;
+  height: 4.2%;
+  background: linear-gradient(#bb765b, #f6b88d 75%, #573324 78%);
+  animation: blink 5.8s infinite;
+}
+@keyframes blink {
+  0%,
+  58%,
+  62%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  59%,
+  61% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+.voice {
+  width: 6%;
+  height: 5%;
+  background: linear-gradient(#39130f, #571b12 67%, #c85548);
+  box-shadow: inset 0 1px #ffc7a1;
+}
+.speaking .voice {
+  animation: talk 0.36s ease-in-out alternate infinite;
+  opacity: 1;
+}
+.pose-greeting .voice,
+.pose-explaining .voice,
+.pose-celebrating .voice {
+  width: 10%;
+  height: 7%;
+}
+@keyframes talk {
+  0% {
+    transform: scale(0.72, 0.16);
+  }
+  35% {
+    transform: scale(1, 1.12);
+  }
+  55% {
+    transform: scale(0.8, 0.55);
+  }
+  80% {
+    transform: scale(0.96, 0.86);
+  }
+  100% {
+    transform: scale(0.7, 0.26);
+  }
+}
+.dispatch-note {
+  flex: 1;
+  min-width: 0;
+}
+.guide-line,
+.guide-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.guide-line strong {
+  color: var(--gold-bright);
+  font:
+    600 21px Georgia,
+    serif;
+}
+.santa-state {
+  color: #c3dbe9;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.guide-controls {
+  margin-left: auto;
+  gap: 6px;
+}
+.guide-controls button {
+  background: #07172b85;
+  color: #e8f3ff;
+  cursor: pointer;
+  border: 1px solid #637c954a;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 6px 9px;
+}
+.guide-controls button:hover,
+.guide-controls [aria-pressed="true"] {
+  border-color: #e1b967;
+  color: #ffd885;
+}
+.spoken {
+  margin: 4px 0 0;
+  color: #f6f4ed;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.winter .welcome .hero-layout {
+  display: block;
+  padding: 0;
+  min-height: 0;
+}
+.welcome .theatre {
+  border: 0;
+  border-radius: 0;
+  min-height: 640px;
+  height: calc(100svh - 66px);
+  max-height: 1100px;
+  margin: 0 calc(-1 * clamp(20px, 3.7vw, 70px));
+}
+.welcome .village-art {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  z-index: -1;
+}
+.welcome .panorama {
+  object-position: 68% 50%;
+}
+.welcome .village-art:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #03112bd9, transparent 64%),
+    linear-gradient(0deg, #031020ea, transparent 32%);
+}
+.overture {
+  position: relative;
+  padding-left: 7vw;
+  margin: auto 0;
+  max-width: 62%;
+  padding-bottom: 9vh;
+  text-shadow: 0 4px 19px #011226;
+}
+.gold-rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #ffe0a4;
+  font-weight: 600;
+  font-size: 13px;
+}
+.gold-rule:before {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: #f6c879;
+}
+.overture h1 {
+  font:
+    500 clamp(48px, 6.6vw, 120px) / 0.99 Georgia,
+    serif;
+  letter-spacing: -0.046em;
+  color: #fff9eb;
+  margin: 26px 0 16px;
+}
+.overture h1 em {
+  font-weight: 400;
+  color: #ffda89;
+}
+.overture p {
+  max-width: 380px;
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.55;
+  margin: 20px 0 28px;
+  color: #e1effc;
+}
+.winter .start-mission {
+  min-width: 230px;
+  min-height: 58px;
+  font-size: 18px;
+  justify-content: space-between;
+  padding: 0 23px;
+  box-shadow:
+    0 8px 25px #07102288,
+    inset 0 0 0 3px #a175343f;
+}
+.welcome .guide {
+  position: absolute;
+  bottom: 4%;
+  right: 5%;
+  width: min(48%, 700px);
+  background: linear-gradient(115deg, #0c2339e6, #08172ef7);
+  border: 1px solid #f6d99091;
+  padding: 18px 24px 20px 26px;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px #02112266;
+}
+.welcome .portrait {
+  width: clamp(195px, 21vw, 350px);
+  left: auto;
+  right: 98%;
+  bottom: -5%;
+  mask-image: linear-gradient(black 89%, transparent 98%);
+}
+.welcome .spoken {
+  font:
+    normal clamp(17px, 1.6vw, 24px) / 1.35 Georgia,
+    serif;
+  margin-top: 8px;
+}
+.paused *,
+.paused *:before,
+.paused *:after {
+  animation-play-state: paused !important;
+}
+@media (max-width: 1080px) {
+  .winter .topbar-actions {
+    min-width: 0;
+  }
+  .winter .working .village-art {
+    aspect-ratio: auto;
+  }
+  .working .panorama {
+    object-fit: cover;
+  }
+  .guide {
+    padding-left: 115px;
+  }
+  .portrait {
+    width: 106px;
+  }
+  .guide-line {
+    flex-wrap: wrap;
+  }
+  .guide-controls {
+    margin: 0;
+  }
+}
+@media (max-width: 900px) {
+  .winter .setup .hero-layout {
+    grid-template-columns: 1fr;
+  }
+  .winter .working .village-art {
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 2.34;
+    flex: auto;
+  }
+  .winter .setup .village-art {
+    min-height: 260px;
+  }
+  .winter .working .theatre {
+    align-self: start;
+  }
+  .guide {
+    min-height: 110px;
+  }
+  .welcome .guide {
+    width: 62%;
+    padding: 14px;
+  }
+  .welcome .portrait {
+    width: 190px;
+  }
+  .overture {
+    max-width: 75%;
+  }
+}
+@media (max-width: 640px) {
+  .winter {
+    padding: 0 12px;
+  }
+  .winter .topbar {
+    gap: 8px;
+    padding: 9px 0;
+  }
+  .winter .connection-chip {
+    font-size: 10px;
+  }
+  .winter .brand-lockup small {
+    font-size: 8px;
+  }
+  .winter .welcome .theatre {
+    margin: 0 -12px;
+    min-height: 600px;
+    height: calc(100svh - 106px);
+  }
+  .welcome .village-art:after {
+    background: linear-gradient(#05152dc9, transparent 68%, #02132ada);
+  }
+  .welcome .panorama {
+    object-position: 72% 50%;
+  }
+  .overture {
+    margin: 0;
+    max-width: 96%;
+    padding: 8vh 0 0 6vw;
+  }
+  .gold-rule {
+    font-size: 10px;
+    gap: 8px;
+  }
+  .gold-rule:before {
+    width: 24px;
+  }
+  .overture h1 {
+    font-size: clamp(39px, 10vw, 60px);
+    margin: 16px 0;
+  }
+  .overture p {
+    max-width: 270px;
+    font-size: 15px;
+    margin: 0 0 20px;
+  }
+  .winter .start-mission {
+    min-width: 180px;
+    min-height: 48px;
+    font-size: 16px;
+  }
+  .welcome .guide {
+    bottom: 3%;
+    right: 4%;
+    width: 72%;
+    padding: 12px;
+  }
+  .welcome .guide-line {
+    gap: 5px;
+  }
+  .welcome .portrait {
+    width: 45%;
+    right: 92%;
+    bottom: 85%;
+  }
+  .welcome .spoken {
+    font-size: 16px;
+  }
+  .welcome .guide-controls {
+    margin-left: auto;
+  }
+  .guide {
+    min-height: 102px;
+    padding: 9px 10px 9px 88px;
+  }
+  .portrait {
+    width: 82px;
+    left: 3px;
+    bottom: 8%;
+    mask-image: linear-gradient(black 86%, transparent 98%);
+  }
+  .guide-line {
+    gap: 4px;
+  }
+  .guide-line strong {
+    font-size: 17px;
+  }
+  .santa-state {
+    display: none;
+  }
+  .guide-controls {
+    gap: 4px;
+    margin-left: auto;
+  }
+  .guide-controls button {
+    font-size: 11px;
+    padding: 6px;
+  }
+  .spoken {
+    font-size: 12px;
+  }
+  .film-label,
+  .film-buttons button,
+  .road-key,
+  .scene-truck > span {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+  .road-key {
+    font-size: 9px;
+    bottom: 2px;
+    padding: 1px 4px;
+  }
+  .film-label {
+    top: 6px;
+    left: 5px;
+  }
+  .film-buttons {
+    right: 5px;
+    top: 6px;
+  }
+  .scene-truck > span {
+    font-size: 9px;
+    padding: 1px 2px;
+  }
+  .winter .working .village-art {
+    aspect-ratio: 2.04;
+  }
+  .winter .panel {
+    padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theatre * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .scene-spark {
+    display: none;
+  }
+}
+
+.pose-explaining .fur {
+  clip-path: polygon(0 0, 97% 0, 97% 47%, 93% 54%, 99% 56%, 99% 97%, 0 97%);
+}
+.pose-thinking .fur {
+  clip-path: inset(0 5% 3% 0);
+}
+.winter .celebration-outcome {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 10px;
+  align-items: center;
+  justify-items: start;
+  font-size: 12px;
+  color: var(--text);
+}
+.winter .celebration-panel > div:nth-child(2) > p:last-child,
+.winter .celebration-panel .secondary-button {
+  font-size: 13px;
+  color: var(--text);
+}
+.winter .celebration-panel .secondary-button {
+  min-height: 42px;
+}
+.winter
+  :is(
+    .freshness-row span,
+    .sensitivity-empty strong,
+    .sensitivity-empty p,
+    .weather-provenance p,
+    .sample-row strong,
+    .sample-status,
+    .shipment-outcomes summary,
+    .outcome-ribbon span,
+    .departure-time span,
+    .recommendation-note,
+    .plan-footer span,
+    .sensitivity-version,
+    .sensitivity-subhead span
+  ) {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.winter .freshness-row .fresh-state {
+  color: #8cdec5;
+}
+.winter .freshness-row .stale-state {
+  color: #ffb39f;
+}
+.winter .outcome-ribbon strong {
+  font-size: 22px;
+}
+.winter .welcome .panorama {
+  object-position: 78% 50%;
+}
+.mobile-impact {
+  display: none;
+}
+@media (max-width: 900px) {
+  .mobile-impact {
+    display: block;
+    background: #162d44;
+    border-top: 1px solid var(--line);
+    padding: 9px 12px;
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .winter .welcome .panorama {
+    object-position: 72% 50%;
+  }
+}
+@media (max-width: 640px) {
+  .welcome .portrait {
+    width: 43%;
+    left: auto;
+    right: 90%;
+    bottom: 86%;
+  }
+  .welcome .guide {
+    width: 71%;
+  }
+  .winter .welcome .panorama {
+    object-position: 74% 50%;
+  }
+  .working .guide {
+    min-height: 93px;
+  }
+  .winter .working .mission-controls #delay-range {
+    margin: 1px 0;
+    min-height: 14px;
+  }
+  .winter .working .mission-controls label[for="delay-range"] {
+    margin: 1px 0;
+  }
+  .winter .scenario-provenance {
+    margin-top: 3px;
+  }
+}
+
+@media (min-width: 1051px) and (max-height: 820px) {
+  .winter .working .village-art {
+    aspect-ratio: auto;
+    min-height: 235px;
+  }
+  .winter .working .guide {
+    min-height: 91px;
+    padding-block: 8px;
+  }
+  .winter .working .portrait {
+    width: 110px;
+  }
+  .winter .working .panorama {
+    object-fit: cover;
+    object-position: 68% 80%;
+  }
+}
+@media (min-width: 901px) {
+  .winter .working .scene-truck {
+    max-width: 120px;
+  }
+}
+@media (min-width: 1550px) {
+  .winter .working .hero-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(415px, 1fr);
+  }
+  .winter .working .theatre {
+    max-height: 565px;
+  }
+}
+@media (max-width: 374px) {
+  .winter .welcome .guide {
+    width: 80%;
+  }
+  .winter .welcome .portrait {
+    left: 0;
+    right: auto;
+    bottom: 95%;
+    width: 105px;
+  }
+  .winter .welcome .overture {
+    padding-top: 42px;
+  }
+  .winter .welcome .overture p {
+    font-size: 14px;
+  }
+  .winter .working .guide-line {
+    gap: 7px;
+  }
+  .winter .working .guide-controls {
+    margin-left: 0;
+  }
+  .winter .film-label,
+  .winter .film-buttons button {
+    font-size: 9px;
+  }
+}

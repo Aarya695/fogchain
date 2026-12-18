@@ -35,9 +35,11 @@ class SQLiteSessionRepository:
                 """
                 CREATE TABLE IF NOT EXISTS sessions (
                     session_id TEXT PRIMARY KEY,
+                    owner_sub TEXT NOT NULL DEFAULT 'local',
                     scenario_json TEXT NOT NULL,
                     state_version INTEGER NOT NULL,
                     approved_plan_id TEXT,
+                    draft_plan_id TEXT,
                     approved_revision INTEGER NOT NULL,
                     created_at TEXT NOT NULL,
                     expires_at TEXT NOT NULL
@@ -78,26 +80,40 @@ class SQLiteSessionRepository:
                 );
                 """
             )
+            columns = {
+                row["name"]
+                for row in connection.execute("PRAGMA table_info(sessions)").fetchall()
+            }
+            if "draft_plan_id" not in columns:
+                connection.execute("ALTER TABLE sessions ADD COLUMN draft_plan_id TEXT")
+            if "owner_sub" not in columns:
+                connection.execute(
+                    "ALTER TABLE sessions ADD COLUMN owner_sub TEXT NOT NULL DEFAULT 'local'"
+                )
             connection.execute("PRAGMA journal_mode=WAL")
 
     def create_session(
         self,
         session_id: str,
+        owner_sub: str,
         scenario: LogisticsScenario,
         expires_at: datetime | None = None,
     ) -> SessionRecord:
+        if not owner_sub:
+            raise ValueError("session owner subject is required")
         now = datetime.now(timezone.utc)
         expires = expires_at or (now + timedelta(hours=self.default_ttl_hours))
         with self._connect() as connection, _transaction(connection):
             connection.execute(
                 """
                 INSERT INTO sessions (
-                    session_id, scenario_json, state_version, approved_plan_id,
+                    session_id, owner_sub, scenario_json, state_version, approved_plan_id,
                     approved_revision, created_at, expires_at
-                ) VALUES (?, ?, ?, NULL, 0, ?, ?)
+                ) VALUES (?, ?, ?, ?, NULL, 0, ?, ?)
                 """,
                 (
                     session_id,
+                    owner_sub,
                     scenario.model_dump_json(),
                     scenario.state_version,
                     now.isoformat(),
@@ -106,6 +122,7 @@ class SQLiteSessionRepository:
             )
         return SessionRecord(
             session_id=session_id,
+            owner_sub=owner_sub,
             scenario=scenario,
             state_version=scenario.state_version,
             approved_plan_id=None,
@@ -213,12 +230,13 @@ class SQLiteSessionRepository:
             connection.execute(
                 """
                 UPDATE sessions
-                SET scenario_json = ?, state_version = ?
+                SET scenario_json = ?, state_version = ?, draft_plan_id = ?
                 WHERE session_id = ? AND state_version = ? AND approved_revision = ?
                 """,
                 (
                     scenario.model_dump_json(),
                     scenario.state_version,
+                    plan.plan_id,
                     session_id,
                     expected_state_version,
                     expected_approval_revision,
@@ -246,9 +264,11 @@ class SQLiteSessionRepository:
             )
             updated = SessionRecord(
                 session_id=current.session_id,
+                owner_sub=current.owner_sub,
                 scenario=scenario,
                 state_version=scenario.state_version,
                 approved_plan_id=next_approval_id,
+                draft_plan_id=plan.plan_id,
                 approved_revision=current.approved_revision,
                 created_at=current.created_at,
                 expires_at=current.expires_at,
@@ -305,6 +325,7 @@ class SQLiteSessionRepository:
                     )
                 return ApprovalResult(
                     session=current,
+                    approval_revision=prior["approved_revision"],
                     plan_id=plan_id,
                     deduplicated=True,
                 )
@@ -336,7 +357,7 @@ class SQLiteSessionRepository:
             connection.execute(
                 """
                 UPDATE sessions
-                SET approved_plan_id = ?, approved_revision = ?
+                SET approved_plan_id = ?, approved_revision = ?, draft_plan_id = NULL
                 WHERE session_id = ? AND state_version = ? AND approved_revision = ?
                 """,
                 (
@@ -357,6 +378,7 @@ class SQLiteSessionRepository:
             )
             updated = SessionRecord(
                 session_id=current.session_id,
+                owner_sub=current.owner_sub,
                 scenario=current.scenario,
                 state_version=current.state_version,
                 approved_plan_id=plan_id,
@@ -366,6 +388,7 @@ class SQLiteSessionRepository:
             )
             return ApprovalResult(
                 session=updated,
+                approval_revision=new_revision,
                 plan_id=plan_id,
                 deduplicated=False,
             )
@@ -437,9 +460,11 @@ def _transaction(connection: sqlite3.Connection) -> Iterator[None]:
 def _record_from_row(row: sqlite3.Row) -> SessionRecord:
     return SessionRecord(
         session_id=row["session_id"],
+        owner_sub=row["owner_sub"],
         scenario=LogisticsScenario.model_validate_json(row["scenario_json"]),
         state_version=row["state_version"],
         approved_plan_id=row["approved_plan_id"],
+        draft_plan_id=row["draft_plan_id"],
         approved_revision=row["approved_revision"],
         created_at=datetime.fromisoformat(row["created_at"]),
         expires_at=datetime.fromisoformat(row["expires_at"]),

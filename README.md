@@ -4,12 +4,17 @@ FogChain is a human-operated, weather-aware logistics decision-support prototype
 
 ## Current implementation
 
+Explore the [Christmas and Operations gallery](docs/premium/index.html), [implementation report](docs/premium/README.md) and [local app setup](frontend/README.md). The redesign adds original winter artwork, narrated schedule previews and a shared service and cost comparison.
+
+[Earlier corrective work](docs/corrective-review.md) covers the original ten findings. Operations opens by default. Christmas uses the same session, controls, comparison, checked plans and human approvals. Rebuild SAM from this source before pairing it with the new client.
+
+
 - Validated, provenance-carrying logistics models and deterministic seeded scenarios, including the specification's illustrative 30-shipment case.
 - Physical departure candidates, leave/hold/spare baselines, a smart heuristic, bounded CP-SAT optimization, explicit unassigned shipments, and independent verification.
 - Versioned plan comparison, estimated-versus-realized replay, bounded sampled sensitivity, and deterministic timeout fallback.
 - Open-Meteo current-forecast context with units, attribution, timestamps, cache labeling, and explicit failure behavior. Weather is not used as a road-speed estimate.
 - Synchronous Lambda HTTP API, Pydantic request/response contracts, transactional local SQLite sessions, and a conditional-write DynamoDB repository for AWS.
-- AWS SAM container packaging and an HTTP API/DynamoDB template. The local runtime defaults to SQLite; the SAM deployment template selects DynamoDB.
+- AWS SAM container packaging and an HTTP API/DynamoDB template. The local runtime defaults to SQLite; the SAM deployment template selects DynamoDB, requires a JWT authorizer configuration, applies exact-origin CORS, and throttles requests.
 
 See [PROJECT_SPEC.md](PROJECT_SPEC.md), [docs/api-contract.md](docs/api-contract.md), [docs/data-assumptions.md](docs/data-assumptions.md), and [docs/weather-sources.md](docs/weather-sources.md). The full master specification v1.0 remains authoritative.
 
@@ -24,7 +29,7 @@ From WSL Ubuntu, in the repository directory:
 ```bash
 python3.12 -m venv "$HOME/.venvs/fogchain"
 source "$HOME/.venvs/fogchain/bin/activate"
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements.txt -r requirements-dev.txt
 PYTHONPATH=src python -m pytest -q
 ```
 
@@ -36,9 +41,12 @@ Start the local container engine if necessary, then build and serve the real Lam
 
 ```bash
 sam validate --lint --template-file template.yaml
-sam build
-sam local start-api --env-vars events/local-env.json --warm-containers EAGER
+python3 scripts/local_sam.py
 ```
+
+The [local launcher](scripts/local_sam.py) stages the backend in WSL’s Linux filesystem, builds from `template.yaml` and starts the resulting image on loopback port 3000 with `events/local-env.json`. It ignores the temporary `template.local.yaml` shortcut. Stop the previous SAM instance before rebuilding. Replacing the warm container discards its temporary sessions.
+
+In a separate Windows PowerShell terminal at the project root run `npm.cmd --prefix frontend run dev` if Vite is stopped. Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/). Run `npm.cmd --prefix frontend ci` first only on a fresh checkout without dependencies.
 
 `--warm-containers EAGER` keeps SAM's local SQLite `/tmp` database alive between HTTP requests for this development session. The database is ephemeral and disappears when the SAM process stops. Deployed Lambda uses DynamoDB instead.
 
@@ -52,7 +60,7 @@ curl -X POST http://127.0.0.1:3000/sessions \
   -d '{"scenario_id":"CANONICAL-30","seed":20261217}'
 ```
 
-Use the returned `session_id` in the versioned solve, compare, plan-detail, and approval routes described in [docs/api-contract.md](docs/api-contract.md). A local HTTP server is development-only.
+Use the returned `session_id` in the versioned solve, compare, plan-detail, and approval routes described in [docs/api-contract.md](docs/api-contract.md). [docs/frontend-integration.md](docs/frontend-integration.md) provides the frontend handoff, examples and complete local run sequence. A local HTTP server is development-only.
 
 Local persistence defaults to `./.local/fogchain.sqlite3` when running the handler directly. SAM local uses `/tmp/fogchain.sqlite3` inside its warm Lambda container. To precompute bounded delay/budget sensitivity outside the HTTP request, use the same `FOGCHAIN_DB_PATH` and store settings as the session-creating local process:
 
@@ -65,11 +73,11 @@ PYTHONPATH=src python -m fogchain.api.precompute_sensitivity --session-id SESSIO
 The Lambda handler accepts API Gateway HTTP API payload format 2.0. For a one-shot Lambda health request:
 
 ```bash
-sam build
+python3 scripts/local_sam.py --build-only
 sam local invoke FogChainApi --event events/http-health.json --env-vars events/local-env.json
 ```
 
-This only builds and runs locally. **Do not run `sam deploy` or provision AWS resources without explicit approval.** The current API has no authentication; do not expose it to untrusted clients or use real operational data.
+This only builds and runs locally. The deployed SAM template requires a Cognito-compatible JWT issuer and app-client audience, applies JWT authorization to API routes, and permits one configured CORS origin. No identity provider is provisioned by this repository. Before any deployment, configure a restricted user pool (disable public self-sign-up), set the real frontend origin, and review IAM, logging and throttling. **Do not run `sam deploy` or provision AWS resources without explicit approval.** Never expose the local unauthenticated development server to untrusted clients or use it with real operational data.
 
 ## Project documents
 
@@ -78,5 +86,7 @@ This only builds and runs locally. **Do not run `sam deploy` or provision AWS re
 - [PROGRESS.md](PROGRESS.md): implemented work, current validation, and remaining tasks.
 - [DECISIONS.md](DECISIONS.md): architecture decisions and tradeoffs.
 - [docs/api-contract.md](docs/api-contract.md): API methods, request/version rules, and error shapes.
+- [docs/frontend-integration.md](docs/frontend-integration.md): frontend endpoint handoff and startup commands.
+- [frontend/README.md](frontend/README.md): frontend setup, demo workflow, security boundaries, and sensitivity precompute instructions.
 - [docs/data-assumptions.md](docs/data-assumptions.md): synthetic data definitions and assumptions.
 - [docs/weather-sources.md](docs/weather-sources.md): source provenance and actual integration evidence.

@@ -12,21 +12,16 @@ from fogchain.engine.decision import (
 
 def precompute_sensitivity(
     session_id: str,
-    delay_samples: tuple[int, ...] = tuple(range(0, 241, 30)),
+    delay_samples: tuple[int, ...] = tuple(range(0, 241, 15)),
     budget_samples: tuple[int, ...] | None = None,
     max_time_per_solve_seconds: float = 1.0,
 ) -> DecisionSensitivity:
     repository = _default_repository()
     session = repository.get_session(session_id)
     if budget_samples is None:
+        current_budget = session.scenario.operating_budget_rupees
         budget_samples = tuple(
-            sorted(
-                {
-                    0,
-                    session.scenario.operating_budget_rupees // 2,
-                    session.scenario.operating_budget_rupees,
-                }
-            )
+            sorted({(current_budget * index) // 10 for index in range(9)} | {current_budget})
         )
     delay_result = compute_delay_sensitivity(
         session.scenario,
@@ -53,10 +48,13 @@ def main() -> None:
         description="Compute bounded sampled sensitivity results outside the HTTP request path."
     )
     parser.add_argument("--session-id", required=True)
-    parser.add_argument("--delays", default="0,30,60,90,120,150,180,210,240")
+    parser.add_argument(
+        "--delays",
+        default="0,15,30,45,60,75,90,105,120,135,150,165,180,195,210,225,240",
+    )
     parser.add_argument(
         "--budgets",
-        help="Comma-separated rupee budgets; defaults to zero, half, and full scenario budget.",
+        help="Comma-separated rupee budgets; defaults to ten samples from zero to the current budget.",
     )
     parser.add_argument("--seconds-per-solve", type=float, default=1.0)
     args = parser.parse_args()

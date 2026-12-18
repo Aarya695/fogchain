@@ -10,12 +10,14 @@ from fogchain.domain.models import DecisionSensitivity, LogisticsScenario, Recov
 @dataclass(frozen=True)
 class SessionRecord:
     session_id: str
+    owner_sub: str
     scenario: LogisticsScenario
     state_version: int
     approved_plan_id: str | None
     approved_revision: int
     created_at: datetime
     expires_at: datetime
+    draft_plan_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -27,6 +29,7 @@ class CommitResult:
 
 @dataclass(frozen=True)
 class ApprovalResult:
+    approval_revision: int
     session: SessionRecord
     plan_id: str
     deduplicated: bool
@@ -34,7 +37,11 @@ class ApprovalResult:
 
 class SessionRepository(Protocol):
     def create_session(
-        self, session_id: str, scenario: LogisticsScenario, expires_at: datetime
+        self,
+        session_id: str,
+        owner_sub: str,
+        scenario: LogisticsScenario,
+        expires_at: datetime,
     ) -> SessionRecord: ...
 
     def get_session(self, session_id: str) -> SessionRecord: ...

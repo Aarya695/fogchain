@@ -8,7 +8,6 @@ from fogchain.domain.models import (
     DepartureAction,
     LogisticsScenario,
     ScheduledDeparture,
-    ServicePolicy,
     Shipment,
     ShipmentState,
     UnassignedReason,
@@ -102,7 +101,7 @@ def _shipment_reason(
             return ()
         return (UnassignedReason.NEXT_TRIP_CONFLICT,)
     if not valid_route_matches:
-        if route_matches and any(departure.action == DepartureAction.SPARE for departure in route_matches):
+        if route_matches and all(d.action == DepartureAction.SPARE for d in route_matches):
             return (UnassignedReason.UNAVAILABLE_SPARE,)
         return (UnassignedReason.NO_ELIGIBLE_SLOT,)
     if shipment.state == ShipmentState.DELIVERED:
@@ -124,7 +123,106 @@ def _shipment_reason(
         for departure in ready_matches
     ):
         return (UnassignedReason.MISSING_VOLUME,)
-    return (UnassignedReason.NO_ELIGIBLE_SLOT,)
+    return ()
+
+
+def schedule_conflict(
+    selected_departures: list[ScheduledDeparture], scenario: LogisticsScenario
+) -> UnassignedReason | None:
+    for index, first in enumerate(selected_departures):
+        for second in selected_departures[index + 1 :]:
+            if first.pattern_id == second.pattern_id:
+                return UnassignedReason.NEXT_TRIP_CONFLICT
+            if first.vehicle_id != second.vehicle_id:
+                continue
+            first_overlaps = first.load_start < second.vehicle_release_at
+            second_overlaps = second.load_start < first.vehicle_release_at
+            if first_overlaps and second_overlaps:
+                return UnassignedReason.NEXT_TRIP_CONFLICT
+            earlier, later = sorted((first, second), key=lambda item: item.load_start)
+            if earlier.destination_warehouse_id != later.origin_warehouse_id:
+                return UnassignedReason.NEXT_TRIP_CONFLICT
+    for attr, capacity_attr in (
+        ("origin_warehouse_id", "loading_docks"),
+        ("destination_warehouse_id", "receiving_docks"),
+    ):
+        groups: dict[str, list[tuple[object, object]]] = {}
+        for departure in selected_departures:
+            if attr == "origin_warehouse_id":
+                interval = (departure.load_start, departure.load_end)
+            else:
+                interval = (
+                    departure.arrive_at,
+                    departure.arrive_at
+                    + timedelta(minutes=departure.receiving_unload_minutes),
+                )
+            groups.setdefault(getattr(departure, attr), []).append(interval)
+        warehouses = {item.warehouse_id: item for item in scenario.warehouses}
+        for warehouse_id, intervals in groups.items():
+            capacity = getattr(warehouses[warehouse_id], capacity_attr)
+            points = sorted(
+                [(start, 1) for start, end in intervals]
+                + [(end, -1) for start, end in intervals]
+            )
+            active = 0
+            for _, delta in points:
+                active += delta
+                if active > capacity:
+                    return UnassignedReason.DOCK_CONFLICT
+    return None
+
+
+def explain_unassigned(
+    scenario: LogisticsScenario,
+    candidates: CandidateSet,
+    shipment: Shipment,
+    chosen_ids: set[str],
+    assigned: dict[str, str],
+    spent: int,
+) -> UnassignedReason:
+    """Explain insertion into this plan, without claiming global infeasibility."""
+    static = candidates.ineligibility_reason_by_shipment.get(shipment.shipment_id)
+    if static:
+        return static[0]
+    vehicles = {v.vehicle_id: v for v in scenario.vehicles}
+    eligible = set(candidates.eligible_departures_for(shipment.shipment_id))
+    if not eligible:
+        return UnassignedReason.NO_ELIGIBLE_SLOT
+    selected = [d for d in candidates.departures if d.departure_id in chosen_ids]
+    conflicts: set[UnassignedReason] = set()
+    has_capacity = False
+    for departure in candidates.departures:
+        key = departure.departure_id
+        if key not in eligible:
+            continue
+        vehicle = vehicles[departure.vehicle_id]
+        cargo = [s for s in scenario.shipments if assigned.get(s.shipment_id) == key]
+        if shipment.weight_kg + sum(s.weight_kg for s in cargo) > vehicle.capacity_kg:
+            continue
+        if vehicle.volume_capacity_l is not None:
+            # Eligibility excludes missing volumes for volume-limited vehicles.
+            if shipment.volume_l + sum(s.volume_l for s in cargo) > vehicle.volume_capacity_l:
+                continue
+        has_capacity = True
+        cost = 0
+        if key not in chosen_ids:
+            if departure.action == DepartureAction.HOLD:
+                cost = departure.hold_duration_minutes * scenario.cost_policy.hold_cost_rupees_per_minute
+            elif departure.action == DepartureAction.SPARE:
+                cost = departure.activation_cost_rupees
+        if spent + cost > scenario.operating_budget_rupees:
+            continue
+        if key not in chosen_ids:
+            conflict = schedule_conflict([*selected, departure], scenario)
+            if conflict:
+                conflicts.add(conflict)
+                continue
+        return UnassignedReason.SERVICE_COST_TRADEOFF
+    if len(conflicts) == 1:
+        return next(iter(conflicts))
+    if conflicts:
+        return UnassignedReason.NO_ELIGIBLE_SLOT
+    return UnassignedReason.BUDGET_LIMIT if has_capacity else UnassignedReason.FULL_VEHICLE
 
 
 def generate_candidates(
@@ -133,12 +231,12 @@ def generate_candidates(
 ) -> CandidateSet:
     """Return only scheduled departures that are physically possible from known state."""
     vehicles = {vehicle.vehicle_id: vehicle for vehicle in scenario.vehicles}
-    base_departures = tuple(scenario.departures)
+    base_departures = tuple(
+        d for d in scenario.departures if allowed_actions is None or d.action in allowed_actions
+    )
     rejected: dict[str, tuple[str, ...]] = {}
     candidates: list[ScheduledDeparture] = []
     for departure in base_departures:
-        if allowed_actions is not None and departure.action not in allowed_actions:
-            continue
         reasons = _validate_departure(departure, vehicles.get(departure.vehicle_id), scenario)
         if reasons:
             rejected[departure.departure_id] = reasons

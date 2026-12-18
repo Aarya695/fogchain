@@ -12,12 +12,10 @@ from fogchain.domain.models import (
     LogisticsScenario,
     RecoveryPlan,
     ServicePolicy,
-    Shipment,
     ShipmentAssignment,
     ShipmentState,
-    UnassignedReason,
 )
-from fogchain.engine.candidates import CandidateSet, generate_candidates
+from fogchain.engine.candidates import explain_unassigned, generate_candidates
 from fogchain.engine.checker import FeasibilityError, assert_plan_feasible
 from fogchain.engine.metrics import build_recovery_plan, unassigned_assignment
 
@@ -32,51 +30,6 @@ class SolverTimeoutError(NoFeasiblePlanError):
 
 def _minute(timestamp: datetime) -> int:
     return int(timestamp.timestamp() // 60)
-
-
-def _unassigned_reason(
-    scenario: LogisticsScenario,
-    candidates: CandidateSet,
-    shipment: Shipment,
-    chosen_ids: set[str],
-    assigned_departure_by_shipment: dict[str, str],
-    spent: int,
-) -> UnassignedReason:
-    reasons = candidates.ineligibility_reason_by_shipment.get(shipment.shipment_id, ())
-    if reasons:
-        return reasons[0]
-    compatible = [
-        departure
-        for departure in candidates.departures
-        if departure.departure_id
-        in candidates.eligible_departures_for(shipment.shipment_id)
-    ]
-    if not compatible:
-        return UnassignedReason.NO_ELIGIBLE_SLOT
-    for departure in compatible:
-        if departure.departure_id in chosen_ids:
-            vehicle = next(
-                item for item in scenario.vehicles if item.vehicle_id == departure.vehicle_id
-            )
-            assigned_load = sum(
-                item.weight_kg
-                for item in scenario.shipments
-                if assigned_departure_by_shipment.get(item.shipment_id)
-                == departure.departure_id
-            )
-            if assigned_load + shipment.weight_kg > vehicle.capacity_kg:
-                return UnassignedReason.FULL_VEHICLE
-    remaining = max(0, scenario.operating_budget_rupees - spent)
-    if all(
-        departure.activation_cost_rupees > remaining
-        or (
-            departure.action == DepartureAction.HOLD
-            and departure.incremental_hold_cost_rupees > remaining
-        )
-        for departure in compatible
-    ):
-        return UnassignedReason.BUDGET_LIMIT
-    return UnassignedReason.SERVICE_COST_TRADEOFF
 
 
 def _cash_expression(
@@ -106,6 +59,8 @@ def solve_scenario(
     scenario: LogisticsScenario,
     max_time_seconds: float = 5.0,
     allowed_actions: set[DepartureAction] | None = None,
+    required_actions: set[DepartureAction] | None = None,
+    deadline_monotonic: float | None = None,
 ) -> RecoveryPlan:
     """Solve a fixed-departure assignment problem and independently verify the plan."""
     if not 0 < max_time_seconds <= 30:
@@ -124,6 +79,17 @@ def solve_scenario(
         departure.departure_id: model.new_bool_var(f"run_{departure.departure_id}")
         for departure in candidate_departures
     }
+    for action in required_actions or set():
+        required_departures = [
+            variable
+            for departure_id, variable in departure_vars.items()
+            if departure_by_id[departure_id].action == action
+        ]
+        if not required_departures:
+            raise NoFeasiblePlanError(
+                f"no feasible {action.value} departure is available"
+            )
+        model.add(sum(required_departures) >= 1)
     assignment_vars: dict[tuple[str, str], cp_model.IntVar] = {}
     unassigned_vars: dict[str, cp_model.IntVar] = {}
     for shipment in active_shipments:
@@ -209,6 +175,7 @@ def solve_scenario(
     cash_expr = _cash_expression(model, departure_vars, departure_by_id, scenario)
     model.add(cash_expr <= scenario.operating_budget_rupees)
     service_terms = []
+    missed_commitment_terms = []
     unassigned_terms = list(unassigned_vars.values())
     tardiness_terms = []
     change_terms = []
@@ -217,7 +184,9 @@ def solve_scenario(
         departure = departure_by_id[departure_id]
         tardiness = max(0, int((departure.arrive_at - shipment.deadline_at).total_seconds() // 60))
         if tardiness:
-            service_terms.append(scenario.cost_policy.late_penalty(shipment.priority) * variable)
+            late_penalty = scenario.cost_policy.late_penalty(shipment.priority) * variable
+            service_terms.append(late_penalty)
+            missed_commitment_terms.append(late_penalty)
             if scenario.cost_policy.tardiness_rupees_per_minute:
                 service_terms.append(
                     tardiness * scenario.cost_policy.tardiness_rupees_per_minute * variable
@@ -231,9 +200,12 @@ def solve_scenario(
             change_terms.append(scenario.cost_policy.change_penalty_rupees * variable)
     for shipment in active_shipments:
         unassigned = unassigned_vars[shipment.shipment_id]
-        service_terms.append(
+        unassigned_penalty = (
             scenario.cost_policy.unassigned_penalty(shipment.priority) * unassigned
         )
+        service_terms.append(unassigned_penalty)
+        missed_commitment_terms.append(unassigned_penalty)
+    missed_commitment_expr = sum(missed_commitment_terms, 0)
     service_expr = sum(service_terms, 0)
     tardiness_expr = sum(tardiness_terms, 0)
     unassigned_expr = sum(unassigned_terms, 0)
@@ -241,7 +213,7 @@ def solve_scenario(
 
     if scenario.cost_policy.policy == ServicePolicy.SERVICE_FIRST:
         objectives: Iterable[cp_model.LinearExpr] = (
-            service_expr,
+            missed_commitment_expr,
             unassigned_expr,
             tardiness_expr,
             cash_expr + change_expr,
@@ -261,9 +233,14 @@ def solve_scenario(
     solver.parameters.random_seed = scenario.seed
     start = time.monotonic()
     final_status = cp_model.UNKNOWN
-    for objective in objectives:
+    objective_list = tuple(objectives)
+    for objective_index, objective in enumerate(objective_list):
         remaining = max_time_seconds - (time.monotonic() - start)
+        if deadline_monotonic is not None:
+            remaining = min(remaining, deadline_monotonic - time.monotonic())
         if remaining <= 0:
+            if final_status == cp_model.OPTIMAL:
+                final_status = cp_model.FEASIBLE
             break
         model.minimize(objective)
         solver.parameters.max_time_in_seconds = remaining
@@ -274,7 +251,8 @@ def solve_scenario(
         final_status = status
         if status != cp_model.OPTIMAL:
             break
-        model.add(objective == int(round(solver.objective_value)))
+        if objective_index + 1 < len(objective_list):
+            model.add(objective == int(round(solver.objective_value)))
     if final_status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         message = f"CP-SAT did not find a feasible plan: {solver.status_name(final_status)}"
         if final_status == cp_model.UNKNOWN:
@@ -323,7 +301,7 @@ def solve_scenario(
                 )
             )
         else:
-            reason = _unassigned_reason(
+            reason = explain_unassigned(
                 scenario,
                 candidate_set,
                 shipment,

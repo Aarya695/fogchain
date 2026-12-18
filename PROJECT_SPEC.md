@@ -27,9 +27,11 @@ Keep the domain/optimization core independent of AWS. Use a synchronous API Gate
 
 Target deployment tools: AWS SAM, Boto3, CloudWatch, and Finch if it is validated; Docker Engine in WSL has been used for current local validation. Do not deploy or provision AWS resources without explicit approval.
 
+The deployed API must require a JWT authorizer, restrict CORS to the exact frontend origin, and apply request throttling. A missing identity provider or allowed-origin configuration is a deployment blocker; local-only behavior is not a production security boundary.
+
 ## Frontend boundary
 
-The React/TypeScript/Vite/Tailwind control centre is future scope. Do not start it until the local backend and runtime verification gates in [PROGRESS.md](PROGRESS.md) are complete. All future operational metrics and recommendations must come from the API.
+The local backend and verification gates are recorded in [PROGRESS.md](PROGRESS.md). One React/TypeScript/Vite application provides Operations and Christmas views over a single decision session. Switching views preserves planning inputs, comparisons, drafts and approvals without sending mutations. The API provides operational metrics and recommendations. Christmas illustrations reflect checked plans and human approval. The [winter redesign](docs/premium/README.md) uses original artwork, operator-controlled narration and compressed schedule animation. A checked Leave alternative provides the reference for service and cash comparisons.
 
 ## Current evidence
 

@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import time
 from datetime import timedelta
 
 from fogchain.domain.models import (
     AlternativeKind,
+    AlternativeStatus,
     BudgetFlipPoint,
     BudgetSensitivity,
     BudgetSensitivityPoint,
@@ -19,12 +21,12 @@ from fogchain.domain.models import (
     ShipmentState,
 )
 from fogchain.engine.baselines import (
+    StrategyTimeoutError,
     hold_departure,
     leave_on_time,
     smart_heuristic,
     spare_recovery,
 )
-from fogchain.engine.candidates import generate_candidates
 from fogchain.engine.optimizer import (
     NoFeasiblePlanError,
     SolverTimeoutError,
@@ -35,15 +37,36 @@ from fogchain.engine.optimizer import (
 def solve_with_fallback(
     scenario: LogisticsScenario,
     max_time_seconds: float = 5.0,
+    deadline_monotonic: float | None = None,
 ) -> RecoveryPlan:
     """Use a deterministic bounded heuristic only when CP-SAT times out."""
+    solver_budget = max_time_seconds
+    if deadline_monotonic is not None:
+        remaining = deadline_monotonic - time.monotonic()
+        if remaining <= 0:
+            raise StrategyTimeoutError("no comparison time remains for CP-SAT")
+        solver_budget = min(max_time_seconds, remaining * 0.75)
     try:
-        return solve_scenario(scenario, max_time_seconds=max_time_seconds)
+        return solve_scenario(
+            scenario,
+            max_time_seconds=solver_budget,
+            deadline_monotonic=deadline_monotonic,
+        )
     except SolverTimeoutError:
-        fallback = smart_heuristic(scenario, max_schedule_patterns=500)
+        if deadline_monotonic is not None and time.monotonic() >= deadline_monotonic:
+            raise StrategyTimeoutError("CP-SAT exhausted the comparison deadline")
+        fallback = smart_heuristic(
+            scenario,
+            max_schedule_patterns=500,
+            deadline_monotonic=deadline_monotonic,
+        )
         return fallback.model_copy(
             update={
-                "solver_status": "FALLBACK_HEURISTIC",
+                "solver_status": (
+                    "FALLBACK_HEURISTIC_PARTIAL"
+                    if fallback.solver_status == "HEURISTIC_TIMEOUT_PARTIAL"
+                    else "FALLBACK_HEURISTIC"
+                ),
                 "explanation_codes": tuple(
                     dict.fromkeys((*fallback.explanation_codes, "solver_timeout_fallback"))
                 ),
@@ -53,80 +76,219 @@ def solve_with_fallback(
 
 def compare_alternatives(
     scenario: LogisticsScenario,
-    max_time_seconds: float = 5.0,
+    max_time_seconds: float = 2.0,
 ) -> DecisionComparison:
-    """Solve the operator alternatives and the common full candidate set."""
+    """Compare alternatives within one wall-clock deadline, retaining honest partial results."""
+    if not 0 < max_time_seconds <= 2:
+        raise ValueError("comparison time budget must be greater than zero and at most 2 seconds")
+    deadline = time.monotonic() + max_time_seconds
     options: list[RecoveryAlternative] = []
     strategies = (
-        (AlternativeKind.LEAVE, {DepartureAction.LEAVE}, leave_on_time),
-        (
-            AlternativeKind.HOLD,
-            {DepartureAction.LEAVE, DepartureAction.HOLD},
-            hold_departure,
-        ),
-        (
-            AlternativeKind.SPARE,
-            {DepartureAction.LEAVE, DepartureAction.SPARE},
-            spare_recovery,
-        ),
+        (AlternativeKind.LEAVE, leave_on_time),
+        (AlternativeKind.HOLD, hold_departure),
+        (AlternativeKind.SPARE, spare_recovery),
+        (AlternativeKind.SMART_HEURISTIC, None),
+        (AlternativeKind.CP_SAT, None),
     )
-    for kind, allowed_actions, strategy in strategies:
-        candidates = generate_candidates(scenario, allowed_actions)
-        if kind == AlternativeKind.HOLD and not any(
-            departure.action == DepartureAction.HOLD for departure in candidates.departures
-        ):
+    # Give the unrestricted solver the first half, then share the remainder.
+    # Keep display order independent of execution order.
+    execution_order = (strategies[-1], *strategies[:-1])
+    for index, (kind, strategy) in enumerate(execution_order):
+        permitted_actions = _permitted_actions(kind, scenario)
+        now = time.monotonic()
+        share = 0.5 if index == 0 else 1 / (len(strategies) - index)
+        strategy_deadline = min(deadline, now + (deadline - now) * share)
+        remaining = strategy_deadline - now
+        if remaining <= 0:
+            options.append(_timed_out_alternative(kind, permitted_actions))
+            continue
+        try:
+            if strategy is not None:
+                plan = strategy(
+                    scenario,
+                    max_time_seconds=remaining,
+                    deadline_monotonic=strategy_deadline,
+                )
+            elif kind == AlternativeKind.SMART_HEURISTIC:
+                plan = smart_heuristic(scenario, deadline_monotonic=strategy_deadline)
+            else:
+                plan = solve_with_fallback(
+                    scenario,
+                    max_time_seconds=remaining,
+                    deadline_monotonic=strategy_deadline,
+                )
+        except (SolverTimeoutError, StrategyTimeoutError):
+            options.append(_timed_out_alternative(kind, permitted_actions))
+            continue
+        except NoFeasiblePlanError as error:
             options.append(
                 RecoveryAlternative(
                     kind=kind,
+                    status=AlternativeStatus.UNAVAILABLE,
                     available=False,
-                    unavailable_reason="No permitted hold departure is feasible for this scenario.",
+                    permitted_actions=permitted_actions,
+                    solver_status="INFEASIBLE",
+                    unavailable_reason=_infeasible_reason(kind, scenario, str(error)),
                 )
             )
             continue
-        if kind == AlternativeKind.SPARE and not any(
-            departure.action == DepartureAction.SPARE for departure in candidates.departures
-        ):
-            options.append(
-                RecoveryAlternative(
-                    kind=kind,
-                    available=False,
-                    unavailable_reason="No confirmed spare departure is available for this scenario.",
-                )
-            )
-            continue
-        options.append(
-            RecoveryAlternative(
-                kind=kind,
-                available=True,
-                plan=strategy(scenario, max_time_seconds=max_time_seconds),
-            )
-        )
+        options.append(_available_alternative(kind, permitted_actions, scenario, plan))
 
-    heuristic = smart_heuristic(scenario)
-    options.append(
-        RecoveryAlternative(
-            kind=AlternativeKind.SMART_HEURISTIC,
-            available=True,
-            plan=heuristic,
-        )
+    order = [kind for kind, _ in strategies]
+    options.sort(key=lambda option: order.index(option.kind))
+    cp_alternative = next(
+        option for option in options if option.kind == AlternativeKind.CP_SAT
     )
-    recommended = solve_with_fallback(scenario, max_time_seconds=max_time_seconds)
-    options.append(
-        RecoveryAlternative(
-            kind=AlternativeKind.CP_SAT,
-            available=True,
-            plan=recommended,
+    # A timeout incumbent can be worse than a restricted solution.
+    recommended = None
+    if cp_alternative.plan is not None:
+        recommended = min(
+            (option for option in options if option.plan is not None),
+            key=lambda option: (option.plan.objective_value, option.kind != AlternativeKind.CP_SAT),
         )
-    )
     return DecisionComparison(
         scenario_id=scenario.scenario_id,
         scenario_version=scenario.state_version,
         estimated_delay_minutes=scenario.disruption.estimated_delay_minutes,
         budget_rupees=scenario.operating_budget_rupees,
-        recommended_plan_id=recommended.plan_id,
+        recommended_plan_id=recommended.plan.plan_id if recommended else None,
+        recommended_alternative_kind=recommended.kind if recommended else None,
         alternatives=tuple(options),
         provenance=scenario.provenance,
+        is_complete=all(
+            not option.timed_out for option in options
+        ),
     )
+
+
+def _permitted_actions(
+    kind: AlternativeKind,
+    scenario: LogisticsScenario,
+) -> tuple[DepartureAction, ...]:
+    if kind == AlternativeKind.LEAVE:
+        actions = {DepartureAction.LEAVE}
+    elif kind == AlternativeKind.HOLD:
+        actions = {DepartureAction.LEAVE, DepartureAction.HOLD}
+    elif kind == AlternativeKind.SPARE:
+        actions = {DepartureAction.LEAVE, DepartureAction.SPARE}
+    else:
+        actions = {
+            departure.action for departure in scenario.departures if departure.permitted
+        }
+    return tuple(sorted(actions, key=lambda action: action.value))
+
+
+def _available_alternative(
+    kind: AlternativeKind,
+    permitted_actions: tuple[DepartureAction, ...],
+    scenario: LogisticsScenario,
+    plan: RecoveryPlan,
+) -> RecoveryAlternative:
+    departures = {item.departure_id: item for item in scenario.departures}
+    executed_actions = tuple(
+        sorted(
+            {
+                departures[departure_id].action
+                for departure_id in plan.selected_departure_ids
+            },
+            key=lambda action: action.value,
+        )
+    )
+    return RecoveryAlternative(
+        kind=kind,
+        status=AlternativeStatus.AVAILABLE,
+        available=True,
+        permitted_actions=permitted_actions,
+        executed_actions=executed_actions,
+        solver_status=plan.solver_status,
+        timed_out=(
+            plan.solver_status in {
+                "FEASIBLE",
+                "HEURISTIC_TIMEOUT_PARTIAL",
+                "FALLBACK_HEURISTIC",
+                "FALLBACK_HEURISTIC_PARTIAL",
+            }
+        ),
+        is_fresh=plan.scenario_version == scenario.state_version,
+        approval_eligible=False,
+        plan=plan,
+    )
+
+
+def _timed_out_alternative(
+    kind: AlternativeKind,
+    permitted_actions: tuple[DepartureAction, ...],
+) -> RecoveryAlternative:
+    return RecoveryAlternative(
+        kind=kind,
+        status=AlternativeStatus.TIMEOUT,
+        available=None,
+        permitted_actions=permitted_actions,
+        solver_status="TIMEOUT",
+        timed_out=True,
+        unavailable_reason="Strategy exceeded the shared comparison wall-clock budget.",
+    )
+
+
+def _infeasible_reason(
+    kind: AlternativeKind,
+    scenario: LogisticsScenario,
+    solver_message: str,
+) -> str:
+    required_action = {
+        AlternativeKind.LEAVE: DepartureAction.LEAVE,
+        AlternativeKind.HOLD: DepartureAction.HOLD,
+        AlternativeKind.SPARE: DepartureAction.SPARE,
+    }.get(kind)
+    if required_action is not None:
+        candidates = [
+            departure
+            for departure in scenario.departures
+            if departure.permitted and departure.action == required_action
+        ]
+        if not candidates:
+            if required_action == DepartureAction.SPARE:
+                return "No permitted departure exists for the confirmed spare in this scenario."
+            return f"No permitted {required_action.value} departure exists in this scenario."
+        costs = [
+            (
+                departure.hold_duration_minutes
+                * scenario.cost_policy.hold_cost_rupees_per_minute
+                if required_action == DepartureAction.HOLD
+                else departure.activation_cost_rupees
+                if required_action == DepartureAction.SPARE
+                else 0
+            )
+            for departure in candidates
+        ]
+        minimum_cost = min(costs)
+        if minimum_cost > scenario.operating_budget_rupees:
+            return (
+                f"The least expensive permitted {required_action.value} departure costs "
+                f"{minimum_cost} rupees, exceeding the {scenario.operating_budget_rupees} "
+                "rupee operating budget."
+            )
+    return f"No feasible plan could execute this alternative: {solver_message}"
+
+
+def solve_selected_alternative(
+    scenario: LogisticsScenario,
+    kind: AlternativeKind,
+    max_time_seconds: float,
+) -> RecoveryPlan:
+    deadline = time.monotonic() + max_time_seconds
+    if kind == AlternativeKind.LEAVE:
+        return leave_on_time(scenario, max_time_seconds, deadline)
+    if kind == AlternativeKind.HOLD:
+        return hold_departure(scenario, max_time_seconds, deadline)
+    if kind == AlternativeKind.SPARE:
+        return spare_recovery(scenario, max_time_seconds, deadline)
+    if kind == AlternativeKind.SMART_HEURISTIC:
+        return smart_heuristic(
+            scenario,
+            deadline_monotonic=deadline,
+        )
+    return solve_with_fallback(scenario, max_time_seconds, deadline)
 
 
 def scenario_with_estimated_delay(
@@ -256,6 +418,7 @@ def compute_budget_sensitivity(
             BudgetSensitivityPoint(
                 budget_rupees=budget,
                 recommended_action=plan.recommended_action,
+                solver_status=plan.solver_status,
                 plan=plan,
             )
         )
