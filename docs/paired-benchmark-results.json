@@ -1,0 +1,4440 @@
+{
+  "method": "paired_same_scenario_policy_objective",
+  "scenarios": 100,
+  "cp_sat_optimal_count": 100,
+  "cp_sat_feasible_count": 100,
+  "cp_sat_failure_count": 0,
+  "feasibility_violations_by_strategy": {
+    "cp_sat": 0,
+    "smart_heuristic": 0
+  },
+  "strategy_runtimes": [
+    {
+      "strategy": "cp_sat",
+      "runs": 100,
+      "mean_ms": 48.326493580002534,
+      "median_ms": 40.61304750007366,
+      "p95_ms": 88.78739100009625
+    },
+    {
+      "strategy": "smart_heuristic",
+      "runs": 100,
+      "mean_ms": 4723.680591539974,
+      "median_ms": 3486.5769374998763,
+      "p95_ms": 11553.398367000227
+    }
+  ],
+  "strategy_comparisons": [
+    {
+      "baseline": "smart_heuristic",
+      "cp_sat_wins": 0,
+      "cp_sat_losses": 0,
+      "ties": 100,
+      "compared_cases": 100,
+      "uncomparable_cases": 0,
+      "both_feasible_objective_comparisons": 100
+    }
+  ],
+  "cases": [
+    {
+      "scenario_id": "BENCH-20261217-30",
+      "scenario_sha256": "584c68864e3f82c4661e7530c3943fb4118df7cc0594fef2e6cbba9ecda40b38",
+      "profile": {
+        "seed": 20261217,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 45.669873999941046,
+        "objective_value": 40400,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1619.0038869999626,
+          "objective_value": 40400,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261218-30",
+      "scenario_sha256": "1828128b8a6bd32d78baa11eaef964d6b066982d66bd2b6f70cc71a82aa0c776",
+      "profile": {
+        "seed": 20261218,
+        "estimated_delay_minutes": 0,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 87.3077309997825,
+        "objective_value": 1500,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 28,
+        "late_count": 2,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 10824.328708999928,
+          "objective_value": 1500,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 28,
+          "late_count": 2,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261219-30",
+      "scenario_sha256": "40aa545025a580c2ba3ebac1341c5425e97f139acd4251c70e8fcd61551fe47a",
+      "profile": {
+        "seed": 20261219,
+        "estimated_delay_minutes": 60,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 79.08186799977557,
+        "objective_value": 3500,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 27,
+        "late_count": 3,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1200
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 4103.423961999852,
+          "objective_value": 3500,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 27,
+          "late_count": 3,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1200
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261220-30",
+      "scenario_sha256": "0ee5120ce8f4c49c2078c11fef569ed7f8116ad49101ef004bc5886cbfe69912",
+      "profile": {
+        "seed": 20261220,
+        "estimated_delay_minutes": 0,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 70.9212300002946,
+        "objective_value": 0,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 3782.902421000017,
+          "objective_value": 0,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261221-30",
+      "scenario_sha256": "48e33443baf9572dfaf424cff15c2eb7e6946d06ffc9f17b20eb82f278cb897f",
+      "profile": {
+        "seed": 20261221,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 40.908004999892,
+        "objective_value": 54700,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 4130.957360999673,
+          "objective_value": 54700,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261222-30",
+      "scenario_sha256": "aaac2f84e7490e951a4dee7d8ebdd52ca6b0004e6b2d12326e828f795a0b29e0",
+      "profile": {
+        "seed": 20261222,
+        "estimated_delay_minutes": 30,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 138.98420000032274,
+        "objective_value": 480,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 480
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 10437.514962000023,
+          "objective_value": 480,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 480
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261223-30",
+      "scenario_sha256": "c3d3d49cfde0967508fa02f58820a61a14f50e3ab30a64fec5f8ff06e01c976d",
+      "profile": {
+        "seed": 20261223,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 3,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 15.972207999766397,
+        "objective_value": 44200,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 364.1151510000782,
+          "objective_value": 44200,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261224-30",
+      "scenario_sha256": "9154a6efe3ffa623cb163601da85db8a46244898ab535daee2c22237ffafed59",
+      "profile": {
+        "seed": 20261224,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 40.30743800012715,
+        "objective_value": 22420,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 13,
+        "late_count": 10,
+        "unassigned_count": 7,
+        "cash_cost_rupees": 720
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 11515.136381000048,
+          "objective_value": 22420,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 13,
+          "late_count": 10,
+          "unassigned_count": 7,
+          "cash_cost_rupees": 720
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261225-30",
+      "scenario_sha256": "2e02e8a62289224ca269c960040385f3600e55e1304c8638a6878aa873c7946c",
+      "profile": {
+        "seed": 20261225,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 57.62318999995841,
+        "objective_value": 3380,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 26,
+        "late_count": 4,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1680
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3895.8272390000275,
+          "objective_value": 3380,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 26,
+          "late_count": 4,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1680
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261226-30",
+      "scenario_sha256": "e40111fe0cbc7c8ccff993094fd189bbc7097aeed691ccd9eec6df92486415bc",
+      "profile": {
+        "seed": 20261226,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 28.576201999840123,
+        "objective_value": 47300,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 2571.729788000084,
+          "objective_value": 47300,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261227-30",
+      "scenario_sha256": "72b3f0ac758fc6041c4d5467c192f3dab5c3c30197c048a2838a250999d524dd",
+      "profile": {
+        "seed": 20261227,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 38.00680599988482,
+        "objective_value": 40300,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3280.993015000149,
+          "objective_value": 40300,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261228-30",
+      "scenario_sha256": "fd4676b8e5efc42115a308b77fe1fa8dc83f20519b4c840d850e2be787b449fe",
+      "profile": {
+        "seed": 20261228,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 41.39424599998165,
+        "objective_value": 2240,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 29,
+        "late_count": 1,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1440
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 10919.625816999996,
+          "objective_value": 2240,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 29,
+          "late_count": 1,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1440
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261229-30",
+      "scenario_sha256": "6578e10ed15f14cfc64177bdf745c5cef3546e292f199e65a0e6dd32f3424429",
+      "profile": {
+        "seed": 20261229,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 16.623509000055492,
+        "objective_value": 47600,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1618.627800000013,
+          "objective_value": 47600,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261230-30",
+      "scenario_sha256": "d047fbbe194766956940ac7743b5933c1287b813987bac7167eb14218d1c0796",
+      "profile": {
+        "seed": 20261230,
+        "estimated_delay_minutes": 30,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 3,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 44.96261499980392,
+        "objective_value": 13720,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 20,
+        "late_count": 3,
+        "unassigned_count": 7,
+        "cash_cost_rupees": 720
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1898.7248909998016,
+          "objective_value": 13720,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 20,
+          "late_count": 3,
+          "unassigned_count": 7,
+          "cash_cost_rupees": 720
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261231-30",
+      "scenario_sha256": "91b32a0b5fd2ac0b6f0a493752e9422ba5f9ec105a599fe0639a19e3cb110957",
+      "profile": {
+        "seed": 20261231,
+        "estimated_delay_minutes": 60,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 112.87613900003635,
+        "objective_value": 2100,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 27,
+        "late_count": 3,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1200
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 4215.289289999873,
+          "objective_value": 2100,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 27,
+          "late_count": 3,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1200
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261232-30",
+      "scenario_sha256": "69c5e69787566835d31d7067da850d8115eebea7407b8c21f984f543dd339d77",
+      "profile": {
+        "seed": 20261232,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 26.756305000162683,
+        "objective_value": 45600,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 3000.0967779997154,
+          "objective_value": 45600,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261233-30",
+      "scenario_sha256": "5c1ec103c33486ad754690ddad589d4536b28a994105ca988588870655022751",
+      "profile": {
+        "seed": 20261233,
+        "estimated_delay_minutes": 0,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 82.33283100025801,
+        "objective_value": 240,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 240
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 4019.032746999983,
+          "objective_value": 240,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 240
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261234-30",
+      "scenario_sha256": "5bfb776b4b890c50ace1dff9d97b43096fbb926c6a9cb0bb94ad01a9606de9ad",
+      "profile": {
+        "seed": 20261234,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 41.96362499988027,
+        "objective_value": 5220,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 27,
+        "late_count": 3,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1920
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 8281.798966999759,
+          "objective_value": 5220,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 27,
+          "late_count": 3,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1920
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261235-30",
+      "scenario_sha256": "bb2b7b5da4b581b6101f464d2f02eab26e61b3271c17400e8cb296736cceb34c",
+      "profile": {
+        "seed": 20261235,
+        "estimated_delay_minutes": 60,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 22.535076000167464,
+        "objective_value": 37900,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1683.8633990000744,
+          "objective_value": 37900,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261236-30",
+      "scenario_sha256": "5f50802765413c8c55577d6cb088c7c79e86f5bdb7d92d0805c7c9f89781d2ab",
+      "profile": {
+        "seed": 20261236,
+        "estimated_delay_minutes": 30,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 58.84284499961723,
+        "objective_value": 5180,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 26,
+        "late_count": 4,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 480
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 12077.833500999986,
+          "objective_value": 5180,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 26,
+          "late_count": 4,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 480
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261237-30",
+      "scenario_sha256": "918e0a40cf91130afe24c04c9fbd6074d8d7c302e30313d1bc9b046ce6557532",
+      "profile": {
+        "seed": 20261237,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 3,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 34.520280999913666,
+        "objective_value": 36600,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 778.3532449998347,
+          "objective_value": 36600,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261238-30",
+      "scenario_sha256": "aaf8e4878e8d9decd0268901465c5a4b547f3cd651f8e3cbc1f9a46389d9caab",
+      "profile": {
+        "seed": 20261238,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 28.23244599994723,
+        "objective_value": 40800,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 2704.722624999704,
+          "objective_value": 40800,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261239-30",
+      "scenario_sha256": "a7e40a09a739dc00a102792d76972614b53ed9c21b1744f4d1107f4cd6393e3a",
+      "profile": {
+        "seed": 20261239,
+        "estimated_delay_minutes": 30,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 101.9106109997665,
+        "objective_value": 720,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 720
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3981.403431999752,
+          "objective_value": 720,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 720
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261240-30",
+      "scenario_sha256": "7b9edc1a616e88d86dca6a26a6bcf5eb7ec926df7115a4bd7bd681225b53d3c9",
+      "profile": {
+        "seed": 20261240,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 44.216500999937125,
+        "objective_value": 3840,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 28,
+        "late_count": 2,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1440
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 10895.709042999897,
+          "objective_value": 3840,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 28,
+          "late_count": 2,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1440
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261241-30",
+      "scenario_sha256": "338c2f52247f7affdfd1fb05415f254fce4d5edfcf941a9277f5cc8ddfff4c69",
+      "profile": {
+        "seed": 20261241,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 18.433284999900934,
+        "objective_value": 38800,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1584.0035579999494,
+          "objective_value": 38800,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261242-30",
+      "scenario_sha256": "e8cd08c83b1084ffbaa4e30c2980cab402dfe59f9c4fe568788a27797847ef40",
+      "profile": {
+        "seed": 20261242,
+        "estimated_delay_minutes": 0,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 80.62560600001234,
+        "objective_value": 1100,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 28,
+        "late_count": 2,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 9877.34267399992,
+          "objective_value": 1100,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 28,
+          "late_count": 2,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261243-30",
+      "scenario_sha256": "65242c7c277855b9878a31f85bff7d2e850780a386a1d56b967808183103dfa0",
+      "profile": {
+        "seed": 20261243,
+        "estimated_delay_minutes": 0,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 97.62058400019669,
+        "objective_value": 240,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 240
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 4117.950038999879,
+          "objective_value": 240,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 240
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261244-30",
+      "scenario_sha256": "8621aa1f246a2e76bd04524327d15076636bd17101808bb7cc9b704ca6766cbb",
+      "profile": {
+        "seed": 20261244,
+        "estimated_delay_minutes": 60,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 3,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 40.62938800007032,
+        "objective_value": 4540,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 27,
+        "late_count": 3,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1440
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 483.45820500026093,
+          "objective_value": 4540,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 27,
+          "late_count": 3,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1440
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261245-30",
+      "scenario_sha256": "5618e2aa21017b21082e170ad62d836e9f7bdd1f3b3a986d174f974de4faef74",
+      "profile": {
+        "seed": 20261245,
+        "estimated_delay_minutes": 60,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 64.84575799959202,
+        "objective_value": 1200,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1200
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3891.499802999988,
+          "objective_value": 1200,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1200
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261246-30",
+      "scenario_sha256": "8baf209d0c68bee8362012246abd65404df92d8cdac3a7d34a3947522564978f",
+      "profile": {
+        "seed": 20261246,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 70.12539299967102,
+        "objective_value": 2640,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 29,
+        "late_count": 1,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1440
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 8566.939951999757,
+          "objective_value": 2640,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 29,
+          "late_count": 1,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1440
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261247-30",
+      "scenario_sha256": "aa04a5e61de80cf515960508b9a967c8330b6e24b00e38f70e7eaef91d7e02e1",
+      "profile": {
+        "seed": 20261247,
+        "estimated_delay_minutes": 30,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 25.325436999992235,
+        "objective_value": 46700,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1724.1497850000087,
+          "objective_value": 46700,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261248-30",
+      "scenario_sha256": "464d9268aa2fdee5b0352c0d2c0b7568688016f5721d2834a40f57aacc09fae3",
+      "profile": {
+        "seed": 20261248,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 26.4038220002476,
+        "objective_value": 54100,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 10108.145556999716,
+          "objective_value": 54100,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261249-30",
+      "scenario_sha256": "47c2c3f9edaf09d3b03cffe836fbd12c5288faab8e3975afe76bad8191cf3d75",
+      "profile": {
+        "seed": 20261249,
+        "estimated_delay_minutes": 60,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 66.04461699998865,
+        "objective_value": 4000,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 28,
+        "late_count": 2,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1200
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3819.8151040000994,
+          "objective_value": 4000,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 28,
+          "late_count": 2,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1200
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261250-30",
+      "scenario_sha256": "b4322d77f8c06c9941e6a25d049b8e75ddb05ac835faefe370bbb57a99f282bf",
+      "profile": {
+        "seed": 20261250,
+        "estimated_delay_minutes": 0,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 74.74144800016802,
+        "objective_value": 0,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 3166.8195160000323,
+          "objective_value": 0,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261251-30",
+      "scenario_sha256": "a7a903d2bbafee239882db835e8812a3acd35b9ed54e51cbe22359f8a0e98b23",
+      "profile": {
+        "seed": 20261251,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 3,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 40.81215899987001,
+        "objective_value": 45100,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 770.9804549999717,
+          "objective_value": 45100,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261252-30",
+      "scenario_sha256": "5611a69468b6b0eb7fd95a7019fd0995362f584b83df919116ceb21d65d31678",
+      "profile": {
+        "seed": 20261252,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 33.455150999998295,
+        "objective_value": 47400,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 10644.02948199995,
+          "objective_value": 47400,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261253-30",
+      "scenario_sha256": "017298f327d4dd9baf83e20a844c342d2371c873149c4edd4155bbbdaa155d88",
+      "profile": {
+        "seed": 20261253,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 23.553420000098413,
+        "objective_value": 43300,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1638.7477349999244,
+          "objective_value": 43300,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261254-30",
+      "scenario_sha256": "5d7ffefaa81bbc4c7a53726e1d9ee21f5e3e8af2ef49c5805b6cd294fc3c99ea",
+      "profile": {
+        "seed": 20261254,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 31.683402999988175,
+        "objective_value": 18120,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 15,
+        "late_count": 8,
+        "unassigned_count": 7,
+        "cash_cost_rupees": 720
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 8470.36837700034,
+          "objective_value": 18120,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 15,
+          "late_count": 8,
+          "unassigned_count": 7,
+          "cash_cost_rupees": 720
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261255-30",
+      "scenario_sha256": "15f1f1a6bb2666eaa971ca863cb981b56eb9506f58158efc1c1c6b4419112f86",
+      "profile": {
+        "seed": 20261255,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 40.71781800030294,
+        "objective_value": 18060,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 20,
+        "late_count": 3,
+        "unassigned_count": 7,
+        "cash_cost_rupees": 960
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3385.823005999555,
+          "objective_value": 18060,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 20,
+          "late_count": 3,
+          "unassigned_count": 7,
+          "cash_cost_rupees": 960
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261256-30",
+      "scenario_sha256": "0d98bbbaa641028474caf765ffab83ee16ba504893dd20188272126aa35ebed2",
+      "profile": {
+        "seed": 20261256,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 33.23834599996189,
+        "objective_value": 4940,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 26,
+        "late_count": 4,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1440
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 3146.125774000211,
+          "objective_value": 4940,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 26,
+          "late_count": 4,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1440
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261257-30",
+      "scenario_sha256": "04241593b3bca408b6860a816430a74233debf193739b7aba4e56ef4e7e35888",
+      "profile": {
+        "seed": 20261257,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 36.356557000090106,
+        "objective_value": 43200,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3298.554148000221,
+          "objective_value": 43200,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261258-30",
+      "scenario_sha256": "73f07438567840022b0d3eb9ab70145c2076fb3134453d293011c6e9a765a0d2",
+      "profile": {
+        "seed": 20261258,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 3,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 36.61745299996255,
+        "objective_value": 23720,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 14,
+        "late_count": 1,
+        "unassigned_count": 15,
+        "cash_cost_rupees": 720
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1441.1209549998603,
+          "objective_value": 23720,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 14,
+          "late_count": 1,
+          "unassigned_count": 15,
+          "cash_cost_rupees": 720
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261259-30",
+      "scenario_sha256": "589008bf7fb563065b6d9ede856ff43afc307063f956a50bb1c283a4d10120f5",
+      "profile": {
+        "seed": 20261259,
+        "estimated_delay_minutes": 60,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 26.044976999855862,
+        "objective_value": 25700,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1687.8820800002359,
+          "objective_value": 25700,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261260-30",
+      "scenario_sha256": "0c7836154b80d7e831de8660bd65ad7251e7bd27b305fd38d87a1287b5b9b766",
+      "profile": {
+        "seed": 20261260,
+        "estimated_delay_minutes": 60,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 44.45222799995463,
+        "objective_value": 14480,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 20,
+        "late_count": 3,
+        "unassigned_count": 7,
+        "cash_cost_rupees": 480
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 11644.114104999971,
+          "objective_value": 14480,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 20,
+          "late_count": 3,
+          "unassigned_count": 7,
+          "cash_cost_rupees": 480
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261261-30",
+      "scenario_sha256": "935b481427b721e07b4a5240580e78ea942fc40a2e52b34439cfbd6c834ce055",
+      "profile": {
+        "seed": 20261261,
+        "estimated_delay_minutes": 30,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 87.25941200009402,
+        "objective_value": 3220,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 28,
+        "late_count": 2,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 720
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3972.224838999864,
+          "objective_value": 3220,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 28,
+          "late_count": 2,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 720
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261262-30",
+      "scenario_sha256": "176fd2dbc429696d6cebd563bb90689e4698cf76a6c61b52614da3cdb63ac8e0",
+      "profile": {
+        "seed": 20261262,
+        "estimated_delay_minutes": 0,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 88.1696300002659,
+        "objective_value": 0,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 3194.37674899973,
+          "objective_value": 0,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261263-30",
+      "scenario_sha256": "2b436772b7dffc6a24ee338f325b494dc4fb53df0d7c7245111c7287bbcb287e",
+      "profile": {
+        "seed": 20261263,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 41.680102000100305,
+        "objective_value": 38900,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3231.32604500006,
+          "objective_value": 38900,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261264-30",
+      "scenario_sha256": "98c22f7baea037470f03d50bd3dc2c5e3b53d1194b4012fb84f00dfb31d6ef7d",
+      "profile": {
+        "seed": 20261264,
+        "estimated_delay_minutes": 30,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 76.26686599996901,
+        "objective_value": 480,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 480
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 12427.955205000217,
+          "objective_value": 480,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 480
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261265-30",
+      "scenario_sha256": "31ea741fdf3c87a1ce224e4abb1b4642655f50975bf338c924b182c7b6eb88ea",
+      "profile": {
+        "seed": 20261265,
+        "estimated_delay_minutes": 0,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 3,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 23.31686899970009,
+        "objective_value": 34000,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 14,
+        "late_count": 1,
+        "unassigned_count": 15,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 342.2794379998777,
+          "objective_value": 34000,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 14,
+          "late_count": 1,
+          "unassigned_count": 15,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261266-30",
+      "scenario_sha256": "0082fc9bac0b9ab73adfc9c513fa93cd41722ec589399f3bb631b975c1e3e69c",
+      "profile": {
+        "seed": 20261266,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 32.57153999993534,
+        "objective_value": 38900,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 8043.0573799999365,
+          "objective_value": 38900,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261267-30",
+      "scenario_sha256": "98ba893849703a78f274bd2ce18cff27dafe92d7e6cbc83e14de07a418a682a2",
+      "profile": {
+        "seed": 20261267,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 33.08211500007019,
+        "objective_value": 43000,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3290.850345999843,
+          "objective_value": 43000,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261268-30",
+      "scenario_sha256": "5a473626617df40880f5860b8112423272f03a039f0550b4a4cf6855379361be",
+      "profile": {
+        "seed": 20261268,
+        "estimated_delay_minutes": 60,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 55.9694909998143,
+        "objective_value": 4160,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 27,
+        "late_count": 3,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 960
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 3239.464383000268,
+          "objective_value": 4160,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 27,
+          "late_count": 3,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 960
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261269-30",
+      "scenario_sha256": "a0dd4fe7f3c8e5c5abbb757944001e22f6d74665e0d5f7f4e173b67b347053b5",
+      "profile": {
+        "seed": 20261269,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 35.77095099990402,
+        "objective_value": 42900,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3300.0476879997223,
+          "objective_value": 42900,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261270-30",
+      "scenario_sha256": "b26b06820f219668ed446aacac7919e8a93191b56634fabbedaad6cea9755585",
+      "profile": {
+        "seed": 20261270,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 32.90324900035557,
+        "objective_value": 34800,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 7999.121644999832,
+          "objective_value": 34800,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261271-30",
+      "scenario_sha256": "de133df90613c4211306d9c72dcc96a8ba4c3b093a485d27ac87fd7198078278",
+      "profile": {
+        "seed": 20261271,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 22.818514999926265,
+        "objective_value": 39700,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1701.638987000024,
+          "objective_value": 39700,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261272-30",
+      "scenario_sha256": "2fc3560ac57165068d013f9cd78f388d41c170e2caeaea5c230c84afd3f67dad",
+      "profile": {
+        "seed": 20261272,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 3,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 36.70600000032209,
+        "objective_value": 36200,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1942.1553629999835,
+          "objective_value": 36200,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261273-30",
+      "scenario_sha256": "2fbc3fc897b01dfcc00d1e0159d6768ecfde02cc475765fb477356514b6b48aa",
+      "profile": {
+        "seed": 20261273,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 53.33841700030462,
+        "objective_value": 7180,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 26,
+        "late_count": 4,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1680
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3664.442811999834,
+          "objective_value": 7180,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 26,
+          "late_count": 4,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1680
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261274-30",
+      "scenario_sha256": "a46228d4f601302e0d599d94f5ced401a0a50c753fa4fec3094ece765845d7e9",
+      "profile": {
+        "seed": 20261274,
+        "estimated_delay_minutes": 60,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 54.62485399993966,
+        "objective_value": 4260,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 27,
+        "late_count": 3,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 960
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 2918.5395210001843,
+          "objective_value": 4260,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 27,
+          "late_count": 3,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 960
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261275-30",
+      "scenario_sha256": "41db5d358a5029119e73c01ce2bb4a39e2135a1184270fd362baa3bd67179125",
+      "profile": {
+        "seed": 20261275,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 45.81223000013779,
+        "objective_value": 2980,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 28,
+        "late_count": 2,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1680
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3482.2488929999054,
+          "objective_value": 2980,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 28,
+          "late_count": 2,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1680
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261276-30",
+      "scenario_sha256": "45f5740fb80b2aee9507602d5a4e2bb1486a84a7f6d7d437ee446d94a42c7144",
+      "profile": {
+        "seed": 20261276,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 33.879681000144046,
+        "objective_value": 2720,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 28,
+        "late_count": 2,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1920
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 10520.67141400039,
+          "objective_value": 2720,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 28,
+          "late_count": 2,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1920
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261277-30",
+      "scenario_sha256": "db656aeeb178dd35e6c59cb94156295ad1b88fc32bff7487219e45225361af47",
+      "profile": {
+        "seed": 20261277,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 20.710928999960743,
+        "objective_value": 38100,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1582.8661849996024,
+          "objective_value": 38100,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261278-30",
+      "scenario_sha256": "da87a685eef6ac078b21293ab064e5595dcb078a2434a18e3c948c9d6902120b",
+      "profile": {
+        "seed": 20261278,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 33.03157599975748,
+        "objective_value": 38100,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 8172.577210999862,
+          "objective_value": 38100,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261279-30",
+      "scenario_sha256": "5323d712e4dd8a024483961a4e9ca14954d3bab09ab9a48f028534e1ffb8b002",
+      "profile": {
+        "seed": 20261279,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 3,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 40.368570999817166,
+        "objective_value": 24060,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 14,
+        "late_count": 1,
+        "unassigned_count": 15,
+        "cash_cost_rupees": 960
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 812.0813809996434,
+          "objective_value": 24060,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 14,
+          "late_count": 1,
+          "unassigned_count": 15,
+          "cash_cost_rupees": 960
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261280-30",
+      "scenario_sha256": "24d5bc24db7bc9cb0f05fd0a3bcadae6b70e668a3b34d3b7e6d40a27718701d3",
+      "profile": {
+        "seed": 20261280,
+        "estimated_delay_minutes": 30,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 74.62321200000588,
+        "objective_value": 480,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 480
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 3766.0230110000157,
+          "objective_value": 480,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 480
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261281-30",
+      "scenario_sha256": "55fd04e2c1a014327cc3fc992b3e416ac5ec176d9a951c6772f3d1d2323aac55",
+      "profile": {
+        "seed": 20261281,
+        "estimated_delay_minutes": 60,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 81.52688000018316,
+        "objective_value": 1500,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 29,
+        "late_count": 1,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1200
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3700.3522410000187,
+          "objective_value": 1500,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 29,
+          "late_count": 1,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1200
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261282-30",
+      "scenario_sha256": "88b7e584289d1ee6014c6185daea6e57f831cd2c0a66b95379de2d5566d51fee",
+      "profile": {
+        "seed": 20261282,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 31.816597000215552,
+        "objective_value": 49900,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 7932.463826999992,
+          "objective_value": 49900,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261283-30",
+      "scenario_sha256": "24532b52a41ba32a488eeff9bb36e3995a4b07c27a64c0ab87dcb31860d7bdbd",
+      "profile": {
+        "seed": 20261283,
+        "estimated_delay_minutes": 0,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 34.3702950003717,
+        "objective_value": 19100,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 20,
+        "late_count": 3,
+        "unassigned_count": 7,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1790.1008389999333,
+          "objective_value": 19100,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 20,
+          "late_count": 3,
+          "unassigned_count": 7,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261284-30",
+      "scenario_sha256": "3e0dcb5050cda7f6fa21bbf1dd92b3f9d8fd42cd4028b002d6f79f5d5633c73b",
+      "profile": {
+        "seed": 20261284,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 28.051692999724764,
+        "objective_value": 39900,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 10303.672576999816,
+          "objective_value": 39900,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261285-30",
+      "scenario_sha256": "11743f7ccb40ddd7302867c9c4420cac63c0f2f6ea3857c7bbfdb8b8841cffcf",
+      "profile": {
+        "seed": 20261285,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 43.30119999985982,
+        "objective_value": 7680,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 26,
+        "late_count": 4,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1680
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3524.3845840000176,
+          "objective_value": 7680,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 26,
+          "late_count": 4,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1680
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261286-30",
+      "scenario_sha256": "0d2005e5e7a1b162e07c9cc173247b2018404725c10c968616a912930fbe1034",
+      "profile": {
+        "seed": 20261286,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 3,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 31.74440800012235,
+        "objective_value": 38120,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 14,
+        "late_count": 1,
+        "unassigned_count": 15,
+        "cash_cost_rupees": 720
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 428.81330300042464,
+          "objective_value": 38120,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 14,
+          "late_count": 1,
+          "unassigned_count": 15,
+          "cash_cost_rupees": 720
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261287-30",
+      "scenario_sha256": "042701524d4e068196aad11a4c78af0be6bf37569c94c6cfa26a0ddafffb507f",
+      "profile": {
+        "seed": 20261287,
+        "estimated_delay_minutes": 0,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 88.78739100009625,
+        "objective_value": 240,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 240
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 4005.6017529996097,
+          "objective_value": 240,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 240
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261288-30",
+      "scenario_sha256": "0560786f5d76562d11032b4023afe72cfd46578a82e87c9cdf1959fb342538b7",
+      "profile": {
+        "seed": 20261288,
+        "estimated_delay_minutes": 30,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 74.76206399996954,
+        "objective_value": 480,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 480
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 12353.338384999915,
+          "objective_value": 480,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 480
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261289-30",
+      "scenario_sha256": "bb19235d5268e9b4740161be6a00cd82c386e59e67083c765abfa3aa9c0fc0fd",
+      "profile": {
+        "seed": 20261289,
+        "estimated_delay_minutes": 30,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 32.725588000175776,
+        "objective_value": 15400,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 21,
+        "late_count": 2,
+        "unassigned_count": 7,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1788.7067270003172,
+          "objective_value": 15400,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 21,
+          "late_count": 2,
+          "unassigned_count": 7,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261290-30",
+      "scenario_sha256": "92ecdcb1647d20e6de7e91b916afbc8e0230a1e42dbc1169158236f32c1ce0e7",
+      "profile": {
+        "seed": 20261290,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 30.633147000116878,
+        "objective_value": 45900,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 8258.419099999628,
+          "objective_value": 45900,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261291-30",
+      "scenario_sha256": "1b2ce405d03d50a39c51f6d1e0802b8fba2260cea254f28d7d2937304ee2f8e8",
+      "profile": {
+        "seed": 20261291,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 38.83796299987807,
+        "objective_value": 13160,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 20,
+        "late_count": 3,
+        "unassigned_count": 7,
+        "cash_cost_rupees": 960
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3341.795112,
+          "objective_value": 13160,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 20,
+          "late_count": 3,
+          "unassigned_count": 7,
+          "cash_cost_rupees": 960
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261292-30",
+      "scenario_sha256": "0fd8d704054b6532559da6808062ca8e707535801a2def2bc31943202041c8f4",
+      "profile": {
+        "seed": 20261292,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 30.339007999828027,
+        "objective_value": 47000,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 3000.2794929996526,
+          "objective_value": 47000,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261293-30",
+      "scenario_sha256": "6a96a394e27cda808e60cc96cda3404e1c82a4c5dd09c448fb32b286b68019a3",
+      "profile": {
+        "seed": 20261293,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 3,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 37.06562500019572,
+        "objective_value": 27460,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 14,
+        "late_count": 1,
+        "unassigned_count": 15,
+        "cash_cost_rupees": 960
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 757.0665370003553,
+          "objective_value": 27460,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 14,
+          "late_count": 1,
+          "unassigned_count": 15,
+          "cash_cost_rupees": 960
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261294-30",
+      "scenario_sha256": "cfbb836c3897aa288d097a28d17b8e412a0d5bc1617ccf546dc6ae8cc3b0dab1",
+      "profile": {
+        "seed": 20261294,
+        "estimated_delay_minutes": 30,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 74.41877600012958,
+        "objective_value": 480,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 480
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 9617.858247000186,
+          "objective_value": 480,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 480
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261295-30",
+      "scenario_sha256": "afc9315d273d62862c8f9547b6ee006a23023682873fd496a1484aa5a26f6e91",
+      "profile": {
+        "seed": 20261295,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 17.03352200001973,
+        "objective_value": 40100,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1549.9198699999397,
+          "objective_value": 40100,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261296-30",
+      "scenario_sha256": "acff93178d48dc1f781c85a7319c3a2dff3bb2e5c7ff3147029d106c3b99e743",
+      "profile": {
+        "seed": 20261296,
+        "estimated_delay_minutes": 30,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 53.191646999948716,
+        "objective_value": 3080,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 26,
+        "late_count": 4,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 480
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 12207.048869999653,
+          "objective_value": 3080,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 26,
+          "late_count": 4,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 480
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261297-30",
+      "scenario_sha256": "102f665a02f56ee8542861d5a3a6e0c45213dd0d9fd077b94455f5f275814f5c",
+      "profile": {
+        "seed": 20261297,
+        "estimated_delay_minutes": 30,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 76.81635500011907,
+        "objective_value": 1520,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 29,
+        "late_count": 1,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 720
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3888.8984670002174,
+          "objective_value": 1520,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 29,
+          "late_count": 1,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 720
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261298-30",
+      "scenario_sha256": "3d598b709fe55f32119c8f13b45de0ff413cf7c8d18cf8c1e80759b4ab1acfe4",
+      "profile": {
+        "seed": 20261298,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 42.30427899983624,
+        "objective_value": 6340,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 26,
+        "late_count": 4,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1440
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 2732.0138479999514,
+          "objective_value": 6340,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 26,
+          "late_count": 4,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1440
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261299-30",
+      "scenario_sha256": "521cf9253d50ed454eb95d7a9d3a9002b2136a83dfbcba3222c8a8d6b9b4f5aa",
+      "profile": {
+        "seed": 20261299,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 36.523449999549484,
+        "objective_value": 12560,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 22,
+        "late_count": 1,
+        "unassigned_count": 7,
+        "cash_cost_rupees": 960
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3376.4456169997175,
+          "objective_value": 12560,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 22,
+          "late_count": 1,
+          "unassigned_count": 7,
+          "cash_cost_rupees": 960
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261300-30",
+      "scenario_sha256": "c0e80c1f4c6c0644d52c43d229bd2054154612dcd674ff7acadd8ab7c17361e3",
+      "profile": {
+        "seed": 20261300,
+        "estimated_delay_minutes": 0,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 3,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 80.15550100026303,
+        "objective_value": 480,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 480
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1949.6061949998875,
+          "objective_value": 480,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 480
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261301-30",
+      "scenario_sha256": "9a7bf7ea12dae3009f465610909bd25b8bd7e4a5948ae2eda43911f6488881b7",
+      "profile": {
+        "seed": 20261301,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 19.6142649997455,
+        "objective_value": 41200,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1559.3667660000392,
+          "objective_value": 41200,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261302-30",
+      "scenario_sha256": "3b24c7669b5fed9c10a7962a60b039c05dff9eedbb9aa39e1df681a39572bef7",
+      "profile": {
+        "seed": 20261302,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 40.596707000077004,
+        "objective_value": 24420,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 15,
+        "late_count": 8,
+        "unassigned_count": 7,
+        "cash_cost_rupees": 720
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 8788.440327999979,
+          "objective_value": 24420,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 15,
+          "late_count": 8,
+          "unassigned_count": 7,
+          "cash_cost_rupees": 720
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261303-30",
+      "scenario_sha256": "91806b0d9a0dd90391b424d3ce3281e9c31e3bc3f1b2e8d5dd8309d367d09093",
+      "profile": {
+        "seed": 20261303,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 36.56545300009384,
+        "objective_value": 18860,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 20,
+        "late_count": 3,
+        "unassigned_count": 7,
+        "cash_cost_rupees": 960
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3375.427381999998,
+          "objective_value": 18860,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 20,
+          "late_count": 3,
+          "unassigned_count": 7,
+          "cash_cost_rupees": 960
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261304-30",
+      "scenario_sha256": "1f2889781f71b1c6a16d7e082bcb0404fbd10487dd949c58f94c2f279d55c3c8",
+      "profile": {
+        "seed": 20261304,
+        "estimated_delay_minutes": 0,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 75.7074289999764,
+        "objective_value": 0,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 3496.980727999926,
+          "objective_value": 0,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261305-30",
+      "scenario_sha256": "e98ad082c5e0d0e8f48eb720b56bd4ce36a5de354db95afa87f69fa7f11dfd49",
+      "profile": {
+        "seed": 20261305,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 37.737689000096,
+        "objective_value": 14560,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 22,
+        "late_count": 1,
+        "unassigned_count": 7,
+        "cash_cost_rupees": 960
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3490.904981999847,
+          "objective_value": 14560,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 22,
+          "late_count": 1,
+          "unassigned_count": 7,
+          "cash_cost_rupees": 960
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261306-30",
+      "scenario_sha256": "1bf26acf2e6851cdb6d42cb8f8b9eb811b68e7b7a2b26635c56f89f72ef856a5",
+      "profile": {
+        "seed": 20261306,
+        "estimated_delay_minutes": 90,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 41.262129999722674,
+        "objective_value": 1440,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1440
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 8755.369152000185,
+          "objective_value": 1440,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1440
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261307-30",
+      "scenario_sha256": "537404f9b2edcb58146067714a5d059d34885490c88e91d4f4b0c60b680fa85d",
+      "profile": {
+        "seed": 20261307,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 3,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 16.84033899982751,
+        "objective_value": 42600,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 339.88892200022747,
+          "objective_value": 42600,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261308-30",
+      "scenario_sha256": "c864f503684827d2796f05ebc2237c3d4e9b618467a6963801909690a855a895",
+      "profile": {
+        "seed": 20261308,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 28.44982800024809,
+        "objective_value": 37000,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 10362.144182000065,
+          "objective_value": 37000,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261309-30",
+      "scenario_sha256": "39aac1677b25667e64e28e3903ddee0a2349e570301bd6116627652c68c2485c",
+      "profile": {
+        "seed": 20261309,
+        "estimated_delay_minutes": 0,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 93.98842599966883,
+        "objective_value": 540,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 29,
+        "late_count": 1,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 240
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3973.103080999863,
+          "objective_value": 540,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 29,
+          "late_count": 1,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 240
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261310-30",
+      "scenario_sha256": "96535eb8e003c0811abf50fb0954900c7c6ecaaceca5050ec43e40b391f53b35",
+      "profile": {
+        "seed": 20261310,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 32.53320700014228,
+        "objective_value": 39000,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 2629.549195999971,
+          "objective_value": 39000,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261311-30",
+      "scenario_sha256": "abdbd63888953f20ae4f048ef21d2592fb9af9e3d1cb77da17d97f9c8346f330",
+      "profile": {
+        "seed": 20261311,
+        "estimated_delay_minutes": 60,
+        "budget_rupees": 3600,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 68.51457800030403,
+        "objective_value": 1700,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 29,
+        "late_count": 1,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 1200
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3744.747168000231,
+          "objective_value": 1700,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 29,
+          "late_count": 1,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 1200
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261312-30",
+      "scenario_sha256": "410bebff1432871e7598fb297a93d747e793b8dbba0ff0d4775fa3bf7bd8f6c3",
+      "profile": {
+        "seed": 20261312,
+        "estimated_delay_minutes": 60,
+        "budget_rupees": 5400,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 60.47733099967445,
+        "objective_value": 960,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 30,
+        "late_count": 0,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 960
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 11553.398367000227,
+          "objective_value": 960,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 30,
+          "late_count": 0,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 960
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261313-30",
+      "scenario_sha256": "ac62518b0609648d77cbe435552643196e2a7b95143e4710c9ec6693deda2442",
+      "profile": {
+        "seed": 20261313,
+        "estimated_delay_minutes": 150,
+        "budget_rupees": 0,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 16
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 17.28328200033502,
+        "objective_value": 41700,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1558.477053000388,
+          "objective_value": 41700,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261314-30",
+      "scenario_sha256": "c9003786c98ebce3635b1e6d2881444501c9a1cc902534b2284c2b250e3d2cb4",
+      "profile": {
+        "seed": 20261314,
+        "estimated_delay_minutes": 120,
+        "budget_rupees": 900,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 1,
+        "vehicle_capacity_scale": 0.85,
+        "deadline_shift_minutes": -60,
+        "available_regular_vehicles": 3,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 29.910564000147133,
+        "objective_value": 49500,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 8,
+        "late_count": 0,
+        "unassigned_count": 22,
+        "cash_cost_rupees": 0
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 1428.307616999973,
+          "objective_value": 49500,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 8,
+          "late_count": 0,
+          "unassigned_count": 22,
+          "cash_cost_rupees": 0
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261315-30",
+      "scenario_sha256": "13ea26c8cae0fbd5cf23633bbd9f2d4c1edbc7854e35d2e368f632b6b14cce34",
+      "profile": {
+        "seed": 20261315,
+        "estimated_delay_minutes": 30,
+        "budget_rupees": 1800,
+        "confirmed_spares_available": true,
+        "loading_docks_at_origin": 1,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 1.0,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 82.77776300019468,
+        "objective_value": 1820,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 27,
+        "late_count": 3,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 720
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC_BOUNDED",
+          "runtime_ms": 3872.0242570002483,
+          "objective_value": 1820,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 27,
+          "late_count": 3,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 720
+        }
+      ],
+      "baseline_failures": {}
+    },
+    {
+      "scenario_id": "BENCH-20261316-30",
+      "scenario_sha256": "5dc9a13209d808f64c9a8701a413c0cb9de449361cf58a82e71b217d6627550e",
+      "profile": {
+        "seed": 20261316,
+        "estimated_delay_minutes": 60,
+        "budget_rupees": 3000,
+        "confirmed_spares_available": false,
+        "loading_docks_at_origin": 2,
+        "receiving_docks_at_destination": 2,
+        "vehicle_capacity_scale": 0.7,
+        "deadline_shift_minutes": 0,
+        "available_regular_vehicles": 4,
+        "receiving_close_hour": 19
+      },
+      "cp_sat": {
+        "strategy": "cp_sat",
+        "solver_status": "OPTIMAL",
+        "runtime_ms": 50.82813599983638,
+        "objective_value": 2360,
+        "independently_feasible": true,
+        "violation_count": 0,
+        "on_time_count": 27,
+        "late_count": 3,
+        "unassigned_count": 0,
+        "cash_cost_rupees": 960
+      },
+      "cp_sat_failure": null,
+      "baselines": [
+        {
+          "strategy": "smart_heuristic",
+          "solver_status": "HEURISTIC",
+          "runtime_ms": 3260.311164000086,
+          "objective_value": 2360,
+          "independently_feasible": true,
+          "violation_count": 0,
+          "on_time_count": 27,
+          "late_count": 3,
+          "unassigned_count": 0,
+          "cash_cost_rupees": 960
+        }
+      ],
+      "baseline_failures": {}
+    }
+  ]
+}

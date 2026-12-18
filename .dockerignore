@@ -1,11 +1,9 @@
-.git
-.venv
-__pycache__
-.pytest_cache
-tests
-events
-AGENTS.md
-DECISIONS.md
-PROJECT_SPEC.md
-PROGRESS.md
-README.md
+# Only the Lambda runtime sources and dependency manifest enter the image build.
+*
+!Dockerfile
+!requirements.txt
+!src/
+!src/**
+**/__pycache__/
+**/*.pyc
+**/*.pyo
