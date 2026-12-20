@@ -83,10 +83,5 @@ This only builds and runs locally. The deployed SAM template requires a Cognito-
 
 - [AGENTS.md](AGENTS.md): persistent development constraints.
 - [PROJECT_SPEC.md](PROJECT_SPEC.md): concise product and engineering scope.
-- [PROGRESS.md](PROGRESS.md): implemented work, current validation, and remaining tasks.
-- [DECISIONS.md](DECISIONS.md): architecture decisions and tradeoffs.
-- [docs/api-contract.md](docs/api-contract.md): API methods, request/version rules, and error shapes.
-- [docs/frontend-integration.md](docs/frontend-integration.md): frontend endpoint handoff and startup commands.
-- [frontend/README.md](frontend/README.md): frontend setup, demo workflow, security boundaries, and sensitivity precompute instructions.
 - [docs/data-assumptions.md](docs/data-assumptions.md): synthetic data definitions and assumptions.
 - [docs/weather-sources.md](docs/weather-sources.md): source provenance and actual integration evidence.
