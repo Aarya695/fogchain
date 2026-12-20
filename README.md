@@ -137,7 +137,6 @@ Development checks covered Python recovery logic, frontend behavior, browser int
 - Evaluate larger, multi-depot scenarios against a baseline dispatch strategy.
 
 ## AI assistance and acknowledgements
-
-OpenAI Codex assisted with implementation, refactoring, automated tests and infrastructure templates. ChatGPT assisted with product design, architecture discussions, troubleshooting and documentation. The recovery recommendations themselves come from constraint programming, not a language model.
+Chatgpt
 
 FogChain builds on [Google OR-Tools](https://developers.google.com/optimization), [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [Vite](https://vite.dev/), [Docker](https://www.docker.com/) and [AWS SAM](https://aws.amazon.com/serverless/sam/). Third-party software and assets remain subject to their respective licenses.
