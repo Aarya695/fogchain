@@ -692,3 +692,20 @@ def test_weather_rejects_missing_coordinate_before_fetch():
         repository=object(),
     )
     assert response["statusCode"] == 400
+
+
+def test_pilot_requires_operator_access_token_even_for_health(monkeypatch, tmp_path):
+    monkeypatch.setenv("FOGCHAIN_AUTH_MODE", "jwt")
+    monkeypatch.setenv("FOGCHAIN_OPERATOR_SCOPE", "fogchain/operator")
+    repo = SQLiteSessionRepository(tmp_path / "pilot.db")
+    req = event("GET", "/health")
+    claims = req["requestContext"]["authorizer"]["jwt"]["claims"]
+    for use, scope, status in [
+        ("id", "fogchain/operator", 403),
+        ("access", "fogchain/operator-extra", 403),
+        ("access", "openid fogchain/operator", 200),
+    ]:
+        claims.update(token_use=use, scope=scope)
+        assert handle_api_event(req, repository=repo)["statusCode"] == status
+    del claims["sub"]
+    assert handle_api_event(req, repository=repo)["statusCode"] == 401

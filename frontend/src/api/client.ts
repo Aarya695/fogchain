@@ -1,3 +1,4 @@
+import { hosted, accessToken, clearLogin } from "../cognito";
 import type { ZodType } from "zod";
 import * as contracts from "./contracts";
 import type { AlternativeKind, ApiErrorResponse, ServicePolicy } from "./types";
@@ -77,7 +78,7 @@ async function request<T>(
   options: { method?: "GET" | "POST"; body?: unknown } = {},
 ): Promise<ApiResult<T>> {
   const headers = new Headers({ Accept: "application/json" });
-  const bearerToken = config.bearerToken.trim();
+  const bearerToken = hosted ? await accessToken(config.baseUrl) : config.bearerToken.trim();
   if (bearerToken) headers.set("Authorization", `Bearer ${bearerToken}`);
   if (options.body !== undefined) {
     headers.set("Content-Type", "application/json");
@@ -91,6 +92,7 @@ async function request<T>(
     const requestInit: RequestInit = {
       method: options.method ?? "GET",
       headers,
+      ...(hosted ? { redirect: "error", credentials: "omit" } : {}),
       signal: controller.signal,
       cache: "no-store",
       ...(options.body === undefined
@@ -100,6 +102,7 @@ async function request<T>(
     response = await fetch(`${normalizedBaseUrl(config.baseUrl)}${path}`, {
       ...requestInit,
     });
+    if (hosted && response.status === 401) clearLogin();
     bodyText = await response.text();
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {

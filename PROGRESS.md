@@ -64,3 +64,31 @@ The current local run passed 65 Python tests, 7 Vitest tests, TypeScript compila
 ## Frontend integration
 
 See [docs/frontend-integration.md](docs/frontend-integration.md) for response shapes, endpoint paths, supported scenarios, request/version rules, error codes, local CORS/auth caveats, and startup commands. See [docs/api-contract.md](docs/api-contract.md) for the canonical API contract and precompute workflow. The API was verified through SAM local; deployed API behavior remains unverified.
+
+
+## 19 December 2026 | Mumbai pilot preparation
+
+See [the deployment checklist and role split](deploy/README.md). The local backup archives passed both checksums. No cloud resources were created. Named fogchain STS identity initially matched. Free Plan and quota reads were denied, and a later CLI cache refresh failed. The owner must confirm plan access and renew login before proceeding.
+
+- 67 Python tests passed. The audited seed 2147483647 grid was 9,134 bytes in the compressed repository regression, with lossless round-trip and legacy read coverage. Live DynamoDB remains untested.
+- 20 Vitest tests and 20 existing Chrome tests passed. The Chrome suite used the original warm loopback SAM container, including audio, Hindi, Driver View and both modes. TypeScript and an isolated Vite production build passed. All 15 audio/artwork hashes matched the existing dist.
+- The isolated pilot Chrome test (node pilot.mjs --local from frontend) simulated Cognito and forwarded the synthetic workflow to loopback SAM without credentials. PKCE, state rejection, refresh, logout, canonical plan, approval and shared state passed.
+- SAM lint passed on the root template and both deployment templates. Separate amd64 image fogchain-pilot:local-20261219 (ec5277510ef7) built and ran in a 2 GiB read-only, network-isolated container with independent verification. Canonical metrics were 30 shipments, 25 on time, 5 late, zero unassigned, ₹1,800 against ₹3,000.
+- Account-specific service entitlements, IAM policy effectiveness, live identity, gateway, alarm, budget, CDN and persistence checks remain pending. No AWS deployment, administrator grants or paid plan changes.
+
+## 19 December 2026 | Shared concurrency pilot
+
+- The read-only fogchain profile check verified the expected identity, active Free Plan and 10 unreserved executions in Mumbai. Shared mode reported eligibility and stopped with nonzero status for pending owner consent. No AWS resources or permissions changed.
+- [Owner procedure](deploy/README.md) documents the shared pool, two approval checks, competing workload risks and release sequence. No reservation is sent in shared mode. The API keeps its default 3 requests/s and burst 10 and tightens shared POST to 1/s and burst 4.
+- All 80 Python tests, 20 frontend tests and 20 local SAM browser tests passed. TypeScript, isolated Vite build, three SAM lint checks and offline SAM translation checks passed. Ten MP3 and five WebP hashes matched the original dist.
+- The isolated pilot image passed independent verification for 30 shipments, 25 on time, 5 late, 0 unassigned and ₹1,800 of ₹3,000. The separate local Chrome test used simulated Cognito and actual SAM. The canonical mission across both modes used nine GETs and four POSTs with peak two in-flight requests. This is a local measurement. Actual gateway behavior and shared Lambda capacity under competing traffic remain untested.
+
+## 19 December 2026 | Controlled deployment review
+
+- The owner approved shared capacity. The latest instruction holds all AWS changes for confirmation. The named preflight succeeded. IAM introspection was denied and the named release reads failed. No effective identity-based permission for the foundation stack description or ECR image listing was found. Attachment must be verified by the owner.
+- [Provisioning checklist](deploy/README.md), [permission review](deploy/owner-permissions.md) and [recovery commands](deploy/recovery.md) cover the initial console setup. Both local templates mask AlertEmail and foundation creation orders the budget before the repository. Both passed local SAM lint. AWS ValidateTemplate was denied.
+- The release helper inspected the separate Linux amd64 image and checked all 23 local artifacts. Image push, registry digest verification and site publication paths were exercised using mocked calls only. No registry login, upload, stack creation, IAM change or other cloud mutation occurred.
+
+## 19 December 2026 | Scoped permission diagnostics after owner confirmation
+
+The owner confirmed the seven release statements. Fresh named-profile checks found no denials on the tested release reads. Both stacks, the ECR repository and Lambda function returned expected missing-resource results. The registry authorization count succeeded. No excluded probes, writes, IAM changes or provisioning took place. [Provisioning JSON and first action](deploy/provisioning/README.md) use a separate temporary identity and a fixed Lambda permissions boundary. The updated pilot template passed local lint. Effective provisioning rights remain untested until authorized.

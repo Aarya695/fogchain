@@ -74,7 +74,6 @@ Resources:
                 - dynamodb:GetItem
                 - dynamodb:PutItem
                 - dynamodb:UpdateItem
-                - dynamodb:TransactWriteItems
               Resource: !GetAtt FogChainSessionTable.Arn
       Events:
         ProxyApi:

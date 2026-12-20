@@ -68,11 +68,17 @@ def handle_api_event(
         store = repository or _default_repository()
         method, path, query, payload = _parse_event(event)
         LOGGER.info(
-            "api_request method=%s path=%s request_id=%s",
+            "api_request method=%s request_id=%s",
             method,
-            path,
             event.get("requestContext", {}).get("requestId", "local"),
         )
+        if os.environ.get("FOGCHAIN_OPERATOR_SCOPE"):
+            _principal_sub(event)
+            claims = event["requestContext"]["authorizer"]["jwt"]["claims"]
+            if claims.get("token_use") != "access" or os.environ["FOGCHAIN_OPERATOR_SCOPE"] not in str(
+                claims.get("scope", "")
+            ).split():
+                raise ApiError(403, "forbidden", "operator access token required")
         if method == "GET" and path == "/health":
             return _json_response(
                 200,

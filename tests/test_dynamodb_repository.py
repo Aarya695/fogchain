@@ -322,6 +322,10 @@ def test_dynamodb_sensitivity_is_conditionally_stored_and_version_checked(monkey
         repository.save_sensitivity("test-session", stale)
 
     sensitivity_key = ("SESSION#test-session", "SENSITIVITY#1")
+    stored = client.items[sensitivity_key]
+    assert len(stored.pop("payload_gzip_b64")["S"]) < len(sensitivity.model_dump_json())
+    stored["payload_json"] = {"S": sensitivity.model_dump_json()}
+    assert repository.get_sensitivity("test-session") == sensitivity
     del client.items[sensitivity_key]
 
     def change_version_before_sensitivity_write(memory_client):
@@ -367,3 +371,20 @@ def test_dynamo_draft_pointer_and_original_approval_revision(monkeypatch):
     assert replay.deduplicated and replay.approval_revision == 1
     assert replay.session.approved_plan_id == "plan-1"
     assert replay.session.approved_revision == 2
+
+
+def test_largest_audited_sensitivity_grid_round_trips_with_headroom(monkeypatch):
+    import json
+    from fogchain.scenarios.generator import generate_seeded_scenario
+    from fogchain.api import precompute_sensitivity as precompute
+
+    repo, client = _repository(monkeypatch)
+    monkeypatch.setattr(precompute, "_default_repository", lambda: repo)
+    repo.create_session("grid", "owner-a", generate_seeded_scenario(2147483647),
+                        expires_at=datetime.now(timezone.utc) + timedelta(hours=1))
+    grid = precompute.precompute_sensitivity("grid")
+    item = client.items[("SESSION#grid", "SENSITIVITY#1")]
+    size = len(json.dumps(item, separators=(",", ":")).encode())
+    print("Compressed sensitivity item bytes", size)
+    assert size < repo.MAX_ITEM_BYTES // 2
+    assert repo.get_sensitivity("grid") == grid

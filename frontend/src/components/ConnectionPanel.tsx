@@ -1,153 +1,86 @@
+import { hosted } from "../cognito";
+import type { Props } from "./UI";
 import { SessionRecord } from "./SessionRecord";
-import { motion } from "motion/react";
-import { AnimatePresence } from "motion/react";
-import type { FogChainController } from "../useFogChain";
-
-export function ConnectionPanel({
-  controller,
-}: {
-  controller: FogChainController;
-}) {
+import { messages } from "../messages";
+import type { Label } from "../locale";
+export function Notice({ controller: c }: Props) {
   const {
-    reduceMotion,
-    apiBaseUrl,
-    apiUrlDraft,
-    setApiUrlDraft,
-    tokenDraft,
-    setTokenDraft,
-    connection,
-    session,
-    busy,
-    failure,
-    setFailure,
-    notice,
-    setNotice,
-    applyConnection,
-    startNewMission,
-  } = controller;
+    failure: f,
+    ui: { t },
+  } = c;
+  if (!f)
+    return c.notice.startsWith("Recovered") ? (
+      <p role="status">{t("recovered")}</p>
+    ) : c.notice.startsWith("A historical") ? (
+      <p role="status">{t("historical")}</p>
+    ) : null;
+  const key: Label = Object.hasOwn(messages, f.code)
+    ? (f.code as Label)
+    : f.status === 401
+      ? "unauthorized"
+      : [404, 410].includes(f.status)
+        ? "missing"
+        : f.status === 0 || f.status >= 500
+          ? "retry"
+          : "unverified";
   return (
-    <>
-      <details className="technical" id="technical">
-        <summary>Session details &amp; API settings</summary>
-        <SessionRecord controller={controller} />
-        <section
-          className="connection-bar"
-          aria-label="API connection settings"
-        >
-          <div className="connection-bar-title">
-            <span className={`status-dot status-dot--${connection}`} />
-            <div>
-              <strong>API connection</strong>
-              <span>
-                {connection === "online"
-                  ? apiBaseUrl
-                  : connection === "needs-auth"
-                    ? "A deployed identity provider requires a bearer JWT."
-                    : "Local SAM is development-only and does not enforce JWT auth."}
-              </span>
-            </div>
-          </div>
-          <details className="connection-details">
-            <summary>Connection settings</summary>
-            <form onSubmit={applyConnection} className="connection-form">
-              <label className="field-label" htmlFor="api-url">
-                API base URL
-                <input
-                  id="api-url"
-                  type="url"
-                  value={apiUrlDraft}
-                  disabled={busy !== null}
-                  onChange={(event) => {
-                    setApiUrlDraft(event.target.value);
-                    setTokenDraft("");
-                  }}
-                  placeholder="http://127.0.0.1:3000"
-                  required
-                />
-              </label>
-              <label className="field-label" htmlFor="api-token">
-                Operator bearer JWT · optional for local SAM
-                <input
-                  id="api-token"
-                  type="password"
-                  value={tokenDraft}
-                  disabled={busy !== null}
-                  onChange={(event) => setTokenDraft(event.target.value)}
-                  autoComplete="off"
-                  placeholder="Never persisted"
-                />
-              </label>
-              <p className="fine-print">
-                Token is held only in this page's memory. It is not written to
-                browser storage or logs. Never enter a client secret.
-              </p>
-              <button
-                className="secondary-button"
-                type="submit"
-                disabled={busy !== null}
-              >
-                {busy === "connecting" ? "Checking…" : "Connect"}
-              </button>
-            </form>
-          </details>
-          {session && (
-            <button
-              className="quiet-button new-mission-button"
-              type="button"
-              onClick={startNewMission}
-              disabled={busy !== null}
-            >
-              End session view
-            </button>
-          )}
-        </section>
+    <section id="problem" tabIndex={-1} role="alert" className="warn">
+      <strong>{t("error")}</strong>
+      <p>{t(key)}</p>
+      <details>
+        <summary>{t("technical")}</summary>
+        {f.code} · {f.status} · {f.message}
       </details>
-      <AnimatePresence initial={false}>
-        {failure && (
-          <motion.section
-            className="error-banner"
-            role="alert"
-            aria-live="assertive"
-            initial={reduceMotion ? false : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-          >
-            <span className="error-mark" aria-hidden="true">
-              !
-            </span>
-            <div>
-              <strong>{failure.title}</strong>
-              <p>{failure.message}</p>
-              <small>
-                {failure.code}
-                {failure.status ? ` · HTTP ${failure.status}` : ""}
-              </small>
-            </div>
-            <button
-              type="button"
-              className="quiet-button"
-              onClick={() => setFailure(null)}
-              aria-label="Dismiss error"
-            >
-              Dismiss
-            </button>
-          </motion.section>
-        )}
-      </AnimatePresence>
-      {notice && (
-        <p className="notice-line" role="status">
-          <span className="status-dot" />
-          {notice}
-          <button
-            className="quiet-button"
-            type="button"
-            onClick={() => setNotice("")}
-            aria-label="Dismiss status message"
-          >
-            ×
+      <div className="buttons">
+        {(!c.apiOnline || f.status === 0) && (
+          <button onClick={c.reconnect} disabled={!!c.busy}>
+            {t("connect")}
           </button>
-        </p>
-      )}
-    </>
+        )}
+        <button onClick={() => c.setFailure(null)}>{t("dismiss")}</button>
+      </div>
+    </section>
+  );
+}
+export function ConnectionPanel({ controller: c }: Props) {
+  const { t } = c.ui;
+  return (
+    <details className="technical sheet" id="technical">
+      <summary>
+        {t("details")} · {t("engineering")}
+      </summary>
+      <SessionRecord controller={c} />
+      {!hosted && <>
+      <h3>{t("settings")}</h3>
+      <form onSubmit={c.applyConnection} noValidate>
+        <label>
+          API URL
+          <input
+            id="api-url"
+            type="url"
+            value={c.apiUrlDraft}
+            disabled={!!c.busy}
+            onChange={(e) => {
+              c.setApiUrlDraft(e.target.value);
+              c.setTokenDraft("");
+            }}
+          />
+        </label>
+        <label>
+          {t("token")}
+          <input
+            id="api-token"
+            type="password"
+            autoComplete="off"
+            value={c.tokenDraft}
+            disabled={!!c.busy}
+            onChange={(e) => c.setTokenDraft(e.target.value)}
+          />
+        </label>
+        <small>{t("privacy")}</small>
+        <button disabled={!!c.busy}>{t("connect")}</button>
+      </form>
+      </>}
+    </details>
   );
 }

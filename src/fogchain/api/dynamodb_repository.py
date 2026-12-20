@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import base64
+import gzip
 import json
 import os
 import time
@@ -402,7 +404,11 @@ class DynamoDBSessionRepository:
                                     "SK": f"SENSITIVITY#{sensitivity.scenario_version}",
                                     "entity": "sensitivity",
                                     "scenario_version": sensitivity.scenario_version,
-                                    "payload_json": sensitivity.model_dump_json(),
+                                    # The repeated checked plans compress well. Keep one atomic
+                                    # versioned record, including the existing TTL and size guard.
+                                    "payload_gzip_b64": base64.b64encode(
+                                        gzip.compress(sensitivity.model_dump_json().encode(), mtime=0)
+                                    ).decode("ascii"),
                                     "expires_unix": int(record.expires_at.timestamp()),
                                 }
                             ),
@@ -425,6 +431,10 @@ class DynamoDBSessionRepository:
         )
         if item is None:
             return None
+        if "payload_gzip_b64" in item:
+            payload = gzip.decompress(base64.b64decode(item["payload_gzip_b64"], validate=True))
+            return DecisionSensitivity.model_validate_json(payload)
+        # Sessions written by earlier releases remain readable until TTL.
         return DecisionSensitivity.model_validate_json(item["payload_json"])
 
     def _get(self, partition_key: str, sort_key: str) -> dict[str, Any] | None:
